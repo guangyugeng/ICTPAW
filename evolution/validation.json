@@ -1,0 +1,792 @@
+{
+  "schema": "hub.validation/1",
+  "date": "2026-12-26",
+  "scope": "synthetic-lab",
+  "platform": "openEuler 24.03 LTS-SP3 x86_64",
+  "model": "Qwen3-0.6B GGUF Q8_0, llama.cpp b13721, temperature 0, reasoning off",
+  "runtime_commit": "01de23fc614e30d701391f6795250193d28ac806",
+  "evaluation_commit": "8d309c0da5caea103d70f0fb17018bb7179063fa",
+  "guest": {
+    "kernel": "6.6.0-132.0.0.111.oe2403sp3.x86_64",
+    "network_interfaces": [
+      "lo"
+    ],
+    "emulator": "QEMU TCG",
+    "ram_mib": 1984,
+    "cpus": 2,
+    "development_smoke": {
+      "exit_code": 0,
+      "anon": 401,
+      "submitted": 202,
+      "self_review": 409,
+      "peer_review": 200,
+      "runtime": true
+    },
+    "acceptance": {
+      "interpreter": "3.11.6",
+      "hub": "2.3.1.post1",
+      "kernel": "6.6.0-132.0.0.111.oe2403sp3.x86_64",
+      "component_slots": {
+        "paw": "q2",
+        "sop": "s2",
+        "judge": "j2",
+        "etch": "e2",
+        "arsi": "a1"
+      },
+      "checks": [
+        {
+          "name": "transactions",
+          "seconds": 30.215,
+          "exit_code": 0
+        },
+        {
+          "name": "hub",
+          "seconds": 2771.244,
+          "exit_code": 0
+        }
+      ]
+    },
+    "cold_install": {
+      "checked_packages": {
+        "hub": 187,
+        "paw": 187,
+        "sop": 94,
+        "judge": 84,
+        "etch": 14
+      },
+      "offline": true,
+      "empty_cache": true,
+      "ram_mib": 2380,
+      "qualification": true,
+      "unit_tests": 14,
+      "exit_code": 0
+    }
+  },
+  "extended": [
+    {
+      "interpreter": "3.11.6",
+      "hub": "2.3.1.post1",
+      "kernel": "6.18.64",
+      "component_slots": {
+        "paw": "q2",
+        "sop": "s2",
+        "judge": "j2",
+        "etch": "e2",
+        "arsi": "a1"
+      },
+      "checks": [
+        {
+          "name": "transactions",
+          "seconds": 1.579,
+          "exit_code": 0
+        },
+        {
+          "name": "hub",
+          "seconds": 135.113,
+          "exit_code": 0
+        },
+        {
+          "name": "recovery",
+          "seconds": 14.951,
+          "exit_code": 0
+        },
+        {
+          "name": "cancel",
+          "seconds": 32.974,
+          "exit_code": 0
+        },
+        {
+          "name": "clock",
+          "seconds": 100.634,
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "interpreter": "3.11.6",
+      "hub": "2.3.1.post1",
+      "kernel": "6.18.64",
+      "component_slots": {
+        "paw": "q1",
+        "sop": "s1",
+        "judge": "j1",
+        "etch": "e1",
+        "arsi": "a2"
+      },
+      "checks": [
+        {
+          "name": "transactions",
+          "seconds": 1.018,
+          "exit_code": 0
+        },
+        {
+          "name": "hub",
+          "seconds": 145.208,
+          "exit_code": 0
+        },
+        {
+          "name": "recovery",
+          "seconds": 13.968,
+          "exit_code": 0
+        },
+        {
+          "name": "cancel",
+          "seconds": 27.415,
+          "exit_code": 0
+        },
+        {
+          "name": "clock",
+          "seconds": 102.156,
+          "exit_code": 0
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "engine": "Chromium",
+    "widths_px": [
+      1360,
+      390
+    ],
+    "hosts": [
+      "2.3.1",
+      "2.3.1.post1",
+      "2.3.1.post1 + R1"
+    ],
+    "upgrade": [
+      "j2",
+      "j1",
+      "j2"
+    ],
+    "model_ui": true
+  },
+  "matrix": {
+    "order": [
+      "paw",
+      "sop",
+      "judge",
+      "etch",
+      "arsi"
+    ],
+    "passed": 32,
+    "seconds": 315.98,
+    "combinations": [
+      [
+        "q2",
+        "s2",
+        "j2",
+        "e2",
+        "a1"
+      ],
+      [
+        "q2",
+        "s2",
+        "j2",
+        "e2",
+        "a2"
+      ],
+      [
+        "q2",
+        "s2",
+        "j2",
+        "e1",
+        "a1"
+      ],
+      [
+        "q2",
+        "s2",
+        "j2",
+        "e1",
+        "a2"
+      ],
+      [
+        "q2",
+        "s2",
+        "j1",
+        "e2",
+        "a1"
+      ],
+      [
+        "q2",
+        "s2",
+        "j1",
+        "e2",
+        "a2"
+      ],
+      [
+        "q2",
+        "s2",
+        "j1",
+        "e1",
+        "a1"
+      ],
+      [
+        "q2",
+        "s2",
+        "j1",
+        "e1",
+        "a2"
+      ],
+      [
+        "q2",
+        "s1",
+        "j2",
+        "e2",
+        "a1"
+      ],
+      [
+        "q2",
+        "s1",
+        "j2",
+        "e2",
+        "a2"
+      ],
+      [
+        "q2",
+        "s1",
+        "j2",
+        "e1",
+        "a1"
+      ],
+      [
+        "q2",
+        "s1",
+        "j2",
+        "e1",
+        "a2"
+      ],
+      [
+        "q2",
+        "s1",
+        "j1",
+        "e2",
+        "a1"
+      ],
+      [
+        "q2",
+        "s1",
+        "j1",
+        "e2",
+        "a2"
+      ],
+      [
+        "q2",
+        "s1",
+        "j1",
+        "e1",
+        "a1"
+      ],
+      [
+        "q2",
+        "s1",
+        "j1",
+        "e1",
+        "a2"
+      ],
+      [
+        "q1",
+        "s2",
+        "j2",
+        "e2",
+        "a1"
+      ],
+      [
+        "q1",
+        "s2",
+        "j2",
+        "e2",
+        "a2"
+      ],
+      [
+        "q1",
+        "s2",
+        "j2",
+        "e1",
+        "a1"
+      ],
+      [
+        "q1",
+        "s2",
+        "j2",
+        "e1",
+        "a2"
+      ],
+      [
+        "q1",
+        "s2",
+        "j1",
+        "e2",
+        "a1"
+      ],
+      [
+        "q1",
+        "s2",
+        "j1",
+        "e2",
+        "a2"
+      ],
+      [
+        "q1",
+        "s2",
+        "j1",
+        "e1",
+        "a1"
+      ],
+      [
+        "q1",
+        "s2",
+        "j1",
+        "e1",
+        "a2"
+      ],
+      [
+        "q1",
+        "s1",
+        "j2",
+        "e2",
+        "a1"
+      ],
+      [
+        "q1",
+        "s1",
+        "j2",
+        "e2",
+        "a2"
+      ],
+      [
+        "q1",
+        "s1",
+        "j2",
+        "e1",
+        "a1"
+      ],
+      [
+        "q1",
+        "s1",
+        "j2",
+        "e1",
+        "a2"
+      ],
+      [
+        "q1",
+        "s1",
+        "j1",
+        "e2",
+        "a1"
+      ],
+      [
+        "q1",
+        "s1",
+        "j1",
+        "e2",
+        "a2"
+      ],
+      [
+        "q1",
+        "s1",
+        "j1",
+        "e1",
+        "a1"
+      ],
+      [
+        "q1",
+        "s1",
+        "j1",
+        "e1",
+        "a2"
+      ]
+    ]
+  },
+  "service_load": {
+    "clients": 8,
+    "batches": 50,
+    "submissions": 2400,
+    "executions": 600,
+    "seconds": 167.38,
+    "controller_fds": [
+      13
+    ],
+    "controller_max_rss_kib": 30344
+  },
+  "model_tls": {
+    "missing_ca_refused": true,
+    "missing_key_refused": true,
+    "input": 1607,
+    "output": 73,
+    "total": 1680,
+    "proposal": 175,
+    "live": 35
+  },
+  "tasks": {
+    "sop.json": {
+      "state": "review",
+      "selected": 1,
+      "reasons": [],
+      "measurements": [
+        {
+          "split": "training",
+          "version": 0,
+          "passed": 5,
+          "count": 5,
+          "tokens": 0
+        },
+        {
+          "split": "training",
+          "version": 1,
+          "passed": 5,
+          "count": 5,
+          "tokens": 0
+        },
+        {
+          "split": "training",
+          "version": 2,
+          "passed": 0,
+          "count": 5,
+          "tokens": 0
+        },
+        {
+          "split": "holdout",
+          "version": 0,
+          "passed": 2,
+          "count": 2,
+          "tokens": 0
+        },
+        {
+          "split": "holdout",
+          "version": 1,
+          "passed": 2,
+          "count": 2,
+          "tokens": 0
+        }
+      ],
+      "tokens": 0,
+      "saved": 0,
+      "percent": null
+    },
+    "skill.json": {
+      "state": "review",
+      "selected": 1,
+      "reasons": [],
+      "measurements": [
+        {
+          "split": "training",
+          "version": 0,
+          "passed": 5,
+          "count": 5,
+          "tokens": 0
+        },
+        {
+          "split": "training",
+          "version": 1,
+          "passed": 5,
+          "count": 5,
+          "tokens": 0
+        },
+        {
+          "split": "training",
+          "version": 2,
+          "passed": 0,
+          "count": 5,
+          "tokens": 0
+        },
+        {
+          "split": "holdout",
+          "version": 0,
+          "passed": 2,
+          "count": 2,
+          "tokens": 0
+        },
+        {
+          "split": "holdout",
+          "version": 1,
+          "passed": 2,
+          "count": 2,
+          "tokens": 0
+        }
+      ],
+      "tokens": 0,
+      "saved": 0,
+      "percent": null
+    },
+    "prompt.json": {
+      "state": "review",
+      "selected": 1,
+      "reasons": [],
+      "measurements": [
+        {
+          "split": "training",
+          "version": 0,
+          "passed": 5,
+          "count": 5,
+          "tokens": 360
+        },
+        {
+          "split": "training",
+          "version": 1,
+          "passed": 5,
+          "count": 5,
+          "tokens": 165
+        },
+        {
+          "split": "holdout",
+          "version": 0,
+          "passed": 2,
+          "count": 2,
+          "tokens": 144
+        },
+        {
+          "split": "holdout",
+          "version": 1,
+          "passed": 2,
+          "count": 2,
+          "tokens": 66
+        }
+      ],
+      "tokens": 735,
+      "saved": 78,
+      "percent": 54.17
+    },
+    "triage.json": {
+      "state": "blocked",
+      "selected": 2,
+      "reasons": [
+        "留出集低于验收线"
+      ],
+      "measurements": [
+        {
+          "split": "training",
+          "version": 0,
+          "passed": 6,
+          "count": 6,
+          "tokens": 797
+        },
+        {
+          "split": "training",
+          "version": 1,
+          "passed": 2,
+          "count": 6,
+          "tokens": 350
+        },
+        {
+          "split": "training",
+          "version": 2,
+          "passed": 6,
+          "count": 6,
+          "tokens": 761
+        },
+        {
+          "split": "holdout",
+          "version": 0,
+          "passed": 5,
+          "count": 6,
+          "tokens": 814
+        },
+        {
+          "split": "holdout",
+          "version": 2,
+          "passed": 5,
+          "count": 6,
+          "tokens": 778
+        }
+      ],
+      "tokens": 3835,
+      "saved": 36,
+      "percent": 4.42
+    },
+    "triage-v2.json": {
+      "state": "blocked",
+      "selected": 0,
+      "reasons": [
+        "训练集未选出改进版本",
+        "留出集低于验收线",
+        "留出集质量、Token 或步数未改善"
+      ],
+      "measurements": [
+        {
+          "split": "training",
+          "version": 0,
+          "passed": 11,
+          "count": 12,
+          "tokens": 1611
+        },
+        {
+          "split": "training",
+          "version": 1,
+          "passed": 10,
+          "count": 12,
+          "tokens": 974
+        },
+        {
+          "split": "holdout",
+          "version": 0,
+          "passed": 7,
+          "count": 9,
+          "tokens": 1231
+        }
+      ],
+      "tokens": 3816,
+      "saved": 0,
+      "percent": 0.0
+    },
+    "triage-v3.json": {
+      "state": "blocked",
+      "selected": 0,
+      "reasons": [
+        "训练集未选出改进版本",
+        "留出集低于验收线",
+        "留出集质量、Token 或步数未改善"
+      ],
+      "measurements": [
+        {
+          "split": "training",
+          "version": 0,
+          "passed": 18,
+          "count": 21,
+          "tokens": 2842
+        },
+        {
+          "split": "training",
+          "version": 1,
+          "passed": 9,
+          "count": 21,
+          "tokens": 1663
+        },
+        {
+          "split": "training",
+          "version": 2,
+          "passed": 12,
+          "count": 21,
+          "tokens": 1768
+        },
+        {
+          "split": "training",
+          "version": 3,
+          "passed": 14,
+          "count": 21,
+          "tokens": 1789
+        },
+        {
+          "split": "training",
+          "version": 4,
+          "passed": 13,
+          "count": 21,
+          "tokens": 2002
+        },
+        {
+          "split": "holdout",
+          "version": 0,
+          "passed": 8,
+          "count": 9,
+          "tokens": 1227
+        }
+      ],
+      "tokens": 11291,
+      "saved": 0,
+      "percent": 0.0
+    },
+    "triage-v4.json": {
+      "state": "blocked",
+      "selected": 2,
+      "reasons": [
+        "留出集低于验收线"
+      ],
+      "measurements": [
+        {
+          "split": "training",
+          "version": 0,
+          "passed": 26,
+          "count": 30,
+          "tokens": 4069
+        },
+        {
+          "split": "training",
+          "version": 1,
+          "passed": 28,
+          "count": 30,
+          "tokens": 3885
+        },
+        {
+          "split": "training",
+          "version": 2,
+          "passed": 29,
+          "count": 30,
+          "tokens": 3975
+        },
+        {
+          "split": "training",
+          "version": 3,
+          "passed": 28,
+          "count": 30,
+          "tokens": 3255
+        },
+        {
+          "split": "holdout",
+          "version": 0,
+          "passed": 9,
+          "count": 12,
+          "tokens": 1634
+        },
+        {
+          "split": "holdout",
+          "version": 2,
+          "passed": 11,
+          "count": 12,
+          "tokens": 1596
+        }
+      ],
+      "tokens": 18414,
+      "saved": 38,
+      "percent": 2.33
+    }
+  },
+  "soak": {
+    "development": {
+      "seconds": 9034.07,
+      "iterations": 117,
+      "combinations": 16,
+      "cases": {
+        "skill": 30,
+        "sop": 87
+      },
+      "deterministic": {
+        "review": 78,
+        "blocked": 39
+      },
+      "model": {
+        "review": 117
+      },
+      "tokens": 105378,
+      "kit": "a1",
+      "controller_max_rss_kib": 23912,
+      "iteration_seconds": {
+        "min": 32.34,
+        "median": 53.54,
+        "max": 403.13
+      }
+    },
+    "release": {
+      "seconds": 4739.48,
+      "iterations": 42,
+      "combinations": 16,
+      "cases": {
+        "skill": 11,
+        "sop": 31
+      },
+      "deterministic": {
+        "review": 28,
+        "blocked": 14
+      },
+      "model": {
+        "review": 42
+      },
+      "tokens": 37653,
+      "kit": "a2",
+      "controller_max_rss_kib": 24056,
+      "iteration_seconds": {
+        "min": 44.94,
+        "median": 68.92,
+        "max": 402.97
+      }
+    }
+  }
+}
