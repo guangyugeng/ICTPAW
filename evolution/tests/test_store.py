@@ -236,6 +236,7 @@ class Data(unittest.TestCase):
                     EVO_MODEL="local",
                     HTTP_PROXY="http://127.0.0.1:1",
                 ),
+                clear=True,
             ):
                 meter = Model(1000)
                 self.assertEqual(meter("x", "y"), ("ok", 25))

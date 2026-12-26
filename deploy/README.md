@@ -72,6 +72,20 @@ bash deploy/install-offline.sh
 
 脚本强制 uv 离线、禁止自动下载解释器、仅使用指定目录里的二进制包。脚本末尾启动各组件，包含 Make Skill 临时发布、原生 Batch 文件执行、正反评分、独立回放、ARSI 双轮策略。看到 `QUALIFIED` 后再开放管理入口。若安装中断，保留日志，换新的版本路径重试。不要覆盖已封存且仍被引用的目录。
 
+### 验收与留档
+
+在源码根目录使用计划运行 Hub 的服务账户执行。沿用上面的 `HUB_VENV`、`BRIDGE_SLOTS`。先依据已核对来源的 `SHA256SUMS` 验证文件。验收命令从临时目录启动一次独立的 Hub，检查身份权限、5 个执行组件、审批、发布、导出、运行与撤回。它使用回环接口、本地示例和临时数据库，测试结束后清理，不触碰已有的 Hub 用户或定时计划。
+
+```bash
+set -e
+umask 077
+cd /opt/ictpaw/current
+sha256sum -c SHA256SUMS
+"$HUB_VENV/bin/python" -B -m evolution.tests.acceptance --extended > "$HOME/ictpaw-check-$(date +%Y%m%d-%H%M%S).json"
+```
+
+标准错误显示进度。退出码为 0 且 JSON 中 `passed` 为真才算通过。记录含源码清单摘要、内核、解释器、Hub 版本、组件摘要及各项耗时。默认验证 `q2,s2,j2,e2,a1`，可通过 `EVO_SLOTS` 指定其他组合，临时 Hub 不读取运行中 Hub 的版本指针。省略 `--extended` 会跳过恢复、取消与真实分钟边界调度测试。验收不调用内网模型，模型与浏览器另按[测试记录](../evolution/VERIFICATION.md)复验。源码清单只用于核对文件，信任基准应来自独立核验过的 Git 提交或内网制品库。
+
 ## 3. 接入现有或新建 Hub
 
 - 已有 Hub 可以直接从其解释器运行本仓库的 `python -m evolution`。保持原 `QWENPAW_HUB_DIR`、模型设置和数据目录。先停原进程，备份全部 Hub 数据。避免两个进程同时操作同一控制面。

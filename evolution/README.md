@@ -8,6 +8,17 @@
 - [接口、状态与样例](API.md)
 - [测试记录与复现](VERIFICATION.md)
 
+## 在内网先做一次对比
+
+已安装环境可从源码根目录用 Hub 解释器运行下面的命令。每个任务都在独立的临时中心内执行，输出每一轮训练和最终留出验收的汇总。命令不会发布任何版本。第一行只用本地组件，第二行会实际消耗模型 Token。
+
+```bash
+python -m evolution.tests.evaluate evolution/examples/sop.json
+python -m evolution.tests.evaluate --model evolution/examples/triage-v4.json
+```
+
+中文工单示例使用真实模型完成分类，步骤为去除首尾空白、调用模型、再去除首尾空白。训练和验收样本为合成数据。可以将[工单任务文件](examples/triage-v4.json)直接导入管理页。结果中 `review` 表示允许提交给另一名管理员复核，`blocked` 表示验收未通过。命令成功仅代表完成了评估，未达标的改写也会返回结果。若要比较内网模型和本地小模型，保留原样本和门槛，记录每次使用的模型修订号。
+
 ## 管理员使用顺序
 
 1. 部署后先用「组件管理」检查 5 个版本。通过「验证所选组合」跑独立的能力检查。首次安装脚本也会做一次检查。
