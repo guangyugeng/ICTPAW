@@ -1,0 +1,7 @@
+{
+  "actions": [
+    {"tool_name":"sop_reconcile","arguments":{"released":"${args.released}","scheduled":"${args.scheduled}"}},
+    {"tool_name":"sop_report","arguments":{"missing":"${steps.0.missing}"}},
+    {"tool_name":"write_file","arguments":{"file_path":"未排产清单.txt","content":"${steps.1.text}"}}
+  ]
+}

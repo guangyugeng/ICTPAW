@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>工作流 · QwenPaw Hub</title>
+    <link rel="stylesheet" href="/hub/sop/sop.css" />
+    <script src="/hub/sop/sop.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a href="/" class="brand"><span class="logo">Q</span>QwenPaw Hub</a>
+        <span class="divider">/</span><b>工作流</b><span id="account"></span
+        ><a href="/">返回控制台 ↗</a>
+      </div>
+    </header>
+    <main>
+      <section class="line">
+        <div>
+          <h1>SOP 工作流</h1>
+          <p>将已启用的技能保存为可审批、可恢复的流程。</p>
+        </div>
+        <div class="row">
+          <button data-do="reload">刷新</button
+          ><button data-do="sync">同步技能</button
+          ><button class="primary" data-do="import">导入 Batch</button>
+        </div>
+      </section>
+      <div id="notice" role="status"></div>
+      <nav id="tabs" aria-label="视图"></nav>
+      <div id="grid">
+        <section id="master"></section>
+        <section id="detail"></section>
+      </div>
+      <footer>
+        AgentScope SOP · 本地运行　｜　只处理本次运行的参数和附件，单次输入上限
+        64 KiB。
+      </footer>
+    </main>
+    <dialog id="modal">
+      <form id="form">
+        <div id="fields"></div>
+        <p id="problem" role="alert"></p>
+        <div class="row end">
+          <button type="button" data-do="close">取消</button
+          ><button type="submit" id="submit" class="primary">确认</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

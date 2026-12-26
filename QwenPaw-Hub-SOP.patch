@@ -1,0 +1,2386 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 630d8ec..0e8bdf4 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -86,6 +86,7 @@ include-package-data = true
+ "qwenpaw.plugins.bundled.transcription" = "plugins/transcription"
+ 
+ [tool.setuptools.package-data]
++"qwenpaw.sop_center" = ["*.js", "*.html", "*.css"]
+ "qwenpaw.plugins.bundled.hub" = ["*/plugin.json"]
+ "qwenpaw.plugins.bundled.optional.mcp" = ["*.py", "*.md", "plugin.json", "requirements.txt", "frontend/*.tsx", "frontend/*.mjs", "frontend/dist/*.js"]
+ "qwenpaw.plugins.bundled.provider" = ["*/plugin.json", "*/requirements.txt", "*/*.py", "*/runtime-release.json"]
+diff --git a/src/qwenpaw/agents/skills/make-skill-en/references/run-batch.md b/src/qwenpaw/agents/skills/make-skill-en/references/run-batch.md
+index 663f45c..6c502ae 100644
+--- a/src/qwenpaw/agents/skills/make-skill-en/references/run-batch.md
++++ b/src/qwenpaw/agents/skills/make-skill-en/references/run-batch.md
+@@ -84,3 +84,10 @@ run_tool_batch(
+ ```
+ 
+ Use an absolute `file_path` and invoke the stored file; do not reconstruct its actions inline. Keep `args` limited to values the real Batch needs. Use `last_only=true` only when the final action preserves the useful result. Testing is a separate plan choice: `batch: true` does not require `smoke` or `eval`.
++
++
++## Workflows for Hub SOP
++
++Use this profile only when the user asks for a reviewable Hub SOP. Create a separate scripts/*.batch.json for each entry point with 1–50 sequential actions. Each action uses only tool_name and arguments. Use args references for inputs and steps references for earlier results. Parameterize sample data. Keep credentials out of the file. Explain the actions before approval.
++
++Available tools are sop_filter(rows,field,equals) returning rows, sop_reconcile(released,scheduled) returning missing and count, sop_report(missing) returning text, read_file(file_path) returning text, and write_file(file_path,content). Hub SOP uses plain attachment names scoped to one run. A regular chat test uses real workspace files, so use disposable names. Keep incompatible tasks as regular skills and tell the user what cannot be imported. Publishing the skill creates a candidate for separate Hub approval.
+diff --git a/src/qwenpaw/agents/skills/make-skill-zh/references/run-batch.md b/src/qwenpaw/agents/skills/make-skill-zh/references/run-batch.md
+index 5eff510..7f7660d 100644
+--- a/src/qwenpaw/agents/skills/make-skill-zh/references/run-batch.md
++++ b/src/qwenpaw/agents/skills/make-skill-zh/references/run-batch.md
+@@ -84,3 +84,10 @@ run_tool_batch(
+ ```
+ 
+ `file_path` 使用绝对路径并调用存储文件，不要 inline 重建 actions。`args` 只包含真实 Batch 所需的值。只有最终 action 保留有用结果时才使用 `last_only=true`。测试是独立的计划选择：`batch: true` 不要求 `smoke` 或 `eval`。
++
++
++## 用于 Hub SOP 的工作流
++
++仅当用户希望在 Hub SOP 工作流中审批、复用时使用下面的兼容约定。为每个独立入口创建一个 scripts/*.batch.json。每份只包含 actions，每步只写 tool_name 和 arguments，顺序执行，最多 50 步。使用 args 引用参数、steps 引用已完成结果，不要将令牌或私密资料写进脚本。把样本数据换成参数。请在批准计划前向用户说明步骤和入口。
++
++可选工具为 sop_filter(rows,field,equals)，返回 rows；sop_reconcile(released,scheduled)，返回 missing 和 count；sop_report(missing)，返回 text；read_file(file_path)，返回 text；write_file(file_path,content)。Hub SOP 运行时文件只限本次运行的附件，文件名不带目录。普通对话试跑文件工具仍操作所在工作区，试跑须使用独立的安全文件名。超出此范围的任务继续按普通技能流程处理，并说明无法直接纳入本版 Hub SOP。发布后仍须在 Hub 中提交发布审批。
+diff --git a/src/qwenpaw/agents/tools/__init__.py b/src/qwenpaw/agents/tools/__init__.py
+index d070613..c2c833b 100644
+--- a/src/qwenpaw/agents/tools/__init__.py
++++ b/src/qwenpaw/agents/tools/__init__.py
+@@ -68,6 +68,7 @@ from .migration_compatibility import (  # noqa: E402
+     migration_compat_update,
+     migration_compat_write_file,
+ )
++from .sop_data import sop_filter, sop_reconcile, sop_report  # noqa: E402
+ from .run_tool_batch import run_tool_batch  # noqa: E402
+ from .mail_f1_tool import activate_f1_exploration_mode  # noqa: E402
+ 
+diff --git a/src/qwenpaw/agents/tools/sop_data.py b/src/qwenpaw/agents/tools/sop_data.py
+new file mode 100644
+index 0000000..aff7feb
+--- /dev/null
++++ b/src/qwenpaw/agents/tools/sop_data.py
+@@ -0,0 +1,89 @@
++"""Bounded, local data tools available both during Make Skill and in the SOP runner."""
++
++import json
++
++from agentscope.message import TextBlock, ToolResultState
++from agentscope.tool import ToolChunk
++
++from ...runtime.tool_registry import tool_descriptor
++
++
++def transform(name, kwargs):
++    if name == "sop_filter":
++        rows = kwargs["rows"]
++        if (
++            not isinstance(kwargs["field"], str)
++            or not isinstance(rows, list)
++            or not all(isinstance(r, dict) and kwargs["field"] in r for r in rows)
++        ):
++            raise ValueError("筛选字段缺失")
++        return {"rows": [r for r in rows if r[kwargs["field"]] == kwargs["equals"]]}
++    if name in ("sop_reconcile", "sop_report"):
++        for values in kwargs.values():
++            if not isinstance(values, list) or not all(
++                isinstance(x, str) and x.strip() for x in values
++            ):
++                raise ValueError("请提供零件号字符串数组，空数组表示无记录")
++        if name == "sop_reconcile":
++            missing = sorted(set(kwargs["released"]) - set(kwargs["scheduled"]))
++            return {"missing": missing, "count": len(missing)}
++        missing = kwargs["missing"]
++        return {"text": f"未排产零件共 {len(missing)} 件\n" + "\n".join(missing)}
++    raise ValueError("工具未开放")
++
++
++def chunk(name, **kwargs):
++    try:
++        if len(json.dumps(kwargs, ensure_ascii=False).encode()) > 65536:
++            raise ValueError("输入超过 64 KiB")
++        result = transform(name, kwargs)
++        state = ToolResultState.SUCCESS
++    except ValueError as e:
++        state = ToolResultState.ERROR
++        result = {"ok": False, "error": str(e)}
++    return ToolChunk(
++        is_last=True,
++        state=state,
++        content=[TextBlock(text=json.dumps(result, ensure_ascii=False))],
++    )
++
++
++@tool_descriptor(
++    tool_type="internal",
++    policy_name="SopReconcile",
++    ui_description="核对已发布和已排产的零件",
++)
++async def sop_reconcile(released: list[str], scheduled: list[str]) -> ToolChunk:
++    """Return missing part IDs and count using only the supplied lists.
++
++    Args:
++        released: IDs of released parts.
++        scheduled: IDs of scheduled parts.
++    """
++    return chunk("sop_reconcile", released=released, scheduled=scheduled)
++
++
++@tool_descriptor(
++    tool_type="internal", policy_name="SopReport", ui_description="生成未排产清单"
++)
++async def sop_report(missing: list[str]) -> ToolChunk:
++    """Return a text report for a list of missing part IDs.
++
++    Args:
++        missing: Unscheduled part IDs.
++    """
++    return chunk("sop_report", missing=missing)
++
++
++@tool_descriptor(
++    tool_type="internal", policy_name="SopFilter", ui_description="按字段精确筛选数据"
++)
++async def sop_filter(rows: list[dict], field: str, equals: str) -> ToolChunk:
++    """Return rows matching an exact string field.
++
++    Args:
++        rows: An array of JSON objects.
++        field: Field name shared by the rows.
++        equals: Required field value.
++    """
++    return chunk("sop_filter", rows=rows, field=field, equals=equals)
+diff --git a/src/qwenpaw/app/_app.py b/src/qwenpaw/app/_app.py
+index f921167..467387f 100644
+--- a/src/qwenpaw/app/_app.py
++++ b/src/qwenpaw/app/_app.py
+@@ -1123,6 +1123,8 @@ app.include_router(runtime_router)
+ 
+ 
+ app.include_router(api_router, prefix="/api")
++from ..sop_center.sources import router as sop_sources_router
++app.include_router(sop_sources_router, prefix="/api")
+ app.include_router(platform_callback_router)
+ app.include_router(platform_runtime_router)
+ 
+diff --git a/src/qwenpaw/hub/control_app.py b/src/qwenpaw/hub/control_app.py
+index ae1c79c..fc5718a 100644
+--- a/src/qwenpaw/hub/control_app.py
++++ b/src/qwenpaw/hub/control_app.py
+@@ -256,6 +256,7 @@ def create_hub_app(  # pylint: disable=too-many-statements
+     @asynccontextmanager
+     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+         platform_watch = asyncio.create_task(platform_connections.watch())
++        sop_watch = asyncio.create_task(sop_center.watch())
+         try:
+             await run_in_threadpool(model_gateway.recover)
+             model_networks.clear()
+@@ -268,6 +269,8 @@ def create_hub_app(  # pylint: disable=too-many-statements
+             async with model_listener.serve(bind_hosts):
+                 yield
+         finally:
++            sop_watch.cancel()
++            await asyncio.gather(sop_watch, return_exceptions=True)
+             platform_watch.cancel()
+             await asyncio.gather(platform_watch, return_exceptions=True)
+             if docker_pulls is not None:
+@@ -1593,6 +1596,12 @@ def create_hub_app(  # pylint: disable=too-many-statements
+         )
+         return response
+ 
++    from ..sop_center.hub import mount as mount_sop
++    sop_center = mount_sop(
++        app, runtime_service, hub_auth, credential_vault,
++        runtime_url, proxy_transport, require_user,
++    )
++
+     mount_platform_routes(
+         app,
+         platform_connections,
+@@ -1863,8 +1872,10 @@ def create_hub_app(  # pylint: disable=too-many-statements
+         if requested is not None:
+             return FileResponse(requested)
+         if index_file is not None:
+-            return FileResponse(
+-                index_file,
++            html = await run_in_threadpool(index_file.read_text, encoding="utf-8")
++            return Response(
++                html.replace("</body>", '<script defer src="/hub/sop/entry.js"></script></body>'),
++                media_type="text/html",
+                 headers={
+                     "Cache-Control": "no-cache, no-store, must-revalidate",
+                 },
+diff --git a/src/qwenpaw/sop_center/__init__.py b/src/qwenpaw/sop_center/__init__.py
+new file mode 100644
+index 0000000..c531473
+--- /dev/null
++++ b/src/qwenpaw/sop_center/__init__.py
+@@ -0,0 +1 @@
++"""Offline, versioned SOPs for QwenPaw Hub."""
+diff --git a/src/qwenpaw/sop_center/engine.py b/src/qwenpaw/sop_center/engine.py
+new file mode 100644
+index 0000000..f238a59
+--- /dev/null
++++ b/src/qwenpaw/sop_center/engine.py
+@@ -0,0 +1,262 @@
++"""Compile linear Make Skill Batch actions into native AgentScope milestones."""
++
++import json
++import re
++from dataclasses import dataclass
++
++from agentscope.event import CustomEvent
++from agentscope.message import TextBlock, ToolResultState
++from agentscope.sop import (
++    SOP,
++    SOPEngine,
++    SOPPhase,
++    SOPRunState,
++    SOPStepBase,
++    VerificationResult,
++)
++from agentscope.tool import ToolChunk
++
++from ..agents.tools.run_tool_batch import (
++    _resolve_args,
++    resolve_step_refs,
++    run_tool_batch,
++)
++from ..agents.tools.sop_data import transform
++from ..config.context import current_agent_state, current_toolkit
++
++# Replay-safe closed set. No host files, dynamic imports, network or credentials.
++FIELDS = {
++    "read_file": {"file_path"},
++    "write_file": {"file_path", "content"},
++    "sop_reconcile": {"released", "scheduled"},
++    "sop_report": {"missing"},
++    "sop_filter": {"rows", "field", "equals"},
++}
++REF = re.compile(r"\$\{(args|steps)\.([a-zA-Z0-9_.-]+)\}")
++FILE = re.compile(r"[\w-][\w.-]{0,119}")
++START = "$" + "{"
++
++
++def compact(obj):
++    return json.dumps(
++        obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True, allow_nan=False
++    )
++
++
++def check_size(obj, limit=65536):
++    if len(compact(obj).encode()) > limit:
++        raise ValueError("数据超出本地流程容量限制")
++
++
++def bindings(value):
++    if isinstance(value, dict):
++        for v in value.values():
++            yield from bindings(v)
++    elif isinstance(value, list):
++        for v in value:
++            yield from bindings(v)
++    elif isinstance(value, str):
++        if START in REF.sub("", value):
++            raise ValueError("只接受 args 和已完成步骤的引用")
++        yield from REF.findall(value)
++
++
++def validate(batch):
++    check_size(batch)
++    if isinstance(batch, list):
++        batch = {"actions": batch}
++    if not isinstance(batch, dict) or set(batch) != {"actions"}:
++        raise ValueError("Batch 顶层必须只有 actions")
++    actions = batch["actions"]
++    if not isinstance(actions, list) or not 1 <= len(actions) <= 50:
++        raise ValueError("每个流程须包含 1 至 50 个动作")
++    params = set()
++    for i, a in enumerate(actions):
++        if not isinstance(a, dict) or set(a) != {"tool_name", "arguments"}:
++            raise ValueError(
++                f"第 {i + 1} 步需要 tool_name 和 arguments，暂不接受额外控制字段"
++            )
++        name = a["tool_name"]
++        if not isinstance(name, str) or name not in FIELDS:
++            raise ValueError(f"第 {i + 1} 步未授权此工具，仅支持本地白名单")
++        if not isinstance(a["arguments"], dict) or set(a["arguments"]) != FIELDS[name]:
++            raise ValueError(f"{name} 参数必须为 {', '.join(sorted(FIELDS[name]))}")
++        refs = list(bindings(a["arguments"]))
++        if len(refs) > 32:
++            raise ValueError("单个动作最多引用 32 个值")
++        for kind, key in refs:
++            if len(key) > 128 or any(
++                not x or x in ("__proto__", "prototype", "constructor")
++                for x in key.split(".")
++            ):
++                raise ValueError("无效的参数路径")
++            if kind == "args":
++                params.add(key)
++            else:
++                num = key.split(".")[0]
++                if not num.isdigit() or int(num) >= i:
++                    raise ValueError(f"第 {i + 1} 步引用了尚未完成的步骤")
++    if any(
++        ".".join(key.split(".")[:i]) in params
++        for key in params
++        for i in range(1, len(key.split(".")))
++    ):
++        raise ValueError("参数不能同时作为对象和标量使用")
++    return actions, sorted(params)
++
++
++def preflight(actions, args, files):
++    check_size([args, files])
++    if any(not FILE.fullmatch(k) for k in files):
++        raise ValueError("文件名只能使用不含路径的普通文件名")
++    if START in compact(args):
++        raise ValueError("参数不能包含 Batch 表达式")
++    for item in actions:
++        _resolve_args(item["arguments"], args)
++
++
++def local_call(name, kwargs, files):
++    if name in ("read_file", "write_file"):
++        path = kwargs["file_path"]
++        if not isinstance(path, str) or not FILE.fullmatch(path):
++            raise ValueError("只允许本次运行附件的文件名")
++        if name == "read_file":
++            if path not in files:
++                raise ValueError("缺少输入附件")
++            return {"text": files[path]}
++        body = kwargs["content"]
++        return {
++            "file_path": path,
++            "content": body if isinstance(body, str) else compact(body),
++        }
++    return transform(name, kwargs)
++
++
++@dataclass
++class Scope:
++    owner: str
++    files: dict
++
++
++class LocalTools:
++    """Request-scoped QwenPaw batch adapter for isolated data transformations."""
++
++    async def call_tool(self, call, state):
++        result = local_call(call.name, json.loads(call.input), state.files)
++        check_size(result)
++        yield ToolChunk(
++            state=ToolResultState.SUCCESS, content=[TextBlock(text=compact(result))]
++        )
++
++
++async def invoke(action, index, prior, args, scope):
++    kwargs = resolve_step_refs(_resolve_args(action["arguments"], args), prior)
++    check_size(kwargs)
++    if START in compact(kwargs):
++        raise ValueError("不允许嵌套替换表达式")
++    tk = current_toolkit.set(LocalTools())
++    st = current_agent_state.set(scope)
++    try:
++        chunk = await run_tool_batch(
++            actions=[dict(tool_name=action["tool_name"], arguments=kwargs)],
++            stop_on_error=True,
++            maxstep=1,
++        )
++        body = json.loads(chunk.content[0].text)
++        results = body.get("results", [])
++        if (
++            body.get("ok") is not True
++            or len(results) != 1
++            or results[0].get("ok") is not True
++        ):
++            raise ValueError("动作执行失败，请检查参数类型和输入附件")
++        return dict(results[0], step=index)
++    finally:
++        current_toolkit.reset(tk)
++        current_agent_state.reset(st)
++
++
++class BatchStep(SOPStepBase):
++    def __init__(self, index, action, run):
++        super().__init__(
++            f"{index + 1} · {action['tool_name']}",
++            "运行已审核的本地动作",
++            max_attempts=1,
++        )
++        self.index, self.action, self.run = index, action, run
++
++    async def reply_stream(self, inputs, state):
++        state.phase = SOPPhase.RUNNING
++        prior = self.run["results"]
++        if len(prior) != self.index:
++            raise ValueError("检查点与动作序号不匹配")
++        files = dict(self.run["files"])
++        for row in prior:
++            if row["tool_name"] == "write_file":
++                files[row["file_path"]] = row["content"]
++        result = await invoke(
++            self.action,
++            self.index,
++            prior,
++            self.run["args"],
++            Scope(self.run["owner"], files),
++        )
++        check_size(prior + [result], 524288)
++        prior.append(result)
++        state.submission = [TextBlock(text=f"results[{self.index}]")]
++        state.verifications.append(VerificationResult(passed=True, verifier="batch"))
++        state.phase = SOPPhase.COMPLETED
++        yield CustomEvent(name="SOP_BATCH_RESULT", value={"index": self.index})
++
++
++class HumanReview(SOPStepBase):
++    def __init__(self, index, verdict):
++        super().__init__(
++            f"验收第 {index + 1} 步", "由另一位 Hub 管理员审阅输出", max_attempts=1
++        )
++        self.verdict = verdict
++
++    async def reply_stream(self, inputs, state):
++        if self.verdict is None:
++            state.phase = SOPPhase.AWAITING
++        else:
++            state.verifications.append(self.verdict)
++            state.phase = SOPPhase.COMPLETED if self.verdict.passed else SOPPhase.FAILED
++            state.submission = [
++                TextBlock(text="approved" if self.verdict.passed else "rejected")
++            ]
++        yield CustomEvent(name="SOP_REVIEW", value={"phase": state.phase.value})
++
++
++async def milestone(run, version, verdict=None):
++    """Run exactly one milestone per database commit, including human review."""
++    checkpoints = run["state"]
++    saved = SOPRunState.model_validate(checkpoints) if checkpoints else SOPRunState()
++    steps = []
++    for i, action in enumerate(version["actions"]):
++        steps.append(BatchStep(i, action, run))
++        if i + 1 in version["gates"]:
++            steps.append(HumanReview(i, verdict))
++    engine = SOPEngine(SOP(version["name"], steps), state=saved)
++    native = engine.reply_stream()
++    try:
++        async for event in native:
++            if getattr(event, "name", None) == "SOP_STEP_ENDED":
++                break
++    finally:
++        await native.aclose()
++    run["state"] = engine.state.model_dump(mode="json")
++    run["status"] = {
++        SOPPhase.COMPLETED: "completed",
++        SOPPhase.FAILED: "rejected",
++        SOPPhase.AWAITING: "awaiting",
++    }.get(engine.phase, "paused")
++    run["error"] = ""
++    run["next"] = next(
++        (
++            s.subject
++            for s, record in zip(steps, engine.state.steps)
++            if record.phase != SOPPhase.COMPLETED
++        ),
++        "",
++    )
+diff --git a/src/qwenpaw/sop_center/entry.js b/src/qwenpaw/sop_center/entry.js
+new file mode 100644
+index 0000000..af509df
+--- /dev/null
++++ b/src/qwenpaw/sop_center/entry.js
+@@ -0,0 +1,19 @@
++// This asset is injected only by the Hub console handler.
++(() => {
++  const link = document.createElement("a");
++  link.href = "/hub/sop";
++  link.textContent = "SOP 工作流 ↗";
++  link.style.cssText =
++    "position:fixed;right:18px;bottom:14px;z-index:90;background:#fff;color:#40358b;border:1px solid #d8d4eb;border-radius:18px;padding:6px 12px;font:500 13px system-ui;text-decoration:none;box-shadow:0 2px 8px #24144a12";
++  function update() {
++    if (
++      localStorage.getItem("qwenpaw_auth_token") &&
++      !location.pathname.includes("/login")
++    ) {
++      if (!link.isConnected) document.body.append(link);
++    } else link.remove();
++  }
++  update();
++  window.addEventListener("storage", update);
++  window.setInterval(update, 2500);
++})();
+diff --git a/src/qwenpaw/sop_center/hub.py b/src/qwenpaw/sop_center/hub.py
+new file mode 100644
+index 0000000..2aed497
+--- /dev/null
++++ b/src/qwenpaw/sop_center/hub.py
+@@ -0,0 +1,274 @@
++"""Hub routes. The installed Hub supplies identity, runtime ownership and vault."""
++
++import asyncio
++import logging
++import os
++from pathlib import Path
++from typing import Literal
++
++import httpx
++from agentscope.sop import VerificationResult
++from fastapi import APIRouter, Depends, HTTPException
++from fastapi.responses import FileResponse
++from pydantic import BaseModel, ConfigDict, Field
++from starlette.concurrency import run_in_threadpool
++
++from .engine import milestone
++from .sources import MAX_SCAN
++from .store import Store, load, require, visible
++
++logger = logging.getLogger(__name__)
++ROOT = Path(__file__).parent
++
++
++class Input(BaseModel):
++    model_config = ConfigDict(extra="forbid", strict=True)
++
++
++class Change(Input):
++    rev: int = Field(ge=1)
++    action: Literal["submit", "approve", "reject", "revoke"]
++    gates: list[int] = Field(default_factory=list, max_length=50)
++    note: str = Field("", max_length=500)
++
++
++class Start(Input):
++    rev: int = Field(ge=1)
++    request: str = Field(pattern=r"^[a-zA-Z0-9_-]{12,80}$")
++    args: dict = Field(default_factory=dict)
++    files: dict[str, str] = Field(default_factory=dict)
++
++
++class Advance(Input):
++    rev: int = Field(ge=1)
++    action: Literal["continue", "one", "approve", "reject", "cancel"]
++    note: str = Field("", max_length=500)
++
++
++class Upload(Input):
++    name: str = Field(pattern=r"^[\w-][\w.-]{0,89}$")
++    batch: dict | list
++
++
++class Center:
++    def __init__(self, root, auth, service, vault, url, transport):
++        self.db = Store(root / "sop")
++        self.auth, self.service, self.vault = auth, service, vault
++        self.url, self.transport = url, transport
++        self.scanning = {}
++        self.busy = set()
++        self.warnings = {}
++
++    async def sync(self, user, records=None):
++        async with self.scanning.setdefault(user.user_id, asyncio.Lock()):
++            if records is None:
++                records = await run_in_threadpool(self.service.list, user.user_id)
++            own = [r for r in records if r.owner_user_id == user.user_id]
++            record = next(
++                (r for r in own if r.metadata.get("hub_default") is True),
++                own[0] if own else None,
++            )
++            require(
++                record and record.state.value == "running", "请先启动个人运行环境", 503
++            )
++            token = await run_in_threadpool(
++                self.vault.get_runtime_secret,
++                tenant_id=record.tenant_id,
++                runtime_id=record.runtime_id,
++                name="QWENPAW_RUNTIME_INTERNAL_TOKEN",
++            )
++            require(token, "个人运行环境凭据不可用", 503)
++            try:
++                async with httpx.AsyncClient(
++                    transport=self.transport, trust_env=False, timeout=8
++                ) as client:
++                    async with client.stream(
++                        "GET",
++                        self.url(record, scheme="http", path="/api/sop-sources"),
++                        headers={"X-QwenPaw-Runtime-Token": token},
++                    ) as resp:
++                        resp.raise_for_status()
++                        raw = bytearray()
++                        async for data in resp.aiter_bytes():
++                            raw.extend(data)
++                            require(len(raw) <= MAX_SCAN * 2, "工作区返回内容过大", 413)
++                import json
++
++                doc = json.loads(raw)
++                require(
++                    isinstance(doc, dict)
++                    and isinstance(doc.get("items"), list)
++                    and len(doc["items"]) <= 100,
++                    "工作区清单异常",
++                    502,
++                )
++            except (httpx.HTTPError, ValueError, RecursionError) as exc:
++                raise HTTPException(
++                    502, "无法读取技能，请检查个人运行环境是否已安装 SOP 模块"
++                ) from exc
++            result = await run_in_threadpool(self.db.sync, user, doc["items"])
++            result["errors"] += [
++                s[:200] for s in doc.get("errors", [])[:50] if isinstance(s, str)
++            ]
++            self.warnings[user.user_id] = result["errors"]
++            return result
++
++    async def watch(self):
++        try:
++            delay = max(15, int(os.getenv("QWENPAW_SOP_SCAN_SECONDS", "60")))
++        except ValueError:
++            logger.warning("Invalid SOP scan interval; using 60 seconds")
++            delay = 60
++        while True:
++            try:
++                records = await run_in_threadpool(self.service.list)
++                for owner in {
++                    r.owner_user_id for r in records if r.state.value == "running"
++                }:
++                    try:
++                        user = await run_in_threadpool(self.auth.get_user, owner)
++                        if user and not user.disabled:
++                            await self.sync(user, records)
++                    except HTTPException as exc:
++                        self.warnings[owner] = [str(exc.detail)]
++            except Exception:
++                logger.exception("SOP discovery failed")
++            await asyncio.sleep(delay)
++
++    async def ensure_current(self, user, ref):
++        with self.db.tx(False) as db:
++            v = visible(load(db, "versions", ref), user, True)
++        if v["source"].startswith("runtime/"):
++            await self.sync(user)
++
++    async def advance(self, user, ref, body):
++        review = body.action in ("approve", "reject")
++        r, v = self.db.fetch(user, ref, body.rev, review)
++        require(ref not in self.busy, "运行正在推进中")
++        self.busy.add(ref)
++        try:
++            if body.action == "cancel":
++                require(r["status"] in ("paused", "awaiting", "error"))
++                r.update(status="cancelled", next="")
++                self.db.save(user, r, "取消运行")
++                return r
++            if review:
++                require(r["status"] == "awaiting")
++                require(
++                    body.action == "approve" or body.note.strip(), "驳回需说明原因", 422
++                )
++                if body.action == "approve" and v["source"].startswith("runtime/"):
++                    owner = await run_in_threadpool(self.auth.get_user, r["owner"])
++                    require(owner and not owner.disabled, "创建人不可用")
++                    await self.ensure_current(owner, v["id"])
++                    r, v = self.db.fetch(user, ref, body.rev, review)
++                verdict = VerificationResult(
++                    passed=body.action == "approve",
++                    message=body.note,
++                    verifier=user.user_id,
++                )
++                await milestone(r, v, verdict)
++                self.db.save(
++                    user, r, "验收通过" if verdict.passed else "验收驳回", body.note
++                )
++                return r
++            require(r["status"] in ("paused", "error"), "此状态不可恢复")
++            await self.ensure_current(user, v["id"])
++            while True:
++                r, v = self.db.fetch(user, ref, r["rev"])
++                try:
++                    await milestone(r, v)
++                except Exception as exc:
++                    # Discard any partial in-memory result. Only pure functions may retry.
++                    r, _ = self.db.fetch(user, ref, r["rev"])
++                    r.update(
++                        status="error",
++                        error=str(exc)[:180]
++                        if type(exc) is ValueError
++                        else "动作未完成，请检查输入或服务日志",
++                    )
++                    logger.warning("SOP %s stopped (%s)", ref, type(exc).__name__)
++                    self.db.save(user, r, "动作失败", r["next"])
++                    break
++                self.db.save(
++                    user,
++                    r,
++                    {"awaiting": "等待验收", "completed": "完成运行"}.get(
++                        r["status"], "保存检查点"
++                    ),
++                    f"{len(r['results'])}/{r['total']}",
++                )
++                if body.action == "one" or r["status"] != "paused":
++                    break
++                await asyncio.sleep(0)
++            return r
++        finally:
++            self.busy.discard(ref)
++
++
++def mount(app, service, auth, vault, url, transport, require_user):
++    center = Center(service.root_dir, auth, service, vault, url, transport)
++    app.state.sop = center
++    api = APIRouter(prefix="/api/hub/sop", tags=["Hub SOP"])
++
++    @app.get("/hub/sop", include_in_schema=False)
++    def page():
++        return FileResponse(
++            ROOT / "index.html",
++            headers={
++                "Cache-Control": "no-store",
++                "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'",
++            },
++        )
++
++    @app.get("/hub/sop/{asset}", include_in_schema=False)
++    def assets(asset: str):
++        require(asset in ("sop.css", "sop.js", "entry.js"), "无此资源", 404)
++        return FileResponse(ROOT / asset, headers={"Cache-Control": "no-cache"})
++
++    @api.get("")
++    def overview(user=Depends(require_user)):
++        return center.db.overview(user) | {
++            "warnings": center.warnings.get(user.user_id, [])
++        }
++
++    @api.post("/sync")
++    async def sync(user=Depends(require_user)):
++        return await center.sync(user)
++
++    @api.post("/import")
++    def upload(body: Upload, user=Depends(require_user)):
++        result = center.db.sync(
++            user,
++            [
++                dict(
++                    agent="local",
++                    skill=body.name,
++                    file=body.name + ".batch.json",
++                    batch=body.batch,
++                )
++            ],
++            manual=True,
++        )
++        require(not result["errors"], "；".join(result["errors"]), 422)
++        return result
++
++    @api.post("/versions/{ref}")
++    def decide(ref: str, body: Change, user=Depends(require_user)):
++        return center.db.decide(user, ref, body)
++
++    @api.post("/versions/{ref}/runs")
++    async def start(ref: str, body: Start, user=Depends(require_user)):
++        await center.ensure_current(user, ref)
++        return center.db.create(user, ref, body)
++
++    @api.get("/runs/{ref}")
++    def detail(ref: str, user=Depends(require_user)):
++        return center.db.detail(user, ref)
++
++    @api.post("/runs/{ref}")
++    async def act(ref: str, body: Advance, user=Depends(require_user)):
++        return await center.advance(user, ref, body)
++
++    app.include_router(api)
++    return center
+diff --git a/src/qwenpaw/sop_center/index.html b/src/qwenpaw/sop_center/index.html
+new file mode 100644
+index 0000000..6ac6ea6
+--- /dev/null
++++ b/src/qwenpaw/sop_center/index.html
+@@ -0,0 +1,52 @@
++<!doctype html>
++<html lang="zh-CN">
++  <head>
++    <meta charset="utf-8" />
++    <meta name="viewport" content="width=device-width,initial-scale=1" />
++    <title>工作流 · QwenPaw Hub</title>
++    <link rel="stylesheet" href="/hub/sop/sop.css" />
++    <script src="/hub/sop/sop.js" defer></script>
++  </head>
++  <body>
++    <header>
++      <div>
++        <a href="/" class="brand"><span class="logo">Q</span>QwenPaw Hub</a>
++        <span class="divider">/</span><b>工作流</b><span id="account"></span
++        ><a href="/">返回控制台 ↗</a>
++      </div>
++    </header>
++    <main>
++      <section class="line">
++        <div>
++          <h1>SOP 工作流</h1>
++          <p>将已启用的技能保存为可审批、可恢复的流程。</p>
++        </div>
++        <div class="row">
++          <button data-do="reload">刷新</button
++          ><button data-do="sync">同步技能</button
++          ><button class="primary" data-do="import">导入 Batch</button>
++        </div>
++      </section>
++      <div id="notice" role="status"></div>
++      <nav id="tabs" aria-label="视图"></nav>
++      <div id="grid">
++        <section id="master"></section>
++        <section id="detail"></section>
++      </div>
++      <footer>
++        AgentScope SOP · 本地运行　｜　只处理本次运行的参数和附件，单次输入上限
++        64 KiB。
++      </footer>
++    </main>
++    <dialog id="modal">
++      <form id="form">
++        <div id="fields"></div>
++        <p id="problem" role="alert"></p>
++        <div class="row end">
++          <button type="button" data-do="close">取消</button
++          ><button type="submit" id="submit" class="primary">确认</button>
++        </div>
++      </form>
++    </dialog>
++  </body>
++</html>
+diff --git a/src/qwenpaw/sop_center/sop.css b/src/qwenpaw/sop_center/sop.css
+new file mode 100644
+index 0000000..6bade07
+--- /dev/null
++++ b/src/qwenpaw/sop_center/sop.css
+@@ -0,0 +1,470 @@
++* {
++  box-sizing: border-box;
++}
++:root {
++  --bg: #f6f7fb;
++  --ink: #202435;
++  --muted: #646e82;
++  --border: #e1e5ee;
++  --purple: #5545bb;
++  --light: #f2f0ff;
++}
++body {
++  margin: 0;
++  background: var(--bg);
++  color: var(--ink);
++  font:
++    14px/1.6 system-ui,
++    "Noto Sans CJK SC",
++    "Microsoft Yahei",
++    sans-serif;
++}
++header {
++  background: #fff;
++  border-bottom: 1px solid var(--border);
++}
++header > div,
++main {
++  width: min(1220px, 94vw);
++  margin: auto;
++}
++header > div,
++.row,
++.brand,
++.line,
++nav {
++  display: flex;
++  align-items: center;
++  gap: 10px;
++  flex-wrap: wrap;
++}
++header > div {
++  height: 64px;
++  gap: 16px;
++}
++.brand {
++  font-weight: 700;
++  font-size: 17px;
++  letter-spacing: -0.3px;
++  color: var(--ink);
++}
++.logo {
++  background: var(--purple);
++  color: white;
++  width: 29px;
++  height: 29px;
++  border-radius: 10px;
++  display: grid;
++  place-items: center;
++}
++a {
++  color: var(--purple);
++  text-decoration: none;
++}
++#account {
++  margin-left: auto;
++  font-size: 13px;
++  color: var(--muted);
++}
++.divider {
++  color: #bcc1d2;
++}
++.line {
++  justify-content: space-between;
++  margin: 32px 0 21px;
++}
++h1,
++h2,
++h3,
++p {
++  margin: 0;
++}
++h1 {
++  font-size: 28px;
++  letter-spacing: -1px;
++}
++h2 {
++  font-size: 19px;
++  overflow-wrap: anywhere;
++}
++h3 {
++  font-size: 15px;
++  margin: 20px 0 10px;
++}
++p,
++small,
++footer {
++  color: var(--muted);
++  overflow-wrap: anywhere;
++}
++small {
++  font-size: 12px;
++}
++button,
++input,
++textarea,
++select {
++  font: inherit;
++  color: inherit;
++  background: white;
++  border: 1px solid #d7dce6;
++  border-radius: 8px;
++  padding: 8px 15px;
++}
++button {
++  cursor: pointer;
++  font-weight: 500;
++  transition: background 0.15s;
++}
++button:hover {
++  background: #f6f5ff;
++  border-color: var(--purple);
++  color: var(--purple);
++}
++button:focus-visible,
++a:focus-visible {
++  outline: 3px solid #aa9ef8;
++}
++button:disabled {
++  opacity: 0.5;
++  cursor: wait;
++}
++.primary {
++  background: var(--purple);
++  border-color: var(--purple);
++  color: #fff;
++}
++.primary:hover {
++  background: #413397;
++  color: white;
++}
++.danger,
++#problem {
++  color: #b03737;
++}
++nav {
++  border-bottom: 1px solid var(--border);
++  gap: 22px;
++  margin-bottom: 22px;
++}
++nav button {
++  background: none;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  padding: 10px 2px;
++  color: var(--muted);
++  font-size: 15px;
++}
++nav .active {
++  color: var(--purple);
++  border-color: var(--purple);
++  font-weight: 650;
++}
++nav em {
++  font: 12px system-ui;
++  font-style: normal;
++  background: #e7eaf2;
++  border-radius: 6px;
++  padding: 2px 6px;
++}
++#grid {
++  display: grid;
++  grid-template-columns: minmax(285px, 32%) minmax(0, 1fr);
++  gap: 20px;
++  align-items: start;
++}
++#master,
++#detail {
++  background: white;
++  border: 1px solid var(--border);
++  border-radius: 14px;
++  overflow: hidden;
++  box-shadow: 0 3px 6px #25254a03;
++}
++#master {
++  max-height: 70vh;
++  overflow-y: auto;
++}
++#detail {
++  padding: 23px 26px;
++  min-height: 380px;
++}
++#detail .line {
++  margin: 0 0 10px;
++}
++.search {
++  padding: 14px;
++  border-bottom: 1px solid var(--border);
++}
++input:not([type="checkbox"]),
++textarea {
++  width: 100%;
++  padding: 9px 12px;
++}
++.card {
++  display: block;
++  width: 100%;
++  text-align: left;
++  padding: 16px 17px;
++  border: 0;
++  border-radius: 0;
++  border-bottom: 1px solid var(--border);
++  position: relative;
++  overflow-wrap: anywhere;
++}
++.card:last-child {
++  border-bottom: 0;
++}
++.card.selected {
++  background: #f5f4ff;
++  box-shadow: inset 3px 0 var(--purple);
++}
++.card .row {
++  justify-content: space-between;
++  margin-bottom: 6px;
++}
++.pill {
++  font-size: 12px;
++  display: inline-block;
++  padding: 3px 9px;
++  color: #59647b;
++  background: #edf0f6;
++  border-radius: 6px;
++  white-space: nowrap;
++}
++.pill.approved,
++.pill.completed {
++  color: #0e765d;
++  background: #e5f7ef;
++}
++.pill.pending,
++.pill.awaiting {
++  color: #8c5400;
++  background: #fff1d7;
++}
++.pill.rejected,
++.pill.error,
++.warning {
++  color: #a02e33;
++  background: #fff0ef;
++}
++.pill.paused {
++  color: #5145ab;
++  background: #eeeafe;
++}
++hr {
++  border: none;
++  border-top: 1px solid var(--border);
++  margin: 20px 0;
++}
++.step {
++  display: grid;
++  grid-template-columns: 30px minmax(0, 1fr);
++  gap: 10px;
++  margin: 8px 0;
++  padding: 11px;
++  background: #f8f9fc;
++  border: 1px solid #e8ebf2;
++  border-radius: 10px;
++}
++.index {
++  width: 27px;
++  height: 27px;
++  background: #e9e5ff;
++  color: var(--purple);
++  font-weight: 650;
++  display: grid;
++  place-items: center;
++  border-radius: 50%;
++}
++pre,
++code,
++textarea {
++  font:
++    13px/1.6 ui-monospace,
++    Consolas,
++    monospace;
++  white-space: pre-wrap;
++  overflow-wrap: anywhere;
++}
++pre {
++  margin: 5px 0;
++  color: #485875;
++  max-height: 270px;
++  overflow-y: auto;
++}
++code {
++  background: var(--light);
++  color: var(--purple);
++  padding: 2px 4px;
++  border-radius: 4px;
++}
++.action {
++  display: flex;
++  gap: 10px;
++  align-items: center;
++  flex-wrap: wrap;
++  margin-top: 20px;
++}
++.end {
++  justify-content: flex-end;
++  margin-top: 18px;
++}
++.empty {
++  padding: 44px 18px;
++  text-align: center;
++}
++.empty p {
++  margin: 10px auto;
++  max-width: 460px;
++}
++.note,
++.warning {
++  padding: 12px 15px;
++  border-radius: 9px;
++  margin: 12px 0;
++  overflow-wrap: anywhere;
++  white-space: pre-wrap;
++}
++.note {
++  background: var(--light);
++  color: #403986;
++}
++dialog {
++  max-width: min(520px, 94vw);
++  width: 100%;
++  padding: 24px;
++  border: 0;
++  border-radius: 16px;
++  color: var(--ink);
++}
++dialog::backdrop {
++  background: #13173558;
++}
++label {
++  display: block;
++  margin: 12px 0 4px;
++}
++input[type="checkbox"] {
++  accent-color: var(--purple);
++}
++textarea {
++  resize: vertical;
++}
++summary {
++  cursor: pointer;
++  margin-top: 14px;
++  color: var(--purple);
++}
++footer {
++  text-align: center;
++  padding: 26px;
++  font-size: 12px;
++}
++@media (max-width: 760px) {
++  #grid {
++    grid-template-columns: 1fr;
++  }
++  #master {
++    max-height: 260px;
++  }
++  #detail {
++    padding: 16px;
++    min-height: 250px;
++  }
++  header > div {
++    gap: 8px;
++    height: auto;
++    padding: 12px 0;
++  }
++  header b,
++  .divider {
++    display: none;
++  }
++  nav {
++    gap: 11px;
++  }
++  nav button {
++    font-size: 14px;
++  }
++  .line {
++    margin: 20px 0;
++  }
++  button {
++    padding: 7px 11px;
++  }
++  .brand {
++    font-size: 15px;
++  }
++  #account {
++    font-size: 11px;
++  }
++}
++
++.excerpt {
++  white-space: pre-wrap;
++  max-height: 135px;
++  overflow: auto;
++  overflow-wrap: anywhere;
++  margin-top: 6px;
++  font-size: 14px;
++  color: #405065;
++}
++.done {
++  background: #fff;
++  border-color: #e1e7ec;
++  padding: 15px 14px;
++}
++.done .index {
++  background: #e5f6ee;
++  color: #14765f;
++}
++.done summary {
++  font-size: 12px;
++  margin: 6px 0 0;
++  color: #726c93;
++}
++.done button {
++  padding: 6px 12px;
++  margin-left: auto;
++  font-size: 13px;
++}
++.log {
++  padding: 6px 0;
++  display: flex;
++  gap: 12px;
++  align-items: baseline;
++}
++.log p,
++.log pre {
++  display: inline;
++  margin-left: 10px;
++  font-size: 12px;
++}
++.log > div {
++  overflow-wrap: anywhere;
++}
++.dot {
++  width: 7px;
++  height: 7px;
++  border-radius: 50%;
++  background: #978ad5;
++  flex-shrink: 0;
++}
++progress {
++  width: 100%;
++  height: 6px;
++  accent-color: #158067;
++  display: block;
++  margin: 14px 0 20px;
++  border-radius: 4px;
++  overflow: hidden;
++  border: none;
++}
++progress::-webkit-progress-bar {
++  background: #e4e7f0;
++}
++progress::-webkit-progress-value {
++  background: #16806a;
++}
+diff --git a/src/qwenpaw/sop_center/sop.js b/src/qwenpaw/sop_center/sop.js
+new file mode 100644
+index 0000000..fbba355
+--- /dev/null
++++ b/src/qwenpaw/sop_center/sop.js
+@@ -0,0 +1,614 @@
++"use strict";
++const el = (id) => document.getElementById(id);
++const escapeText = (x) =>
++  String(x ?? "").replace(
++    /[<>&"']/g,
++    (m) =>
++      ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" })[
++        m
++      ],
++  );
++const pretty = (x) => escapeText(JSON.stringify(x, null, 2));
++const when = (x) =>
++  new Date(x * 1000).toLocaleString("zh-CN", { hour12: false });
++const toolLabels = {
++  read_file: "读取文本附件",
++  write_file: "生成结果附件",
++  sop_filter: "按字段筛选记录",
++  sop_reconcile: "核对设计发布与排产",
++  sop_report: "编制未排产清单",
++};
++const titleOf = (name) => escapeText(toolLabels[name] || name);
++const labels = {
++  draft: "草稿",
++  pending: "待审批",
++  approved: "已发布",
++  rejected: "已驳回",
++  paused: "可继续",
++  awaiting: "待验收",
++  completed: "已完成",
++  cancelled: "已取消",
++  error: "执行失败",
++  archived: "已归档",
++};
++const pill = (s) => '<span class="pill ' + s + '">' + labels[s] + "</span>";
++const btn = (doit, text, cls = "") =>
++  '<button type="button" class="' +
++  cls +
++  '" data-do="' +
++  doit +
++  '">' +
++  text +
++  "</button>";
++const empty = (title, text) =>
++  '<div class="empty"><h2>' + title + "</h2><p>" + text + "</p></div>";
++const note = (text, warn = false) =>
++  text
++    ? '<div class="' +
++      (warn ? "warning" : "note") +
++      '">' +
++      escapeText(text) +
++      "</div>"
++    : "";
++let db,
++  tab = "versions",
++  selected = "",
++  current,
++  filter = "",
++  submit,
++  waiting = false,
++  serial = 0;
++const prefix = "/api/hub/sop";
++async function api(path = "", data) {
++  const token = localStorage.getItem("qwenpaw_auth_token");
++  const response = await fetch(prefix + path, {
++    method: data ? "POST" : "GET",
++    cache: "no-store",
++    headers: {
++      Authorization: "Bearer " + (token || ""),
++      "Content-Type": "application/json",
++    },
++    body: data ? JSON.stringify(data) : undefined,
++  });
++  if (response.status === 401) {
++    for (const id of ["master", "detail", "account", "tabs", "fields"])
++      el(id).replaceChildren();
++    if (el("modal").open) el("modal").close();
++    throw Error("请先登录 QwenPaw Hub，再进入工作流。");
++  }
++  const result = await response.json();
++  if (!response.ok)
++    throw Error(
++      typeof result.detail === "string"
++        ? result.detail
++        : "请求未通过校验，请检查文件名、格式或输入参数。",
++    );
++  return result;
++}
++function showError(err) {
++  el("notice").innerHTML = note(err.message, true);
++}
++function pageRows() {
++  if (tab === "queue")
++    return [
++      ...db.versions.filter((v) => v.current && v.status === "pending"),
++      ...db.runs.filter((r) => r.status === "awaiting" && r.available),
++    ];
++  return db[tab];
++}
++function list() {
++  const rows = pageRows();
++  const q = filter.toLowerCase();
++  const shown = rows.filter((v) =>
++    JSON.stringify([
++      v.id,
++      v.name,
++      v.username,
++      v.source,
++      v.actor,
++      v.event,
++      v.ref,
++      labels[v.status],
++    ])
++      .toLowerCase()
++      .includes(q),
++  );
++  if (!shown.some((v) => v.id === selected)) selected = shown[0]?.id || "";
++  if (tab === "events") selected = "";
++  el("cards").innerHTML =
++    shown
++      .map((v) =>
++        tab === "events"
++          ? '<button class="card" data-ref="' +
++            v.ref +
++            '"><b>' +
++            escapeText(v.event) +
++            "</b><p>" +
++            escapeText(v.actor) +
++            " · " +
++            when(v.ts) +
++            "</p><small>" +
++            escapeText(v.ref.slice(0, 12)) +
++            "</small></button>"
++          : '<button class="card ' +
++            (selected === v.id ? "selected" : "") +
++            '" data-ref="' +
++            v.id +
++            '"><div class="row"><b>' +
++            escapeText(v.name) +
++            "</b>" +
++            pill(v.current === false ? "archived" : v.status) +
++            "</div><p>" +
++            escapeText(v.username) +
++            " · v" +
++            v.number +
++            " · " +
++            (v.version
++              ? v.done + " / " + v.total + " 步"
++              : v.actions.length + " 个动作") +
++            "</p><small>" +
++            when(v.created) +
++            "</small></button>",
++      )
++      .join("") || empty("暂无记录", q ? "试试其他关键词" : "");
++}
++function trace(ref) {
++  return db.events
++    .filter((e) => e.ref === ref)
++    .map(
++      (e) =>
++        '<div class="log"><div class="dot"></div><div><b>' +
++        escapeText(e.event) +
++        "</b><p>" +
++        escapeText(e.actor) +
++        " · " +
++        when(e.ts) +
++        "</p><pre>" +
++        escapeText(e.note) +
++        "</pre></div></div>",
++    )
++    .join("");
++}
++function heading(v) {
++  return (
++    '<div class="line"><h2>' +
++    escapeText(v.name) +
++    "　<small>v" +
++    v.number +
++    "</small></h2>" +
++    pill(v.current === false ? "archived" : v.status) +
++    "</div><p>" +
++    escapeText(v.username) +
++    " · " +
++    when(v.created) +
++    "</p>"
++  );
++}
++function detailVersion(v) {
++  const mine = db.me.id === v.owner,
++    admin = db.me.admin && !mine;
++  let actions = "";
++  if (v.current && mine && ["draft", "rejected"].includes(v.status))
++    actions += btn("submit", "提交审批", "primary");
++  if (v.current && admin && v.status === "pending")
++    actions +=
++      btn("approve", "批准发布", "primary") + btn("reject", "驳回", "danger");
++  if (v.current && admin && v.status === "approved")
++    actions += btn("revoke", "撤销发布", "danger");
++  if (v.current && mine && v.status === "approved")
++    actions += btn("start", "发起运行", "primary");
++  return (
++    heading(v) +
++    "<small>" +
++    escapeText(v.source) +
++    '</small><div class="action">' +
++    actions +
++    "</div>" +
++    note(v.note) +
++    (!actions && v.status === "pending" && mine
++      ? note("请由非创建者的 Hub 管理员审批。")
++      : "") +
++    "<hr><h3>执行步骤</h3>" +
++    v.actions
++      .map(
++        (a, i) =>
++          '<div class="step"><div class="index">' +
++          (i + 1) +
++          "</div><div><b>" +
++          titleOf(a.tool_name) +
++          "　<small>" +
++          escapeText(a.tool_name) +
++          "</small>" +
++          "</b><pre>" +
++          pretty(a.arguments) +
++          "</pre>" +
++          (v.gates.includes(i + 1)
++            ? pill("awaiting") + " 完成此步后需人工验收"
++            : "") +
++          "</div></div>",
++      )
++      .join("") +
++    "<h3>运行参数</h3><p>" +
++    v.params.map((k) => "<code>" + escapeText(k) + "</code>").join("　") +
++    (v.params.length ? "" : "无") +
++    "</p><details><summary>版本摘要与审批记录</summary><pre>SHA-256　" +
++    escapeText(v.digest) +
++    "</pre>" +
++    trace(v.id) +
++    "</details>"
++  );
++}
++function resultRow(r, i) {
++  let summary;
++  if (r.tool_name === "sop_reconcile")
++    summary =
++      r.count +
++      " 件未排产" +
++      (r.count ? "　" + r.missing.slice(0, 12).join(" · ") : "");
++  else if (r.tool_name === "sop_filter")
++    summary = "匹配 " + r.rows.length + " 条记录";
++  else summary = r.file_path || r.text || "";
++  return (
++    '<div class="step done"><div class="index">✓</div><div><div class="row"><b>' +
++    titleOf(r.tool_name) +
++    "</b><small>" +
++    escapeText(r.tool_name) +
++    "</small>" +
++    (r.tool_name === "write_file"
++      ? btn("save" + i, "下载附件", "primary")
++      : "") +
++    '</div><div class="excerpt">' +
++    escapeText(summary) +
++    "</div><details><summary>查看原始结果</summary><pre>" +
++    pretty(r) +
++    "</pre></details></div></div>"
++  );
++}
++function detailRun(v) {
++  const mine = v.owner === db.me.id,
++    admin = db.me.admin && !mine;
++  let actions = "";
++  if (v.available) {
++    if (mine && ["paused", "error"].includes(v.status))
++      actions +=
++        btn("continue", "继续运行", "primary") + btn("one", "单步执行");
++    if (admin && v.status === "awaiting")
++      actions +=
++        btn("pass", "通过验收", "primary") +
++        btn("refuse", "驳回验收", "danger");
++    if (mine && ["paused", "error", "awaiting"].includes(v.status))
++      actions += btn("cancel", "取消运行", "danger");
++  }
++  return (
++    heading(v) +
++    "<small>运行编号　" +
++    v.id +
++    "</small>" +
++    note(v.error, true) +
++    (!v.available ? note("流程版本已变更或撤销。此记录仅供查阅。", true) : "") +
++    (actions ? '<div class="action">' + actions + "</div>" : "") +
++    "<hr><h3>完成 " +
++    v.results.length +
++    " / " +
++    v.total +
++    " 个动作</h3>" +
++    (v.next ? "<p>停留位置　" + escapeText(v.next) + "</p>" : "") +
++    '<progress aria-label="已完成动作" value="' +
++    v.results.length +
++    '" max="' +
++    v.total +
++    '"></progress>' +
++    v.results.map(resultRow).join("") +
++    "<details><summary>输入与原生检查点</summary><pre>" +
++    pretty({ args: v.args, files: Object.keys(v.files), state: v.state }) +
++    "</pre></details><h3>运行记录</h3>" +
++    trace(v.id)
++  );
++}
++async function detail() {
++  const ticket = ++serial;
++  current = null;
++  if (tab === "events") {
++    const ref =
++      el("cards").querySelector(".selected")?.dataset.ref ||
++      el("cards").querySelector(".card")?.dataset.ref;
++    el("detail").innerHTML = ref
++      ? "<h2>审计记录</h2><small>" + ref + "</small>" + trace(ref)
++      : empty("暂无审计记录", "");
++    return;
++  }
++  const row = pageRows().find((v) => v.id === selected);
++  if (!row) {
++    el("detail").innerHTML =
++      tab === "versions"
++        ? empty(
++            "从一次成功的对话开始",
++            "在工作区启用 Make Skill，输入 <code>/make-skill 流程名称</code> 并选择 Batch。发布后系统会扫描技能，也可以导入本地文件。",
++          )
++        : empty(tab === "queue" ? "当前没有待审事项" : "暂无运行", "");
++    return;
++  }
++  if (row.version) {
++    el("detail").textContent = "正在读取检查点…";
++    const run = await api("/runs/" + row.id);
++    if (ticket !== serial) return;
++    current = run;
++    el("detail").innerHTML = detailRun(run);
++  } else {
++    current = row;
++    el("detail").innerHTML = detailVersion(row);
++  }
++}
++async function draw() {
++  const names = {
++    versions: "流程库",
++    queue: "审批与验收",
++    runs: "运行记录",
++    events: "审计",
++  };
++  el("tabs").innerHTML = Object.entries(names)
++    .map(
++      ([id, name]) =>
++        '<button data-tab="' +
++        id +
++        '" class="' +
++        (tab === id ? "active" : "") +
++        '">' +
++        name +
++        (id === "queue"
++          ? " <em>" +
++            (db.versions.filter((v) => v.current && v.status === "pending")
++              .length +
++              db.runs.filter((v) => v.status === "awaiting" && v.available)
++                .length) +
++            "</em>"
++          : "") +
++        "</button>",
++    )
++    .join("");
++  el("master").innerHTML =
++    '<div class="search"><input id="search" aria-label="搜索" placeholder="搜索名称、成员、编号" value="' +
++    escapeText(filter) +
++    '"></div><div id="cards"></div>';
++  el("search").oninput = (e) => {
++    filter = e.target.value;
++    list();
++    detail().catch(showError);
++  };
++  list();
++  await detail();
++}
++async function reload(msg = "") {
++  db = await api();
++  el("account").textContent =
++    db.me.name + (db.me.admin ? " · 管理员" : " · 成员");
++  el("notice").innerHTML = note(msg) + note(db.warnings.join("\n"), true);
++  await draw();
++}
++function popup(title, html, label, handler) {
++  el("fields").innerHTML = "<h2>" + title + "</h2>" + html;
++  el("problem").textContent = "";
++  el("submit").textContent = label;
++  submit = handler;
++  el("modal").showModal();
++}
++const noteField =
++  '<label for="reason">审批意见</label><textarea id="reason" maxlength="500" rows="3" placeholder="驳回或撤销时必填"></textarea>';
++function openImport() {
++  popup(
++    "导入 Batch",
++    '<p>同名文件有变化时生成新草稿，旧版本将归档。请选择 Make Skill 的 .batch.json 文件。</p><label for="batch">本地文件</label><input type="file" id="batch" accept=".json" required><details><summary>允许的动作</summary><p>read_file 与 write_file 仅操作本次运行的文本附件。支持 sop_filter、sop_reconcile、sop_report。拒绝脚本和外部网络调用。</p></details>',
++    "生成草稿",
++    async () => {
++      const f = el("batch").files[0];
++      if (!f.name.endsWith(".batch.json") || f.size > 65536)
++        throw Error("请选择 64 KiB 以内的 .batch.json 文件");
++      const d = await api("/import", {
++        name: f.name.slice(0, -11),
++        batch: JSON.parse(await f.text()),
++      });
++      selected = d.created[0] || "";
++      tab = "versions";
++      filter = "";
++      return d.created.length ? "已生成待提交草稿" : "文件没有变化，沿用原版本";
++    },
++  );
++}
++function openRun(v) {
++  const data = Object.create(null);
++  for (const k of v.params) {
++    let node = data;
++    const parts = k.split(".");
++    for (const name of parts.slice(0, -1)) {
++      node[name] ??= Object.create(null);
++      node = node[name];
++    }
++    node[parts.at(-1)] = ["scheduled", "released", "rows"].includes(k)
++      ? []
++      : "";
++  }
++  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) =>
++    x.toString(16).padStart(2, "0"),
++  ).join("");
++  popup(
++    "发起运行",
++    '<label for="args">输入参数 · JSON</label><textarea rows="6" id="args">' +
++      pretty(data) +
++      '</textarea><label for="attachments">输入附件（可选，UTF-8 文本）</label><input type="file" multiple id="attachments"><label><input type="checkbox" id="single"> 仅执行第一步并保存检查点</label>',
++    "开始运行",
++    async () => {
++      const files = Object.create(null);
++      for (const f of el("attachments").files) {
++        if (f.size > 65536 || Object.hasOwn(files, f.name))
++          throw Error("文件过大或重名");
++        files[f.name] = await f.text();
++      }
++      const run = await api("/versions/" + v.id + "/runs", {
++        rev: v.rev,
++        request: id,
++        args: JSON.parse(el("args").value),
++        files,
++      });
++      selected = run.id;
++      tab = "runs";
++      filter = "";
++      if (run.rev === 1)
++        await api("/runs/" + run.id, {
++          rev: run.rev,
++          action: el("single").checked ? "one" : "continue",
++        });
++      return "运行已保存";
++    },
++  );
++}
++function decide(op, v) {
++  const titles = {
++    submit: "提交审批",
++    approve: "批准发布",
++    reject: "驳回",
++    revoke: "撤销发布",
++    pass: "通过验收",
++    refuse: "驳回验收",
++    cancel: "取消运行",
++  };
++  const opts =
++    op === "submit"
++      ? "<p>勾选需要在动作完成后暂停并人工验收的位置。</p>" +
++        v.actions
++          .map(
++            (a, i) =>
++              '<label><input type="checkbox" name="gate" value="' +
++              (i + 1) +
++              '" ' +
++              (v.gates.includes(i + 1) ? "checked" : "") +
++              "> 第 " +
++              (i + 1) +
++              " 步 · " +
++              titleOf(a.tool_name) +
++              "　<small>" +
++              escapeText(a.tool_name) +
++              "</small>" +
++              "</label>",
++          )
++          .join("")
++      : "";
++  popup(
++    titles[op],
++    "<p>" +
++      escapeText(v.name) +
++      " · v" +
++      v.number +
++      "</p>" +
++      opts +
++      (op === "cancel" ? "<p>取消后将无法恢复。</p>" : noteField),
++    titles[op],
++    async () => {
++      const body = {
++        rev: v.rev,
++        action: { pass: "approve", refuse: "reject" }[op] || op,
++        note: el("reason")?.value || "",
++      };
++      if (!v.version)
++        body.gates = Array.from(
++          document.querySelectorAll("[name=gate]:checked"),
++          (x) => Number(x.value),
++        );
++      await api((v.version ? "/runs/" : "/versions/") + v.id, body);
++      tab = v.version ? "runs" : "versions";
++      filter = "";
++      return titles[op] + "成功";
++    },
++  );
++}
++async function lock(fn) {
++  if (waiting) return;
++  waiting = true;
++  el("submit").disabled = true;
++  try {
++    await fn();
++  } catch (err) {
++    if (el("modal").open) el("problem").textContent = err.message;
++    else showError(err);
++  } finally {
++    waiting = false;
++    el("submit").disabled = false;
++  }
++}
++el("form").onsubmit = (e) => {
++  e.preventDefault();
++  lock(async () => {
++    let msg = await submit();
++    el("modal").close();
++    await reload(msg);
++  });
++};
++document.addEventListener("click", (e) => {
++  const b = e.target.closest("button");
++  if (!b || b.id === "submit") return;
++  lock(async () => {
++    const op = b.dataset.do,
++      v = current;
++    if (b.dataset.tab) {
++      tab = b.dataset.tab;
++      selected = "";
++      filter = "";
++      await draw();
++      return;
++    }
++    if (b.dataset.ref) {
++      selected = b.dataset.ref;
++      document
++        .querySelectorAll(".card")
++        .forEach((x) => x.classList.toggle("selected", x === b));
++      await detail();
++      return;
++    }
++    if (op === "close") {
++      el("modal").close();
++      return;
++    }
++    if (op === "import") {
++      openImport();
++      return;
++    }
++    if (op === "reload") {
++      await reload();
++      return;
++    }
++    if (op === "sync") {
++      const result = await api("/sync", {});
++      tab = "versions";
++      selected = result.created[0] || "";
++      filter = "";
++      await reload("同步完成，新增 " + result.created.length + " 个草稿");
++      return;
++    }
++    if (!v) return;
++    if (op === "start") {
++      openRun(v);
++      return;
++    }
++    if (op.startsWith("save")) {
++      const out = v.results[Number(op.slice(4))];
++      const a = document.createElement("a");
++      a.download = out.file_path;
++      a.href = URL.createObjectURL(
++        new Blob([out.content], { type: "text/plain" }),
++      );
++      a.click();
++      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
++      return;
++    }
++    if (["one", "continue"].includes(op)) {
++      await api("/runs/" + v.id, { rev: v.rev, action: op });
++      await reload();
++      return;
++    }
++    decide(op, v);
++  });
++});
++reload().catch(showError);
++
++window.addEventListener("storage", (e) => {
++  if (!e.key || e.key === "qwenpaw_auth_token") location.reload();
++});
+diff --git a/src/qwenpaw/sop_center/sources.py b/src/qwenpaw/sop_center/sources.py
+new file mode 100644
+index 0000000..a9712e1
+--- /dev/null
++++ b/src/qwenpaw/sop_center/sources.py
+@@ -0,0 +1,92 @@
++"""Personal runtime endpoint. Never transfer disallowed scripts or skill folders."""
++
++from __future__ import annotations
++
++import hashlib
++import json
++import os
++import re
++import stat
++from pathlib import Path
++
++from fastapi import APIRouter, HTTPException
++
++router = APIRouter()
++MAX_DOC = 65536
++MAX_SCAN = 2 * 1024 * 1024
++NAME = re.compile(r"[\w.-]{1,128}")
++
++
++def read_regular(path, limit):
++    with os.fdopen(
++        os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb"
++    ) as f:
++        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
++            raise ValueError("not a file")
++        data = f.read(limit + 1)
++    if len(data) > limit:
++        raise ValueError("file too large")
++    return data
++
++
++def discover(workspaces, manifest, root_for):
++    from .engine import validate
++
++    documents, errors = [], []
++    size = 0
++    for workspace in workspaces:
++        base = Path(workspace["workspace_dir"])
++        root = root_for(base)
++        if not root.is_dir() or root.is_symlink():
++            continue
++        for name, info in manifest(base).get("skills", {}).items():
++            if not isinstance(info, dict) or info.get("enabled") is not True:
++                continue
++            if not NAME.fullmatch(name) or name in (".", ".."):
++                continue
++            skill = root / name
++            scripts = skill / "scripts"
++            if skill.is_symlink() or scripts.is_symlink() or not scripts.is_dir():
++                continue
++            for file in sorted(scripts.glob("*.batch.json")):
++                try:
++                    if not NAME.fullmatch(file.name):
++                        raise ValueError("invalid filename")
++                    raw = read_regular(file, MAX_DOC)
++                    instructions = read_regular(skill / "SKILL.md", 262144)
++                    doc = json.loads(raw)
++                    if isinstance(doc, list):
++                        doc = {"actions": doc}
++                    try:
++                        validate(doc)
++                    except ValueError as invalid:
++                        errors.append(f"{name}/{file.name} {str(invalid)[:140]}")
++                        continue
++                    documents.append(
++                        dict(
++                            agent=workspace["agent_id"],
++                            skill=name,
++                            file=file.name,
++                            instructions=hashlib.sha256(instructions).hexdigest(),
++                            batch=doc,
++                        )
++                    )
++                    size += len(raw)
++                    if size > MAX_SCAN or len(documents) > 100:
++                        raise HTTPException(413, "已超出每次扫描上限，请拆分工作区")
++                except (OSError, ValueError, RecursionError):
++                    errors.append(f"{name}/{file.name} 文件损坏、链接或过大")
++    return {"items": documents, "errors": errors[:50]}
++
++
++@router.get("/sop-sources")
++def scan():
++    if not os.getenv("QWENPAW_RUNTIME_INTERNAL_TOKEN"):
++        raise HTTPException(404, "仅供 Hub 受管运行环境使用")
++    from ..agents.skill_system.registry import list_workspaces
++    from ..agents.skill_system.store import (
++        get_workspace_skills_dir,
++        read_skill_manifest,
++    )
++
++    return discover(list_workspaces(), read_skill_manifest, get_workspace_skills_dir)
+diff --git a/src/qwenpaw/sop_center/store.py b/src/qwenpaw/sop_center/store.py
+new file mode 100644
+index 0000000..420bfa8
+--- /dev/null
++++ b/src/qwenpaw/sop_center/store.py
+@@ -0,0 +1,339 @@
++"""One SQLite file per Hub, outside all user workspaces. Atomic compare and swap."""
++
++import hashlib
++import json
++import sqlite3
++import time
++import uuid
++from contextlib import contextmanager
++
++from fastapi import HTTPException
++
++from .engine import compact, preflight, validate
++from .sources import NAME
++
++
++def require(ok, msg="记录已变化，请刷新", code=409):
++    if not ok:
++        raise HTTPException(code, msg)
++
++
++def visible(row, user, owner_only=False):
++    require(
++        row and (row["owner"] == user.user_id or (user.is_admin and not owner_only)),
++        "未找到该记录",
++        404,
++    )
++    return row
++
++
++def reviewable(row, user):
++    require(
++        user.is_admin and row["owner"] != user.user_id, "需由非创建者的管理员审批", 403
++    )
++
++
++def audit(db, actor, owner, ref, event, note=""):
++    db.execute(
++        "INSERT INTO events(actor,owner,ref,event,note,ts) VALUES(?,?,?,?,?,?)",
++        (actor.username, owner, ref, event, note, time.time()),
++    )
++
++
++def decode(row):
++    return json.loads(row[0]) if row else None
++
++
++def load(db, table, ref):
++    return decode(db.execute(f"SELECT body FROM {table} WHERE id=?", (ref,)).fetchone())
++
++
++def put(db, table, obj):
++    db.execute(f"UPDATE {table} SET body=? WHERE id=?", (compact(obj), obj["id"]))
++
++
++class Store:
++    def __init__(self, root):
++        root.mkdir(mode=0o700, parents=True, exist_ok=True)
++        self.file = root / "workflows.sqlite3"
++        with self.tx() as db:
++            db.executescript("""
++            CREATE TABLE IF NOT EXISTS versions(
++              id TEXT PRIMARY KEY, owner TEXT, source TEXT, current INTEGER, body TEXT NOT NULL);
++            CREATE UNIQUE INDEX IF NOT EXISTS one_version ON versions(owner,source) WHERE current=1;
++            CREATE TABLE IF NOT EXISTS runs(
++              id TEXT PRIMARY KEY, owner TEXT, request TEXT, body TEXT NOT NULL, UNIQUE(owner,request));
++            CREATE TABLE IF NOT EXISTS events(
++              seq INTEGER PRIMARY KEY, actor TEXT, owner TEXT, ref TEXT, event TEXT, note TEXT, ts REAL);
++            CREATE INDEX IF NOT EXISTS by_owner ON runs(owner);
++            CREATE INDEX IF NOT EXISTS audit_owner ON events(owner,seq);
++            """)
++
++    @contextmanager
++    def tx(self, write=True):
++        db = sqlite3.connect(self.file, timeout=5)
++        try:
++            db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
++            yield db
++            db.commit()
++        finally:
++            db.close()
++
++    def sync(self, user, items, manual=False):
++        owner = user.user_id
++        fresh = {}
++        errors = []
++        for obj in items:
++            try:
++                agent, skill, file = (obj[k] for k in ("agent", "skill", "file"))
++                if not all(
++                    isinstance(x, str) and NAME.fullmatch(x)
++                    for x in (agent, skill, file)
++                ):
++                    raise ValueError("文件或工作区名称无效")
++                source = (
++                    "upload/" if manual else "runtime/"
++                ) + f"{agent}/{skill}/{file}"
++                actions, params = validate(obj["batch"])
++                digest = hashlib.sha256(
++                    compact([obj.get("instructions"), actions]).encode()
++                ).hexdigest()
++                fresh[source] = dict(
++                    owner=owner,
++                    username=user.username,
++                    name=skill,
++                    source=source,
++                    actions=actions,
++                    params=params,
++                    digest=digest,
++                )
++            except (KeyError, TypeError, ValueError, RecursionError) as exc:
++                label = (
++                    str(obj.get("skill", ""))[:120] if isinstance(obj, dict) else "?"
++                )
++                errors.append(f"{label} · {str(exc)[:160]}")
++        created = []
++        with self.tx() as db:
++            old = {
++                v["source"]: v
++                for (body,) in db.execute(
++                    "SELECT body FROM versions WHERE owner=? AND current=1", (owner,)
++                )
++                if (v := json.loads(body))
++            }
++            for key, v in old.items():
++                if (manual and key not in fresh) or (
++                    not manual and key.startswith("upload/")
++                ):
++                    continue
++                if key in fresh and v["digest"] == fresh[key]["digest"]:
++                    del fresh[key]
++                    continue
++                v.update(current=False, rev=v["rev"] + 1)
++                db.execute(
++                    "UPDATE versions SET current=0,body=? WHERE id=?",
++                    (compact(v), v["id"]),
++                )
++                audit(db, user, owner, v["id"], "版本归档")
++            for key, v in fresh.items():
++                number = (
++                    db.execute(
++                        "SELECT COUNT(*) FROM versions WHERE owner=? AND source=?",
++                        (owner, key),
++                    ).fetchone()[0]
++                    + 1
++                )
++                v.update(
++                    id=uuid.uuid4().hex,
++                    number=number,
++                    current=True,
++                    status="draft",
++                    rev=1,
++                    gates=[],
++                    note="",
++                    created=time.time(),
++                )
++                db.execute(
++                    "INSERT INTO versions VALUES(?,?,?,1,?)",
++                    (v["id"], owner, key, compact(v)),
++                )
++                audit(db, user, owner, v["id"], "生成草稿", v["digest"])
++                created.append(v["id"])
++        return dict(created=created, errors=errors[:50])
++
++    def decide(self, user, ref, body):
++        with self.tx() as db:
++            v = visible(load(db, "versions", ref), user)
++            require(v["current"] and body.rev == v["rev"])
++            if body.action == "submit":
++                visible(v, user, True)
++                require(v["status"] in ("draft", "rejected"))
++                require(
++                    all(1 <= i <= len(v["actions"]) for i in body.gates),
++                    "验收位置超出范围",
++                    422,
++                )
++                v.update(status="pending", gates=sorted(set(body.gates)))
++            else:
++                reviewable(v, user)
++                require(
++                    v["status"]
++                    == ("approved" if body.action == "revoke" else "pending")
++                )
++                require(
++                    body.action == "approve" or body.note.strip(), "请填写原因", 422
++                )
++                v.update(
++                    status="approved" if body.action == "approve" else "rejected",
++                    reviewer=user.username,
++                )
++            v.update(rev=v["rev"] + 1, note=body.note)
++            put(db, "versions", v)
++            audit(
++                db,
++                user,
++                v["owner"],
++                ref,
++                {
++                    "submit": "提交审批",
++                    "approve": "批准发布",
++                    "reject": "驳回",
++                    "revoke": "撤销发布",
++                }[body.action],
++                body.note,
++            )
++            return v
++
++    def create(self, user, ref, body):
++        with self.tx() as db:
++            v = visible(load(db, "versions", ref), user, True)
++            old = decode(
++                db.execute(
++                    "SELECT body FROM runs WHERE owner=? AND request=?",
++                    (user.user_id, body.request),
++                ).fetchone()
++            )
++            if old:
++                require(
++                    (old["version"], old["args"], old["files"])
++                    == (ref, body.args, body.files),
++                    "同一请求标识不可复用于不同输入",
++                )
++                return old
++            require(
++                v["current"] and v["status"] == "approved" and v["rev"] == body.rev,
++                "只能执行当前已批准的版本",
++            )
++            try:
++                preflight(v["actions"], body.args, body.files)
++            except (ValueError, RecursionError) as exc:
++                raise HTTPException(422, str(exc)[:200]) from exc
++            r = dict(
++                id=uuid.uuid4().hex,
++                owner=user.user_id,
++                username=user.username,
++                version=ref,
++                approval=v["rev"],
++                args=body.args,
++                files=body.files,
++                state=None,
++                name=v["name"],
++                number=v["number"],
++                total=len(v["actions"]),
++                status="paused",
++                next=v["actions"][0]["tool_name"],
++                results=[],
++                error="",
++                rev=1,
++                created=time.time(),
++            )
++            db.execute(
++                "INSERT INTO runs VALUES(?,?,?,?)",
++                (r["id"], r["owner"], body.request, compact(r)),
++            )
++            audit(db, user, r["owner"], r["id"], "创建运行", ref)
++            return r
++
++    def fetch(self, user, ref, rev, review=False):
++        with self.tx(False) as db:
++            r = visible(load(db, "runs", ref), user, not review)
++            if review:
++                reviewable(r, user)
++            require(r["rev"] == rev)
++            v = load(db, "versions", r["version"])
++            require(
++                v["current"]
++                and v["status"] == "approved"
++                and v["rev"] == r["approval"],
++                "版本已变更或撤销，禁止继续",
++            )
++            return r, v
++
++    def save(self, user, r, action, note=""):
++        with self.tx() as db:
++            prev = load(db, "runs", r["id"])
++            v = load(db, "versions", r["version"])
++            require(
++                prev["rev"] == r["rev"] and v["current"] and v["rev"] == r["approval"]
++            )
++            r["rev"] += 1
++            put(db, "runs", r)
++            audit(db, user, r["owner"], r["id"], action, note)
++
++    def overview(self, user):
++        filt, params = (
++            ("", ()) if user.is_admin else (" WHERE owner=?", (user.user_id,))
++        )
++        with self.tx(False) as db:
++
++            def recent(table):
++                for (body,) in db.execute(
++                    "SELECT body FROM "
++                    + table
++                    + filt
++                    + " ORDER BY rowid DESC LIMIT 250",
++                    params,
++                ):
++                    yield json.loads(body)
++
++            versions = list(recent("versions"))
++            active = {
++                row[0]: row[1]
++                for row in db.execute(
++                    "SELECT id,json_extract(body,'$.rev') FROM versions WHERE current=1"
++                )
++            }
++            runs = [
++                {
++                    k: v
++                    for k, v in r.items()
++                    if k not in ("args", "files", "state", "results")
++                }
++                | {
++                    "done": len(r["results"]),
++                    "available": active.get(r["version"]) == r["approval"],
++                }
++                for r in recent("runs")
++            ]
++            events = [
++                dict(zip(("actor", "ref", "event", "note", "ts"), row))
++                for row in db.execute(
++                    "SELECT actor,ref,event,note,ts FROM events"
++                    + filt
++                    + " ORDER BY seq DESC LIMIT 120",
++                    params,
++                )
++            ]
++            return dict(
++                me=dict(id=user.user_id, name=user.username, admin=user.is_admin),
++                versions=versions,
++                runs=runs,
++                events=events,
++            )
++
++    def detail(self, user, ref):
++        with self.tx(False) as db:
++            r = visible(load(db, "runs", ref), user)
++            v = load(db, "versions", r["version"])
++            r["available"] = v["current"] and v["rev"] == r["approval"]
++            return r
