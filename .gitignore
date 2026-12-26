@@ -39,3 +39,20 @@ offline-wheels/
 *.log
 *.pre-sop-v1
 .DS_Store
+
+# Evolution Center runtime and offline media (tracked files are source and version pins)
+/evolution/local/
+/evolution/slots/
+*.gguf
+*.safetensors
+*.onnx
+*.cpio*
+*.tgz
+*.tar
+*.tar.xz
+*.ext4
+*.qcow2
+*.sqlite-wal
+*.sqlite-shm
+.uv-cache/
+.pnpm-store/

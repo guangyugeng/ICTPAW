@@ -1,4 +1,17 @@
-# QwenPaw Hub 内网 SOP 工作流
+# ICTPAW · QwenPaw Hub
+
+## 智能体自进化中心
+
+管理员入口为 `/hub/evolution`。保留 QwenPaw Make Skill 与 Batch，接入独立版本的 AgentScope SOP、OpenJudge、Etchplan 和 ARSI。使用 `python -m evolution` 启动带组件的 Hub。管理端支持训练与留出验收、版本比较、失败分析、双人审批、受管试运行、回滚、Token 分析、组件切换与夜间计划。
+
+- [功能和技术架构](evolution/README.md)
+- [openEuler 24.03 LTS SP3 · RPM/dnf 离线安装](deploy/README.md)
+- [接口与任务格式](evolution/API.md)
+- [实际测试和限制](evolution/VERIFICATION.md)
+
+下文为可并存的 R1 SOP 工作流及其独立安装说明。新组件可直接挂接原版 Hub，只有保留 R1 的独立工作流页面时才需要安装旧补丁。
+
+## R1 内网 SOP 工作流
 
 适配 QwenPaw 2.3.1.post1、AgentScope 2.0.10、Linux x86_64 和 Python 3.12。上游基线为 [QwenPaw 1810938](https://github.com/agentscope-ai/QwenPaw/tree/1810938888e16c0362632ad46ef8753db2788974)。在单个互信团队的 Hub 内运行，每名用户拥有自己的流程和运行记录。发布审批与步骤验收由其他 Hub 管理员执行。
 
@@ -47,7 +60,7 @@ git apply /path/to/QwenPaw-Hub-SOP.patch
 
 ## openEuler 离线准备
 
-目标为 openEuler Linux 6.6、rpm/dnf。当前回归环境为 Debian 13 x86_64。建议以目标机相同架构、Python 小版本、glibc 和系统库的制品构建机生成离线 wheel。ARM、其他 Python 版本或软件包源有差异时，需在对应平台从 `requirements.in` 重新解析和验证。前端浏览器运行在客户端，服务端的可选浏览器测试需要本地 Chromium。
+目标为 openEuler Linux 6.6、rpm/dnf。R1 历史报告记录的是 Debian 13 x86_64。新增组件的 openEuler 实测见上方报告。建议以目标机相同架构、Python 小版本、glibc 和系统库的制品构建机生成离线 wheel。ARM、其他 Python 版本或软件包源有差异时，需在对应平台从 `requirements.in` 重新解析和验证。前端浏览器运行在客户端，服务端的可选浏览器测试需要本地 Chromium。
 
 1. 通过内网 dnf 仓库准备 Python 3.12、venv、pip、SQLite 及 JSON 函数、unzip、中文字体，以及 Hub 原有的运行隔离依赖。Local 后端需要可用的 Bubblewrap 等隔离支持，Docker 后端需要 Docker 服务、客户端权限及已导入的运行镜像。具体 RPM 名称以本单位仓库为准。
 2. 在制品构建机上使用批准的软件源准备 wheel。已部署匹配版本时可跳过本节依赖安装。若存在源码包，请在构建机准备好编译器和构建依赖，先产出 wheel。

@@ -1,0 +1,27 @@
+[Unit]
+Description=QwenPaw Hub with Evolution Center
+After=local-fs.target
+RequiresMountsFor=/opt/ictpaw /var/lib/ictpaw
+
+[Service]
+Type=simple
+User=ictpaw
+Group=ictpaw
+WorkingDirectory=/opt/ictpaw/current
+EnvironmentFile=/etc/ictpaw/evolution.conf
+ExecStart=/opt/ictpaw/hub/bin/python -m evolution --port 8088
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=120
+KillMode=control-group
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ictpaw
+# Permit an additional private model address with a systemd drop-in.
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

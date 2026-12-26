@@ -1,0 +1,45 @@
+{
+  "name": "copy-test",
+  "title": "测试保真复制",
+  "kind": "prompt",
+  "rounds": 1,
+  "base": {
+    "steps": [
+      "model"
+    ],
+    "prompt": "Copy the user text exactly. Return no extra words or punctuation.\nCopy the user text exactly. Return no extra words or punctuation.\nCopy the user text exactly. Return no extra words or punctuation.\nCopy the user text exactly. Return no extra words or punctuation."
+  },
+  "candidates": [],
+  "training": [
+    {
+      "input": "May",
+      "expected": "May"
+    },
+    {
+      "input": "Blue",
+      "expected": "Blue"
+    },
+    {
+      "input": "red",
+      "expected": "red"
+    },
+    {
+      "input": "Monday",
+      "expected": "Monday"
+    },
+    {
+      "input": "June",
+      "expected": "June"
+    }
+  ],
+  "holdout": [
+    {
+      "input": "Orange",
+      "expected": "Orange"
+    },
+    {
+      "input": "Hello",
+      "expected": "Hello"
+    }
+  ]
+}

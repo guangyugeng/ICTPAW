@@ -1,0 +1,48 @@
+{
+  "name": "text-skill",
+  "title": "清理文本并添加方括号",
+  "kind": "skill",
+  "base": {
+    "steps": [
+      "trim",
+      "upper",
+      "label"
+    ],
+    "prompt": "去掉首尾空格，转为大写，加方括号。"
+  },
+  "candidates": [],
+  "training": [
+    {
+      "input": " Alpha ",
+      "expected": "[ALPHA]"
+    },
+    {
+      "input": " bravo ",
+      "expected": "[BRAVO]"
+    },
+    {
+      "input": " Charlie ",
+      "expected": "[CHARLIE]"
+    },
+    {
+      "input": " delta ",
+      "expected": "[DELTA]"
+    },
+    {
+      "input": " Echo ",
+      "expected": "[ECHO]"
+    }
+  ],
+  "holdout": [
+    {
+      "input": " 测试six ",
+      "expected": "[测试SIX]"
+    },
+    {
+      "input": " 例子7 ",
+      "expected": "[例子7]"
+    }
+  ],
+  "rounds": 2,
+  "etch_required": true
+}
