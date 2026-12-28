@@ -1,0 +1,28 @@
+{
+  "series": [
+    {
+      "day": "2026-12-28",
+      "input": 1411,
+      "output": 26,
+      "live": 133,
+      "proposals": 0,
+      "total": 1437
+    }
+  ],
+  "assets": [
+    {
+      "id": "29856b1ea2e24eb3ab344e29feb40770",
+      "name": "req-repair",
+      "generation": 0,
+      "title": "需求分流 · 新条款复测",
+      "cost": 1304,
+      "saved": -90,
+      "payback": null,
+      "cases": 6,
+      "baseline": 299,
+      "candidate": 389,
+      "executions": 2,
+      "actual": 133
+    }
+  ]
+}

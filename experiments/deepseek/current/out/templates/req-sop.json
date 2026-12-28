@@ -1,0 +1,61 @@
+{
+  "name": "req-sop",
+  "title": "需求追踪 · 证据去重排序",
+  "kind": "sop",
+  "base": {
+    "steps": [
+      "trim",
+      "unique",
+      "sort"
+    ],
+    "prompt": "对含有来源或日期的业务记录按完整行去重，排序后交付核对。"
+  },
+  "training": [
+    {
+      "input": "SWE-013|ISWE|140\nSWE-013|ISWE|054\nSWE-013|APP-C|056\nSWE-013|NPR|020\nSWE-013|ISWE|140",
+      "expected": "SWE-013|APP-C|056\nSWE-013|ISWE|054\nSWE-013|ISWE|140\nSWE-013|NPR|020"
+    },
+    {
+      "input": "SWE-036|ISWE|054\nSWE-036|APP-C|056\nSWE-036|NPR|021\nSWE-036|ISWE|054",
+      "expected": "SWE-036|APP-C|056\nSWE-036|ISWE|054\nSWE-036|NPR|021"
+    },
+    {
+      "input": "SWE-121|ISWE|054\nSWE-121|APP-C|058\nSWE-121|NPR|022\nSWE-121|ISWE|054",
+      "expected": "SWE-121|APP-C|058\nSWE-121|ISWE|054\nSWE-121|NPR|022"
+    },
+    {
+      "input": "SWE-151|ISWE|059\nSWE-151|APP-C|060\nSWE-151|NPR|023\nSWE-151|ISWE|059",
+      "expected": "SWE-151|APP-C|060\nSWE-151|ISWE|059\nSWE-151|NPR|023"
+    },
+    {
+      "input": "SWE-174|ISWE|059\nSWE-174|APP-C|060\nSWE-174|NPR|024\nSWE-174|ISWE|059",
+      "expected": "SWE-174|APP-C|060\nSWE-174|ISWE|059\nSWE-174|NPR|024"
+    },
+    {
+      "input": "SWE-141|ISWE|124\nSWE-141|APP-C|062\nSWE-141|NPR|025\nSWE-141|ISWE|124",
+      "expected": "SWE-141|APP-C|062\nSWE-141|ISWE|124\nSWE-141|NPR|025"
+    }
+  ],
+  "holdout": [
+    {
+      "input": "SWE-032|ISWE|079\nSWE-032|APP-C|066\nSWE-032|NPR|028\nSWE-032|ISWE|079",
+      "expected": "SWE-032|APP-C|066\nSWE-032|ISWE|079\nSWE-032|NPR|028"
+    },
+    {
+      "input": "SWE-156|ISWE|133\nSWE-156|APP-C|068\nSWE-156|NPR|030\nSWE-156|ISWE|133",
+      "expected": "SWE-156|APP-C|068\nSWE-156|ISWE|133\nSWE-156|NPR|030"
+    },
+    {
+      "input": "SWE-154|ISWE|133\nSWE-154|APP-C|068\nSWE-154|NPR|030\nSWE-154|ISWE|133",
+      "expected": "SWE-154|APP-C|068\nSWE-154|ISWE|133\nSWE-154|NPR|030"
+    },
+    {
+      "input": "SWE-157|ISWE|134\nSWE-157|APP-C|068\nSWE-157|NPR|030\nSWE-157|ISWE|134",
+      "expected": "SWE-157|APP-C|068\nSWE-157|ISWE|134\nSWE-157|NPR|030"
+    }
+  ],
+  "rounds": 2,
+  "proposal": "rules",
+  "etch_required": true,
+  "rule": "exact"
+}

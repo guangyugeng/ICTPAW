@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><title>QwenPaw Hub · 办公任务 Token 实测</title>
+<style>
+:root{--bg:#071222;--fg:#eff7ff;--dim:#a6bbd3;--cyan:#64ecd3;--blue:#86adff;--gold:#ffcb75;--line:#243c56}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:radial-gradient(ellipse 75% 570px at 78% 0,#133760,transparent),var(--bg);font:16px/1.75 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,91vw);margin:auto;padding:24px 0 64px}
+header,nav,.barlabel,summary,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{font:13px/1.7 ui-monospace,monospace;letter-spacing:1px;color:var(--dim);padding:12px 0 20px;border-bottom:1px solid var(--line)}
+header b{color:var(--cyan);margin-right:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,50px);letter-spacing:-.04em;line-height:1.25}
+h2{font-size:clamp(22px,2.5vw,31px);line-height:1.45;margin-bottom:14px}
+h3{font-size:18px;margin:18px 0 5px}p{color:var(--dim);max-width:82ch}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+small,.label{font-size:14px;color:var(--dim)}.label{font-family:ui-monospace,monospace;letter-spacing:2px;display:block;color:var(--cyan);margin-bottom:12px}
+.hero{display:grid;grid-template-columns:1fr 1.13fr;gap:48px;align-items:center;margin:26px 0 18px}
+.big{font:700 clamp(58px,7vw,98px)/1.2 Arial,sans-serif;letter-spacing:-.055em;color:var(--cyan)}
+strong{color:var(--fg)}.highlight{font-size:20px;color:var(--cyan)}
+.barlabel{justify-content:space-between;color:var(--dim);font-size:15px}
+.track{margin:8px 0 16px;background:#193047;width:100%;display:flex;height:28px;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--cyan)}
+#full{background:var(--blue);width:100%}#retry{background:var(--gold)}#center{background:#af94ff}
+.legend{font-size:13px;color:var(--dim)}.legend span{display:inline-block;margin-right:9px}
+.legend span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;background:var(--cyan)}
+.legend span:nth-child(2):before{background:var(--gold)}.legend span:nth-child(3):before{background:#af94ff}
+button,select{font:inherit;font-size:14px;color:var(--fg);border:1px solid #41617e;background:#0c2036;border-radius:6px;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true]{color:#042824;background:var(--cyan);border-color:var(--cyan);font-weight:700}
+nav{margin:18px 0 12px;gap:8px}button:hover,select:hover,summary:hover{color:var(--cyan);border-color:var(--cyan)}
+.over{overflow:auto;margin:16px 0}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:15px}
+th,td{padding:13px 10px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--dim)}th:first-child,td:first-child{text-align:left;padding-left:0}
+td:nth-child(6),tfoot td,summary b{color:var(--cyan)}tfoot{font-weight:650}
+.note{margin:20px 0 0;border-left:3px solid var(--gold);background:#172434;padding:14px 20px;color:#efdfc6;max-width:none}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:38px}details{border-top:1px solid var(--line);padding:13px 2px}
+summary{cursor:pointer;line-height:1.6;font-size:15px}summary:before{content:"+";color:var(--dim);font:19px monospace}
+details[open] summary:before{content:"−"}summary span{font-size:14px;margin-left:auto;color:var(--dim)}
+details[data-st="待人工复核"] summary span{color:var(--gold)}details[data-st="复测通过"] summary span{color:var(--cyan)}
+details p{margin-top:14px;font-size:14px;overflow-wrap:anywhere}
+.answers td:last-child,.answers th:last-child{text-align:left;white-space:normal;min-width:250px;overflow-wrap:anywhere}
+a{color:var(--blue)}footer{padding-top:24px;border:0}#annotation{min-height:3.6em}
+@media(max-width:790px){.hero,.twocol{grid-template-columns:1fr;gap:18px}.hero{margin-top:22px}section{padding:28px 0}header{gap:4px}header b{width:100%}summary{gap:7px;font-size:14px}summary span{font-size:12px}button,select{padding:6px 10px}body{font-size:15px}}
+@media print{body{background:#fff;--fg:#08233c;--dim:#304d60;--cyan:#067a70;--line:#ccc;--blue:#234986}.track,.note{print-color-adjust:exact}.note{background:#fff8eb;color:#473012}section{break-inside:avoid}.over{overflow:visible}table{font-size:11px}th,td{padding:6px 3px}#browse,nav{display:none}.hero{gap:18px}}
+</style></head>
+<body><main>
+<header><b>QWENPAW HUB　/　智能体自进化中心</b><span>DEEPSEEK-FLASH　·　2026.12.28</span></header>
+<section>
+<span class="label">01　/　API 实测</span>
+<h1>三类办公任务的 Token 用量</h1>
+<nav id="tabs" aria-label="切换核算范围"><button aria-pressed="true">全部 48 组</button><button aria-pressed="false">主实验 43 组</button><button aria-pressed="false">保守核算</button></nav>
+<div class="hero" aria-live="polite">
+<div><p>扣除复测与中心开销后，净节省</p><div class="big" id="net">117,842</div><div class="highlight" id="ratio">Token　·　降幅 74.75%</div></div>
+<div><div class="barlabel">计入的全文基线<strong id="a">157,647</strong></div><div class="track"><i id="full"></i></div>
+<div class="barlabel">优化方案用量<strong id="b">39,805</strong></div><div class="track"><i id="sel"></i><i id="retry"></i><i id="center"></i></div>
+<div class="legend"><span id="slabel">精简首轮 24,315</span><span>复测 1,570</span><span>中心 13,920</span></div></div></div>
+<p id="annotation">主实验覆盖 8 份公开 PDF，另用旧版网页矩阵补测 5 组。两个方案回答相同的问题，按输入与输出 Token 合计。所有复测与中心开销都由优化方案承担。</p>
+<small>实际运行两套方案共 284 次调用，消耗 197,452 Token。输入 190,872，输出 6,580，缓存命中的 896 已计入输入。净节省表示两种方案的用量差，未折算费用。</small>
+</section>
+<section><span class="label">02　/　业务效果</span><h2>需求管理贡献了最多的节省量</h2>
+<p>在本地提取章节、需求编号和表格列，再交给模型复核。下表的节省量已扣复测，中心开销在汇总时统一扣除。命中数依次列出全文、精简首轮、复测后结果。</p>
+<div class="over"><table><thead><tr><th>场景</th><th>组数</th><th>全文</th><th>精简首轮</th><th>复测</th><th>节省</th><th>命中数 / 共计</th></tr></thead>
+<tbody><tr><td>需求管理</td><td>29</td><td>105,623</td>
+<td>13,342</td><td>367</td><td>91,914</td>
+<td>424 → 418 → 424 / 424</td></tr><tr><td>制度换版</td><td>15</td><td>43,585</td>
+<td>8,437</td><td>681</td><td>34,467</td>
+<td>166 → 166 → 167 / 170</td></tr><tr><td>会议跟踪</td><td>4</td><td>8,439</td>
+<td>2,536</td><td>522</td><td>5,381</td>
+<td>23 → 21 → 29 / 29</td></tr></tbody><tfoot><tr><td>合计</td><td>48</td><td>157,647</td><td>24,315</td><td>1,570</td><td>131,762</td><td>613 → 605 → 620 / 623</td></tr></tfoot></table></div>
+<div class="twocol"><div><h3>首轮少答对 8 项</h3><p>6 个页码带了字母 P，另有一组会议决议将赞成票和总票数交替输出。对页码、制度条号、票数三组补充格式要求后，22 个字段全部匹配。这是同题复测，不能当作新样本成绩。</p></div>
+<div><h3>证据范围影响解读</h3><p>原件共 533 页，长文按页段拆分，章程正文按 156 行旧文和新文对照。实验考查指定字段的提取与核对。会议表决通过后仍需执行凭证，不能据此认定事项办结。</p></div></div>
+<p class="note">保留人工复核　修订表第 110、111、115 行的中文条号写法异常，解析器和两组模型给出了不同读法。原评分保留三处未匹配，回查原件第 53–57 页后再决定是否入库。</p>
+</section>
+<section><span class="label">03　/　中心实测</span><h2>中心拦下了省 Token 却降低准确率的版本</h2>
+<p>需求分流候选把留出集用量从 434 降到 194 Token，正确率从 4/4 降至 3/4，中心阻止了发布。换用 6 条新样本复测后，候选从 4/6 改进到 6/6，用量则从 299 增至 389 Token。</p>
+<div class="twocol"><div><h3>19 个任务，13 个版本完成试用和撤回</h3><p>ARSI 选择候选，OpenJudge 复核结果。3 个任务被质量或改进门槛拦截，1 个预算不足测试在发起请求前终止。另有 2 个任务用于驳回和重试。</p></div><div><h3>316 条批处理全部匹配</h3><p>原生 Make Skill 和 Batch 处理了 130 条需求、179 条制度记录与 7 项决议。AgentScope SOP 推进步骤。44 次试用中，34 次核对了 Etchplan 轨迹，10 次执行模型调用。</p></div></div>
+<p class="note">适用边界　文档节省来自按版式编写的本地取证规则。自进化中心在同一资料集上独立验证候选和发布流程。没有把文档节省归因于 ARSI 自动发现，也没有用历史实验累加本轮数值。</p>
+</section>
+<section id="browse"><span class="label">04　/　逐组复核</span><h2>查看问题、模型原始回答与评分参考</h2>
+<nav><select aria-label="业务场景" id="group"><option>全部场景</option><option>需求管理</option><option>制度换版</option><option>会议跟踪</option></select>
+<select aria-label="复核状态" id="status"><option>全部状态</option><option selected>首轮有差异</option><option>首轮通过</option><option>复测通过</option><option>待人工复核</option></select>
+<small id="count" aria-live="polite"></small></nav>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R01</b> 规范适用信息<span>首轮通过</span></summary>
+<p>nasa · 第 1–10 页　按顺序给出生效日、失效日（均 YYYY-MM-DD）、不属于 Appendix C 映射矩阵的章节编号（数字）。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>3 / 3</td><td>4,627</td><td>[&quot;2022-03-08&quot;,&quot;2027-03-08&quot;,&quot;2&quot;]</td></tr><tr><td>精简</td><td>3 / 3</td><td>238</td><td>[&quot;2022-03-08&quot;,&quot;2027-03-08&quot;,&quot;2&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　2022-03-08 ／ 2027-03-08 ／ 2</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R02</b> 需求入库与条款定位<span>首轮通过</span></summary>
+<p>nasa · 第 11–14 页　查找正文中带方括号的正式需求标记，按指定顺序仅返回各自所属的段落编号，例如 1.2.3。文号 7150.2 不算段号。列表：SWE-002，SWE-004，SWE-152，SWE-129，SWE-100，SWE-098，SWE-208，SWE-209，SWE-212，SWE-221，SWE-222，SWE-223，SWE-003，SWE-005，SWE-140，SWE-095，SWE-006，SWE-091，SWE-092，SWE-142，SWE-144，SWE-153，SWE-215，SWE-216，SWE-217，SWE-214</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>26 / 26</td><td>3,121</td><td>[&quot;2.1.1.1&quot;,&quot;2.1.1.2&quot;,&quot;2.1.1.3&quot;,&quot;2.1.1.4&quot;,&quot;2.1.1.5&quot;,&quot;2.1.1.6&quot;,&quot;2.1.2.2&quot;,&quot;2.1.2.3&quot;,&quot;2.1.2.4&quot;,&quot;2.1.2.5&quot;,&quot;2.1.2.6&quot;,&quot;2.1.2.7&quot;,&quot;2.1.5.2&quot;,&quot;2.1.5.3&quot;,&quot;2.1.5.4&quot;,&quot;2.1.5.5&quot;,&quot;2.1.5.6&quot;,&quot;2.1.5.7&quot;,&quot;2.1.5.8&quot;,&quot;2.1.5.10&quot;,&quot;2.1.5.11&quot;,&quot;2.1.5.12&quot;,&quot;2.1.5.13&quot;,&quot;2.1.5.14&quot;,&quot;2.1.5.15&quot;,&quot;2.1.5.16&quot;]</td></tr><tr><td>精简</td><td>26 / 26</td><td>917</td><td>[&quot;2.1.1.1&quot;,&quot;2.1.1.2&quot;,&quot;2.1.1.3&quot;,&quot;2.1.1.4&quot;,&quot;2.1.1.5&quot;,&quot;2.1.1.6&quot;,&quot;2.1.2.2&quot;,&quot;2.1.2.3&quot;,&quot;2.1.2.4&quot;,&quot;2.1.2.5&quot;,&quot;2.1.2.6&quot;,&quot;2.1.2.7&quot;,&quot;2.1.5.2&quot;,&quot;2.1.5.3&quot;,&quot;2.1.5.4&quot;,&quot;2.1.5.5&quot;,&quot;2.1.5.6&quot;,&quot;2.1.5.7&quot;,&quot;2.1.5.8&quot;,&quot;2.1.5.10&quot;,&quot;2.1.5.11&quot;,&quot;2.1.5.12&quot;,&quot;2.1.5.13&quot;,&quot;2.1.5.14&quot;,&quot;2.1.5.15&quot;,&quot;2.1.5.16&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　2.1.1.1 ／ 2.1.1.2 ／ 2.1.1.3 ／ 2.1.1.4 ／ 2.1.1.5 ／ 2.1.1.6 ／ 2.1.2.2 ／ 2.1.2.3 ／ 2.1.2.4 ／ 2.1.2.5 ／ 2.1.2.6 ／ 2.1.2.7 ／ 2.1.5.2 ／ 2.1.5.3 ／ 2.1.5.4 ／ 2.1.5.5 ／ 2.1.5.6 ／ 2.1.5.7 ／ 2.1.5.8 ／ 2.1.5.10 ／ 2.1.5.11 ／ 2.1.5.12 ／ 2.1.5.13 ／ 2.1.5.14 ／ 2.1.5.15 ／ 2.1.5.16</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R03</b> 需求入库与条款定位<span>首轮通过</span></summary>
+<p>nasa · 第 15–19 页　查找正文中带方括号的正式需求标记，按指定顺序仅返回各自所属的段落编号，例如 1.2.3。文号 7150.2 不算段号。列表：SWE-218，SWE-126，SWE-150，SWE-021</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>4 / 4</td><td>3,465</td><td>[&quot;2.1.7.1&quot;,&quot;2.1.8.2&quot;,&quot;2.2.7&quot;,&quot;2.2.8&quot;]</td></tr><tr><td>精简</td><td>4 / 4</td><td>359</td><td>[&quot;2.1.7.1&quot;,&quot;2.1.8.2&quot;,&quot;2.2.7&quot;,&quot;2.2.8&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　2.1.7.1 ／ 2.1.8.2 ／ 2.2.7 ／ 2.2.8</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R04</b> 需求入库与条款定位<span>首轮通过</span></summary>
+<p>nasa · 第 20–23 页　查找正文中带方括号的正式需求标记，按指定顺序仅返回各自所属的段落编号，例如 1.2.3。文号 7150.2 不算段号。列表：SWE-033，SWE-013，SWE-024，SWE-034，SWE-036，SWE-037，SWE-039，SWE-040，SWE-042，SWE-139，SWE-121，SWE-125，SWE-027，SWE-015，SWE-151</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>15 / 15</td><td>2,668</td><td>[&quot;3.1.2&quot;,&quot;3.1.3&quot;,&quot;3.1.4&quot;,&quot;3.1.5&quot;,&quot;3.1.6&quot;,&quot;3.1.7&quot;,&quot;3.1.8&quot;,&quot;3.1.9&quot;,&quot;3.1.10&quot;,&quot;3.1.11&quot;,&quot;3.1.12&quot;,&quot;3.1.13&quot;,&quot;3.1.14&quot;,&quot;3.2.1&quot;,&quot;3.2.2&quot;]</td></tr><tr><td>精简</td><td>15 / 15</td><td>491</td><td>[&quot;3.1.2&quot;,&quot;3.1.3&quot;,&quot;3.1.4&quot;,&quot;3.1.5&quot;,&quot;3.1.6&quot;,&quot;3.1.7&quot;,&quot;3.1.8&quot;,&quot;3.1.9&quot;,&quot;3.1.10&quot;,&quot;3.1.11&quot;,&quot;3.1.12&quot;,&quot;3.1.13&quot;,&quot;3.1.14&quot;,&quot;3.2.1&quot;,&quot;3.2.2&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　3.1.2 ／ 3.1.3 ／ 3.1.4 ／ 3.1.5 ／ 3.1.6 ／ 3.1.7 ／ 3.1.8 ／ 3.1.9 ／ 3.1.10 ／ 3.1.11 ／ 3.1.12 ／ 3.1.13 ／ 3.1.14 ／ 3.2.1 ／ 3.2.2</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R05</b> 需求入库与条款定位<span>首轮通过</span></summary>
+<p>nasa · 第 24–25 页　查找正文中带方括号的正式需求标记，按指定顺序仅返回各自所属的段落编号，例如 1.2.3。文号 7150.2 不算段号。列表：SWE-174，SWE-016，SWE-018，SWE-046，SWE-017，SWE-020，SWE-176，SWE-022，SWE-141，SWE-131，SWE-178</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>11 / 11</td><td>1,433</td><td>[&quot;3.2.3&quot;,&quot;3.3.1&quot;,&quot;3.3.2&quot;,&quot;3.3.3&quot;,&quot;3.4.1&quot;,&quot;3.5.1&quot;,&quot;3.5.2&quot;,&quot;3.6.1&quot;,&quot;3.6.2&quot;,&quot;3.6.3&quot;,&quot;3.6.4&quot;]</td></tr><tr><td>精简</td><td>11 / 11</td><td>387</td><td>[&quot;3.2.3&quot;,&quot;3.3.1&quot;,&quot;3.3.2&quot;,&quot;3.3.3&quot;,&quot;3.4.1&quot;,&quot;3.5.1&quot;,&quot;3.5.2&quot;,&quot;3.6.1&quot;,&quot;3.6.2&quot;,&quot;3.6.3&quot;,&quot;3.6.4&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　3.2.3 ／ 3.3.1 ／ 3.3.2 ／ 3.3.3 ／ 3.4.1 ／ 3.5.1 ／ 3.5.2 ／ 3.6.1 ／ 3.6.2 ／ 3.6.3 ／ 3.6.4</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R06</b> 需求入库与条款定位<span>首轮通过</span></summary>
+<p>nasa · 第 26–31 页　查找正文中带方括号的正式需求标记，按指定顺序仅返回各自所属的段落编号，例如 1.2.3。文号 7150.2 不算段号。列表：SWE-179，SWE-205，SWE-023，SWE-134，SWE-219，SWE-220，SWE-146，SWE-206，SWE-032，SWE-147，SWE-148，SWE-156，SWE-154，SWE-157，SWE-159，SWE-207，SWE-185，SWE-210，SWE-052</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>19 / 19</td><td>4,109</td><td>[&quot;3.6.5&quot;,&quot;3.7.1&quot;,&quot;3.7.2&quot;,&quot;3.7.3&quot;,&quot;3.7.4&quot;,&quot;3.7.5&quot;,&quot;3.8.1&quot;,&quot;3.8.2&quot;,&quot;3.9.2&quot;,&quot;3.10.1&quot;,&quot;3.10.2&quot;,&quot;3.11.2&quot;,&quot;3.11.3&quot;,&quot;3.11.4&quot;,&quot;3.11.5&quot;,&quot;3.11.6&quot;,&quot;3.11.7&quot;,&quot;3.11.8&quot;,&quot;3.12.1&quot;]</td></tr><tr><td>精简</td><td>19 / 19</td><td>613</td><td>[&quot;3.6.5&quot;,&quot;3.7.1&quot;,&quot;3.7.2&quot;,&quot;3.7.3&quot;,&quot;3.7.4&quot;,&quot;3.7.5&quot;,&quot;3.8.1&quot;,&quot;3.8.2&quot;,&quot;3.9.2&quot;,&quot;3.10.1&quot;,&quot;3.10.2&quot;,&quot;3.11.2&quot;,&quot;3.11.3&quot;,&quot;3.11.4&quot;,&quot;3.11.5&quot;,&quot;3.11.6&quot;,&quot;3.11.7&quot;,&quot;3.11.8&quot;,&quot;3.12.1&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　3.6.5 ／ 3.7.1 ／ 3.7.2 ／ 3.7.3 ／ 3.7.4 ／ 3.7.5 ／ 3.8.1 ／ 3.8.2 ／ 3.9.2 ／ 3.10.1 ／ 3.10.2 ／ 3.11.2 ／ 3.11.3 ／ 3.11.4 ／ 3.11.5 ／ 3.11.6 ／ 3.11.7 ／ 3.11.8 ／ 3.12.1</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R07</b> 需求入库与条款定位<span>首轮通过</span></summary>
+<p>nasa · 第 32–34 页　查找正文中带方括号的正式需求标记，按指定顺序仅返回各自所属的段落编号，例如 1.2.3。文号 7150.2 不算段号。列表：SWE-050，SWE-051，SWE-184，SWE-053，SWE-054，SWE-055，SWE-057，SWE-143，SWE-058，SWE-060，SWE-061，SWE-135，SWE-062</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>13 / 13</td><td>2,221</td><td>[&quot;4.1.2&quot;,&quot;4.1.3&quot;,&quot;4.1.4&quot;,&quot;4.1.5&quot;,&quot;4.1.6&quot;,&quot;4.1.7&quot;,&quot;4.2.3&quot;,&quot;4.2.4&quot;,&quot;4.3.2&quot;,&quot;4.4.2&quot;,&quot;4.4.3&quot;,&quot;4.4.4&quot;,&quot;4.4.5&quot;]</td></tr><tr><td>精简</td><td>13 / 13</td><td>464</td><td>[&quot;4.1.2&quot;,&quot;4.1.3&quot;,&quot;4.1.4&quot;,&quot;4.1.5&quot;,&quot;4.1.6&quot;,&quot;4.1.7&quot;,&quot;4.2.3&quot;,&quot;4.2.4&quot;,&quot;4.3.2&quot;,&quot;4.4.2&quot;,&quot;4.4.3&quot;,&quot;4.4.4&quot;,&quot;4.4.5&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　4.1.2 ／ 4.1.3 ／ 4.1.4 ／ 4.1.5 ／ 4.1.6 ／ 4.1.7 ／ 4.2.3 ／ 4.2.4 ／ 4.3.2 ／ 4.4.2 ／ 4.4.3 ／ 4.4.4 ／ 4.4.5</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R08</b> 需求入库与条款定位<span>首轮通过</span></summary>
+<p>nasa · 第 35–38 页　查找正文中带方括号的正式需求标记，按指定顺序仅返回各自所属的段落编号，例如 1.2.3。文号 7150.2 不算段号。列表：SWE-186，SWE-063，SWE-136，SWE-065，SWE-066，SWE-187，SWE-068，SWE-070，SWE-071，SWE-073，SWE-189，SWE-190，SWE-191，SWE-192，SWE-193，SWE-211，SWE-075，SWE-077，SWE-194，SWE-195，SWE-196</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>21 / 21</td><td>2,368</td><td>[&quot;4.4.6&quot;,&quot;4.4.7&quot;,&quot;4.4.8&quot;,&quot;4.5.2&quot;,&quot;4.5.3&quot;,&quot;4.5.4&quot;,&quot;4.5.5&quot;,&quot;4.5.6&quot;,&quot;4.5.7&quot;,&quot;4.5.8&quot;,&quot;4.5.9&quot;,&quot;4.5.10&quot;,&quot;4.5.11&quot;,&quot;4.5.12&quot;,&quot;4.5.13&quot;,&quot;4.5.14&quot;,&quot;4.6.2&quot;,&quot;4.6.3&quot;,&quot;4.6.4&quot;,&quot;4.6.5&quot;,&quot;4.6.6&quot;]</td></tr><tr><td>精简</td><td>21 / 21</td><td>625</td><td>[&quot;4.4.6&quot;,&quot;4.4.7&quot;,&quot;4.4.8&quot;,&quot;4.5.2&quot;,&quot;4.5.3&quot;,&quot;4.5.4&quot;,&quot;4.5.5&quot;,&quot;4.5.6&quot;,&quot;4.5.7&quot;,&quot;4.5.8&quot;,&quot;4.5.9&quot;,&quot;4.5.10&quot;,&quot;4.5.11&quot;,&quot;4.5.12&quot;,&quot;4.5.13&quot;,&quot;4.5.14&quot;,&quot;4.6.2&quot;,&quot;4.6.3&quot;,&quot;4.6.4&quot;,&quot;4.6.5&quot;,&quot;4.6.6&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　4.4.6 ／ 4.4.7 ／ 4.4.8 ／ 4.5.2 ／ 4.5.3 ／ 4.5.4 ／ 4.5.5 ／ 4.5.6 ／ 4.5.7 ／ 4.5.8 ／ 4.5.9 ／ 4.5.10 ／ 4.5.11 ／ 4.5.12 ／ 4.5.13 ／ 4.5.14 ／ 4.6.2 ／ 4.6.3 ／ 4.6.4 ／ 4.6.5 ／ 4.6.6</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R09</b> 需求入库与条款定位<span>首轮通过</span></summary>
+<p>nasa · 第 39–43 页　查找正文中带方括号的正式需求标记，按指定顺序仅返回各自所属的段落编号，例如 1.2.3。文号 7150.2 不算段号。列表：SWE-079，SWE-080，SWE-081，SWE-082，SWE-083，SWE-084，SWE-085，SWE-045，SWE-086，SWE-087，SWE-088，SWE-089，SWE-090，SWE-093，SWE-094，SWE-199，SWE-200，SWE-201，SWE-202，SWE-203，SWE-204</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>21 / 21</td><td>2,817</td><td>[&quot;5.1.2&quot;,&quot;5.1.3&quot;,&quot;5.1.4&quot;,&quot;5.1.5&quot;,&quot;5.1.6&quot;,&quot;5.1.7&quot;,&quot;5.1.8&quot;,&quot;5.1.9&quot;,&quot;5.2&quot;,&quot;5.3.2&quot;,&quot;5.3.3&quot;,&quot;5.3.4&quot;,&quot;5.4.2&quot;,&quot;5.4.3&quot;,&quot;5.4.4&quot;,&quot;5.4.5&quot;,&quot;5.4.6&quot;,&quot;5.5.1&quot;,&quot;5.5.2&quot;,&quot;5.5.3&quot;,&quot;5.5.4&quot;]</td></tr><tr><td>精简</td><td>21 / 21</td><td>640</td><td>[&quot;5.1.2&quot;,&quot;5.1.3&quot;,&quot;5.1.4&quot;,&quot;5.1.5&quot;,&quot;5.1.6&quot;,&quot;5.1.7&quot;,&quot;5.1.8&quot;,&quot;5.1.9&quot;,&quot;5.2&quot;,&quot;5.3.2&quot;,&quot;5.3.3&quot;,&quot;5.3.4&quot;,&quot;5.4.2&quot;,&quot;5.4.3&quot;,&quot;5.4.4&quot;,&quot;5.4.5&quot;,&quot;5.4.6&quot;,&quot;5.5.1&quot;,&quot;5.5.2&quot;,&quot;5.5.3&quot;,&quot;5.5.4&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　5.1.2 ／ 5.1.3 ／ 5.1.4 ／ 5.1.5 ／ 5.1.6 ／ 5.1.7 ／ 5.1.8 ／ 5.1.9 ／ 5.2 ／ 5.3.2 ／ 5.3.3 ／ 5.3.4 ／ 5.4.2 ／ 5.4.3 ／ 5.4.4 ／ 5.4.5 ／ 5.4.6 ／ 5.5.1 ／ 5.5.2 ／ 5.5.3 ／ 5.5.4</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R10</b> 规范术语定位<span>首轮通过</span></summary>
+<p>nasa · 第 44–54 页　请按顺序查出以下术语或缩写定义所在的 PDF 页码。只填数字，按【P】定位：Accredit.、Open-Source Software.、Software Reuse.、COTS 缩写展开、OCIO 缩写展开。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>5 / 5</td><td>6,671</td><td>[&quot;46&quot;, &quot;49&quot;, &quot;51&quot;, &quot;53&quot;, &quot;54&quot;]</td></tr><tr><td>精简</td><td>5 / 5</td><td>220</td><td>[&quot;46&quot;,&quot;49&quot;,&quot;51&quot;,&quot;53&quot;,&quot;54&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　46 ／ 49 ／ 51 ／ 53 ／ 54</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R11</b> 附录 C 双向追踪<span>首轮通过</span></summary>
+<p>nasa · 第 55–60 页　请按以下 SWE 列编号的顺序，返回附录中相应的 Section 编号，保留小数点，不要写编号本身。SWE 列：033，013，024，034，036，037，039，040，042，139，121，125，027，015，151，174</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>16 / 16</td><td>2,820</td><td>[&quot;3.1.2&quot;,&quot;3.1.3&quot;,&quot;3.1.4&quot;,&quot;3.1.5&quot;,&quot;3.1.6&quot;,&quot;3.1.7&quot;,&quot;3.1.8&quot;,&quot;3.1.9&quot;,&quot;3.1.10&quot;,&quot;3.1.11&quot;,&quot;3.1.12&quot;,&quot;3.1.13&quot;,&quot;3.1.14&quot;,&quot;3.2.1&quot;,&quot;3.2.2&quot;,&quot;3.2.3&quot;]</td></tr><tr><td>精简</td><td>16 / 16</td><td>569</td><td>[&quot;3.1.2&quot;,&quot;3.1.3&quot;,&quot;3.1.4&quot;,&quot;3.1.5&quot;,&quot;3.1.6&quot;,&quot;3.1.7&quot;,&quot;3.1.8&quot;,&quot;3.1.9&quot;,&quot;3.1.10&quot;,&quot;3.1.11&quot;,&quot;3.1.12&quot;,&quot;3.1.13&quot;,&quot;3.1.14&quot;,&quot;3.2.1&quot;,&quot;3.2.2&quot;,&quot;3.2.3&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　3.1.2 ／ 3.1.3 ／ 3.1.4 ／ 3.1.5 ／ 3.1.6 ／ 3.1.7 ／ 3.1.8 ／ 3.1.9 ／ 3.1.10 ／ 3.1.11 ／ 3.1.12 ／ 3.1.13 ／ 3.1.14 ／ 3.2.1 ／ 3.2.2 ／ 3.2.3</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R12</b> 附录 C 双向追踪<span>首轮通过</span></summary>
+<p>nasa · 第 61–65 页　请按以下 SWE 列编号的顺序，返回附录中相应的 Section 编号，保留小数点，不要写编号本身。SWE 列：016，018，046，017，020，176，022，141，131，178，179，205，023，134，219，220，146</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>17 / 17</td><td>2,151</td><td>[&quot;3.3.1&quot;,&quot;3.3.2&quot;,&quot;3.3.3&quot;,&quot;3.4.1&quot;,&quot;3.5.1&quot;,&quot;3.5.2&quot;,&quot;3.6.1&quot;,&quot;3.6.2&quot;,&quot;3.6.3&quot;,&quot;3.6.4&quot;,&quot;3.6.5&quot;,&quot;3.7.1&quot;,&quot;3.7.2&quot;,&quot;3.7.3&quot;,&quot;3.7.4&quot;,&quot;3.7.5&quot;,&quot;3.8.1&quot;]</td></tr><tr><td>精简</td><td>17 / 17</td><td>582</td><td>[&quot;3.3.1&quot;,&quot;3.3.2&quot;,&quot;3.3.3&quot;,&quot;3.4.1&quot;,&quot;3.5.1&quot;,&quot;3.5.2&quot;,&quot;3.6.1&quot;,&quot;3.6.2&quot;,&quot;3.6.3&quot;,&quot;3.6.4&quot;,&quot;3.6.5&quot;,&quot;3.7.1&quot;,&quot;3.7.2&quot;,&quot;3.7.3&quot;,&quot;3.7.4&quot;,&quot;3.7.5&quot;,&quot;3.8.1&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　3.3.1 ／ 3.3.2 ／ 3.3.3 ／ 3.4.1 ／ 3.5.1 ／ 3.5.2 ／ 3.6.1 ／ 3.6.2 ／ 3.6.3 ／ 3.6.4 ／ 3.6.5 ／ 3.7.1 ／ 3.7.2 ／ 3.7.3 ／ 3.7.4 ／ 3.7.5 ／ 3.8.1</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R13</b> 附录 C 双向追踪<span>首轮通过</span></summary>
+<p>nasa · 第 66–69 页　请按以下 SWE 列编号的顺序，返回附录中相应的 Section 编号，保留小数点，不要写编号本身。SWE 列：206，032，147，148，156，154，157，159，207，185，210，052，050，051，184</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>15 / 15</td><td>1,817</td><td>[&quot;3.8.2&quot;,&quot;3.9.2&quot;,&quot;3.10.1&quot;,&quot;3.10.2&quot;,&quot;3.11.2&quot;,&quot;3.11.3&quot;,&quot;3.11.4&quot;,&quot;3.11.5&quot;,&quot;3.11.6&quot;,&quot;3.11.7&quot;,&quot;3.11.8&quot;,&quot;3.12.1&quot;,&quot;4.1.2&quot;,&quot;4.1.3&quot;,&quot;4.1.4&quot;]</td></tr><tr><td>精简</td><td>15 / 15</td><td>517</td><td>[&quot;3.8.2&quot;,&quot;3.9.2&quot;,&quot;3.10.1&quot;,&quot;3.10.2&quot;,&quot;3.11.2&quot;,&quot;3.11.3&quot;,&quot;3.11.4&quot;,&quot;3.11.5&quot;,&quot;3.11.6&quot;,&quot;3.11.7&quot;,&quot;3.11.8&quot;,&quot;3.12.1&quot;,&quot;4.1.2&quot;,&quot;4.1.3&quot;,&quot;4.1.4&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　3.8.2 ／ 3.9.2 ／ 3.10.1 ／ 3.10.2 ／ 3.11.2 ／ 3.11.3 ／ 3.11.4 ／ 3.11.5 ／ 3.11.6 ／ 3.11.7 ／ 3.11.8 ／ 3.12.1 ／ 4.1.2 ／ 4.1.3 ／ 4.1.4</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R14</b> 附录 C 双向追踪<span>首轮通过</span></summary>
+<p>nasa · 第 70–73 页　请按以下 SWE 列编号的顺序，返回附录中相应的 Section 编号，保留小数点，不要写编号本身。SWE 列：053，054，055，057，143，058，060，061，135，062，186，063，136，065，066，187，068，070，071，073，189，190，191，192，193，211，075，077，194</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>29 / 29</td><td>2,010</td><td>[&quot;4.1.5&quot;,&quot;4.1.6&quot;,&quot;4.1.7&quot;,&quot;4.2.3&quot;,&quot;4.2.4&quot;,&quot;4.3.2&quot;,&quot;4.4.2&quot;,&quot;4.4.3&quot;,&quot;4.4.4&quot;,&quot;4.4.5&quot;,&quot;4.4.6&quot;,&quot;4.4.7&quot;,&quot;4.4.8&quot;,&quot;4.5.2&quot;,&quot;4.5.3&quot;,&quot;4.5.4&quot;,&quot;4.5.5&quot;,&quot;4.5.6&quot;,&quot;4.5.7&quot;,&quot;4.5.8&quot;,&quot;4.5.9&quot;,&quot;4.5.10&quot;,&quot;4.5.11&quot;,&quot;4.5.12&quot;,&quot;4.5.13&quot;,&quot;4.5.14&quot;,&quot;4.6.2&quot;,&quot;4.6.3&quot;,&quot;4.6.4&quot;]</td></tr><tr><td>精简</td><td>29 / 29</td><td>896</td><td>[&quot;4.1.5&quot;,&quot;4.1.6&quot;,&quot;4.1.7&quot;,&quot;4.2.3&quot;,&quot;4.2.4&quot;,&quot;4.3.2&quot;,&quot;4.4.2&quot;,&quot;4.4.3&quot;,&quot;4.4.4&quot;,&quot;4.4.5&quot;,&quot;4.4.6&quot;,&quot;4.4.7&quot;,&quot;4.4.8&quot;,&quot;4.5.2&quot;,&quot;4.5.3&quot;,&quot;4.5.4&quot;,&quot;4.5.5&quot;,&quot;4.5.6&quot;,&quot;4.5.7&quot;,&quot;4.5.8&quot;,&quot;4.5.9&quot;,&quot;4.5.10&quot;,&quot;4.5.11&quot;,&quot;4.5.12&quot;,&quot;4.5.13&quot;,&quot;4.5.14&quot;,&quot;4.6.2&quot;,&quot;4.6.3&quot;,&quot;4.6.4&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　4.1.5 ／ 4.1.6 ／ 4.1.7 ／ 4.2.3 ／ 4.2.4 ／ 4.3.2 ／ 4.4.2 ／ 4.4.3 ／ 4.4.4 ／ 4.4.5 ／ 4.4.6 ／ 4.4.7 ／ 4.4.8 ／ 4.5.2 ／ 4.5.3 ／ 4.5.4 ／ 4.5.5 ／ 4.5.6 ／ 4.5.7 ／ 4.5.8 ／ 4.5.9 ／ 4.5.10 ／ 4.5.11 ／ 4.5.12 ／ 4.5.13 ／ 4.5.14 ／ 4.6.2 ／ 4.6.3 ／ 4.6.4</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R15</b> 附录 C 双向追踪<span>首轮通过</span></summary>
+<p>nasa · 第 74–78 页　请按以下 SWE 列编号的顺序，返回附录中相应的 Section 编号，保留小数点，不要写编号本身。SWE 列：195，196，079，080，081，082，083，084，085，045，086，087，088，089，090，093，094，199，200，201，202，203，204</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>23 / 23</td><td>1,995</td><td>[&quot;4.6.5&quot;,&quot;4.6.6&quot;,&quot;5.1.2&quot;,&quot;5.1.3&quot;,&quot;5.1.4&quot;,&quot;5.1.5&quot;,&quot;5.1.6&quot;,&quot;5.1.7&quot;,&quot;5.1.8&quot;,&quot;5.1.9&quot;,&quot;5.2&quot;,&quot;5.3.2&quot;,&quot;5.3.3&quot;,&quot;5.3.4&quot;,&quot;5.4.2&quot;,&quot;5.4.3&quot;,&quot;5.4.4&quot;,&quot;5.4.5&quot;,&quot;5.4.6&quot;,&quot;5.5.1&quot;,&quot;5.5.2&quot;,&quot;5.5.3&quot;,&quot;5.5.4&quot;]</td></tr><tr><td>精简</td><td>23 / 23</td><td>727</td><td>[&quot;4.6.5&quot;,&quot;4.6.6&quot;,&quot;5.1.2&quot;,&quot;5.1.3&quot;,&quot;5.1.4&quot;,&quot;5.1.5&quot;,&quot;5.1.6&quot;,&quot;5.1.7&quot;,&quot;5.1.8&quot;,&quot;5.1.9&quot;,&quot;5.2&quot;,&quot;5.3.2&quot;,&quot;5.3.3&quot;,&quot;5.3.4&quot;,&quot;5.4.2&quot;,&quot;5.4.3&quot;,&quot;5.4.4&quot;,&quot;5.4.5&quot;,&quot;5.4.6&quot;,&quot;5.5.1&quot;,&quot;5.5.2&quot;,&quot;5.5.3&quot;,&quot;5.5.4&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　4.6.5 ／ 4.6.6 ／ 5.1.2 ／ 5.1.3 ／ 5.1.4 ／ 5.1.5 ／ 5.1.6 ／ 5.1.7 ／ 5.1.8 ／ 5.1.9 ／ 5.2 ／ 5.3.2 ／ 5.3.3 ／ 5.3.4 ／ 5.4.2 ／ 5.4.3 ／ 5.4.4 ／ 5.4.5 ／ 5.4.6 ／ 5.5.1 ／ 5.5.2 ／ 5.5.3 ／ 5.5.4</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>R16</b> 软件分级与参考文件<span>首轮通过</span></summary>
+<p>nasa · 第 79–89 页　按顺序给出 Class A、B、C、D、E、F 的分类定义标题（带冒号）的起始页码，再给出附录 E References 的起始页码。按【P】只填数字。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>7 / 7</td><td>6,423</td><td>[&quot;79&quot;,&quot;80&quot;,&quot;82&quot;,&quot;83&quot;,&quot;84&quot;,&quot;85&quot;,&quot;87&quot;]</td></tr><tr><td>精简</td><td>7 / 7</td><td>246</td><td>[&quot;79&quot;,&quot;80&quot;,&quot;82&quot;,&quot;83&quot;,&quot;84&quot;,&quot;85&quot;,&quot;87&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　79 ／ 80 ／ 82 ／ 83 ／ 84 ／ 85 ／ 87</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>G01</b> 培训材料与需求交叉引用<span>首轮通过</span></summary>
+<p>guide · 第 1–60 页　在当前培训材料区间内，为下列需求按顺序找首次出现精确方括号 [SWE-编号] 的页码。以【P】标记为准，只填数字。编号：013，036，121，057，058，065，151，174</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>8 / 8</td><td>8,177</td><td>[&quot;54&quot;,&quot;54&quot;,&quot;54&quot;,&quot;54&quot;,&quot;54&quot;,&quot;54&quot;,&quot;59&quot;,&quot;59&quot;]</td></tr><tr><td>精简</td><td>8 / 8</td><td>269</td><td>[&quot;54&quot;,&quot;54&quot;,&quot;54&quot;,&quot;54&quot;,&quot;54&quot;,&quot;54&quot;,&quot;59&quot;,&quot;59&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　54 ／ 54 ／ 54 ／ 54 ／ 54 ／ 54 ／ 59 ／ 59</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>G02</b> 培训材料与需求交叉引用<span>首轮通过</span></summary>
+<p>guide · 第 61–124 页　在当前培训材料区间内，为下列需求按顺序找首次出现精确方括号 [SWE-编号] 的页码。以【P】标记为准，只填数字。编号：032，052，141</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>3 / 3</td><td>8,870</td><td>[&quot;79&quot;, &quot;117&quot;, &quot;124&quot;]</td></tr><tr><td>精简</td><td>3 / 3</td><td>168</td><td>[&quot;79&quot;,&quot;117&quot;,&quot;124&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　79 ／ 117 ／ 124</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>G03</b> 培训材料与需求交叉引用<span>首轮通过</span></summary>
+<p>guide · 第 125–161 页　在当前培训材料区间内，为下列需求按顺序找首次出现精确方括号 [SWE-编号] 的页码。以【P】标记为准，只填数字。编号：215，217，214，156，210，050，051，184，053，054，055，200，110</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>13 / 13</td><td>4,843</td><td>[&quot;131&quot;,&quot;131&quot;,&quot;131&quot;,&quot;133&quot;,&quot;134&quot;,&quot;155&quot;,&quot;155&quot;,&quot;155&quot;,&quot;156&quot;,&quot;156&quot;,&quot;156&quot;,&quot;156&quot;,&quot;161&quot;]</td></tr><tr><td>精简</td><td>13 / 13</td><td>447</td><td>[&quot;131&quot;,&quot;131&quot;,&quot;131&quot;,&quot;133&quot;,&quot;134&quot;,&quot;155&quot;,&quot;155&quot;,&quot;155&quot;,&quot;156&quot;,&quot;156&quot;,&quot;156&quot;,&quot;156&quot;,&quot;161&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　131 ／ 131 ／ 131 ／ 133 ／ 134 ／ 155 ／ 155 ／ 155 ／ 156 ／ 156 ／ 156 ／ 156 ／ 161</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>G04</b> 培训材料与需求交叉引用<span>首轮通过</span></summary>
+<p>guide · 第 162–195 页　在当前培训材料区间内，为下列需求按顺序找首次出现精确方括号 [SWE-编号] 的页码。以【P】标记为准，只填数字。编号：057，143，058，060，061，135，062，186，063，136，207，185</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>3,648</td><td>[&quot;172&quot;,&quot;172&quot;,&quot;181&quot;,&quot;194&quot;,&quot;194&quot;,&quot;194&quot;,&quot;194&quot;,&quot;194&quot;,&quot;195&quot;,&quot;195&quot;,&quot;195&quot;,&quot;195&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>313</td><td>[&quot;172&quot;,&quot;172&quot;,&quot;181&quot;,&quot;194&quot;,&quot;194&quot;,&quot;194&quot;,&quot;194&quot;,&quot;194&quot;,&quot;195&quot;,&quot;195&quot;,&quot;195&quot;,&quot;195&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　172 ／ 172 ／ 181 ／ 194 ／ 194 ／ 194 ／ 194 ／ 194 ／ 195 ／ 195 ／ 195 ／ 195</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>G05</b> 培训材料与需求交叉引用<span>首轮通过</span></summary>
+<p>guide · 第 196–232 页　在当前培训材料区间内，为下列需求按顺序找首次出现精确方括号 [SWE-编号] 的页码。以【P】标记为准，只填数字。编号：065，066，187，068，070，071，073，189，190，191，192，193，211，075，077，195，196</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>17 / 17</td><td>4,767</td><td>[&quot;209&quot;,&quot;209&quot;,&quot;209&quot;,&quot;210&quot;,&quot;210&quot;,&quot;210&quot;,&quot;210&quot;,&quot;210&quot;,&quot;211&quot;,&quot;211&quot;,&quot;211&quot;,&quot;211&quot;,&quot;212&quot;,&quot;232&quot;,&quot;232&quot;,&quot;232&quot;,&quot;232&quot;]</td></tr><tr><td>精简</td><td>17 / 17</td><td>482</td><td>[&quot;209&quot;,&quot;209&quot;,&quot;209&quot;,&quot;210&quot;,&quot;210&quot;,&quot;210&quot;,&quot;210&quot;,&quot;210&quot;,&quot;211&quot;,&quot;211&quot;,&quot;211&quot;,&quot;211&quot;,&quot;212&quot;,&quot;232&quot;,&quot;232&quot;,&quot;232&quot;,&quot;232&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　209 ／ 209 ／ 209 ／ 210 ／ 210 ／ 210 ／ 210 ／ 210 ／ 211 ／ 211 ／ 211 ／ 211 ／ 212 ／ 232 ／ 232 ／ 232 ／ 232</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>G06</b> 培训材料与需求交叉引用<span>首轮通过</span></summary>
+<p>guide · 第 233–270 页　在当前培训材料区间内，为下列需求按顺序找首次出现精确方括号 [SWE-编号] 的页码。以【P】标记为准，只填数字。编号：087，089，079，080，081，082，083，084，085，045，187，086</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>5,621</td><td>[&quot;242&quot;,&quot;242&quot;,&quot;252&quot;,&quot;252&quot;,&quot;252&quot;,&quot;253&quot;,&quot;253&quot;,&quot;254&quot;,&quot;254&quot;,&quot;254&quot;,&quot;254&quot;,&quot;261&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>353</td><td>[&quot;242&quot;,&quot;242&quot;,&quot;252&quot;,&quot;252&quot;,&quot;252&quot;,&quot;253&quot;,&quot;253&quot;,&quot;254&quot;,&quot;254&quot;,&quot;254&quot;,&quot;254&quot;,&quot;261&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　242 ／ 242 ／ 252 ／ 252 ／ 252 ／ 253 ／ 253 ／ 254 ／ 254 ／ 254 ／ 254 ／ 261</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>G07</b> 培训材料与需求交叉引用<span>首轮通过</span></summary>
+<p>guide · 第 271–291 页　在当前培训材料区间内，为下列需求按顺序找首次出现精确方括号 [SWE-编号] 的页码。以【P】标记为准，只填数字。编号：090，093，094，200，201，202，203，204，052</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>9 / 9</td><td>3,097</td><td>[&quot;271&quot;,&quot;271&quot;,&quot;271&quot;,&quot;271&quot;,&quot;284&quot;,&quot;284&quot;,&quot;285&quot;,&quot;286&quot;,&quot;289&quot;]</td></tr><tr><td>精简</td><td>9 / 9</td><td>271</td><td>[&quot;271&quot;,&quot;271&quot;,&quot;271&quot;,&quot;271&quot;,&quot;284&quot;,&quot;284&quot;,&quot;285&quot;,&quot;286&quot;,&quot;289&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　271 ／ 271 ／ 271 ／ 271 ／ 284 ／ 284 ／ 285 ／ 286 ／ 289</p></details>
+<details data-g="需求管理" data-st="复测通过">
+<summary><b>G08</b> 采购与案例培训索引<span>复测通过</span></summary>
+<p>guide · 第 292–343 页　按顺序给出下列标题首次出现的页码，标题为 Software Publisher Audits、Data Rights Questions、Electronic Access Requirements、Intelsat 6、Ariane 5 Explosion、Software error doomed Japanese Hitomi spacecraft 的页码。以【P】标记为准。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>6 / 6</td><td>8,068</td><td>[&quot;295&quot;, &quot;304&quot;, &quot;307&quot;, &quot;319&quot;, &quot;322&quot;, &quot;331&quot;]</td></tr><tr><td>精简</td><td>0 / 6</td><td>360</td><td>[&quot;P295&quot;,&quot;P304&quot;,&quot;P307&quot;,&quot;P319&quot;,&quot;P322&quot;,&quot;P331&quot;]</td></tr><tr><td>复测</td><td>6 / 6</td><td>367</td><td>[&quot;295&quot;,&quot;304&quot;,&quot;307&quot;,&quot;319&quot;,&quot;322&quot;,&quot;331&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　295 ／ 304 ／ 307 ／ 319 ／ 322 ／ 331</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P01</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 1–12 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>2,671</td><td>[&quot;1&gt;1&quot;,&quot;4&gt;4&quot;,&quot;6&gt;6&quot;,&quot;7&gt;7&quot;,&quot;8&gt;8&quot;,&quot;14&gt;14&quot;,&quot;15&gt;15&quot;,&quot;18&gt;18&quot;,&quot;19&gt;19&quot;,&quot;23&gt;23&quot;,&quot;24&gt;24&quot;,&quot;26&gt;26&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>595</td><td>[&quot;1&gt;1&quot;,&quot;4&gt;4&quot;,&quot;6&gt;6&quot;,&quot;7&gt;7&quot;,&quot;8&gt;8&quot;,&quot;14&gt;14&quot;,&quot;15&gt;15&quot;,&quot;18&gt;18&quot;,&quot;19&gt;19&quot;,&quot;23&gt;23&quot;,&quot;24&gt;24&quot;,&quot;26&gt;26&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　1&gt;1 ／ 4&gt;4 ／ 6&gt;6 ／ 7&gt;7 ／ 8&gt;8 ／ 14&gt;14 ／ 15&gt;15 ／ 18&gt;18 ／ 19&gt;19 ／ 23&gt;23 ／ 24&gt;24 ／ 26&gt;26</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P02</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 13–24 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>2,860</td><td>[&quot;-&gt;27&quot;,&quot;-&gt;28&quot;,&quot;-&gt;29&quot;,&quot;27&gt;30&quot;,&quot;29&gt;32&quot;,&quot;30&gt;33&quot;,&quot;31&gt;34&quot;,&quot;32&gt;35&quot;,&quot;34&gt;37&quot;,&quot;35&gt;38&quot;,&quot;38&gt;41&quot;,&quot;41&gt;44&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>564</td><td>[&quot;-&gt;27&quot;,&quot;-&gt;28&quot;,&quot;-&gt;29&quot;,&quot;27&gt;30&quot;,&quot;29&gt;32&quot;,&quot;30&gt;33&quot;,&quot;31&gt;34&quot;,&quot;32&gt;35&quot;,&quot;34&gt;37&quot;,&quot;35&gt;38&quot;,&quot;38&gt;41&quot;,&quot;41&gt;44&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　-&gt;27 ／ -&gt;28 ／ -&gt;29 ／ 27&gt;30 ／ 29&gt;32 ／ 30&gt;33 ／ 31&gt;34 ／ 32&gt;35 ／ 34&gt;37 ／ 35&gt;38 ／ 38&gt;41 ／ 41&gt;44</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P03</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 25–36 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>4,465</td><td>[&quot;42&gt;45&quot;,&quot;44&gt;46&quot;,&quot;44&gt;47&quot;,&quot;46&gt;49&quot;,&quot;47&gt;50&quot;,&quot;48&gt;51&quot;,&quot;49&gt;52&quot;,&quot;50&gt;53&quot;,&quot;51&gt;54&quot;,&quot;54&gt;56&quot;,&quot;55&gt;57&quot;,&quot;56&gt;58&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>597</td><td>[&quot;42&gt;45&quot;,&quot;44&gt;46&quot;,&quot;44&gt;47&quot;,&quot;46&gt;49&quot;,&quot;47&gt;50&quot;,&quot;48&gt;51&quot;,&quot;49&gt;52&quot;,&quot;50&gt;53&quot;,&quot;51&gt;54&quot;,&quot;54&gt;56&quot;,&quot;55&gt;57&quot;,&quot;56&gt;58&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　42&gt;45 ／ 44&gt;46 ／ 44&gt;47 ／ 46&gt;49 ／ 47&gt;50 ／ 48&gt;51 ／ 49&gt;52 ／ 50&gt;53 ／ 51&gt;54 ／ 54&gt;56 ／ 55&gt;57 ／ 56&gt;58</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P04</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 37–48 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>4,699</td><td>[&quot;57&gt;59&quot;,&quot;60&gt;62&quot;,&quot;61&gt;63&quot;,&quot;63&gt;65&quot;,&quot;64&gt;66&quot;,&quot;65&gt;67&quot;,&quot;70&gt;72&quot;,&quot;71&gt;73&quot;,&quot;74&gt;76&quot;,&quot;76&gt;78&quot;,&quot;77&gt;79&quot;,&quot;78&gt;80&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>614</td><td>[&quot;57&gt;59&quot;,&quot;60&gt;62&quot;,&quot;61&gt;63&quot;,&quot;63&gt;65&quot;,&quot;64&gt;66&quot;,&quot;65&gt;67&quot;,&quot;70&gt;72&quot;,&quot;71&gt;73&quot;,&quot;74&gt;76&quot;,&quot;76&gt;78&quot;,&quot;77&gt;79&quot;,&quot;78&gt;80&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　57&gt;59 ／ 60&gt;62 ／ 61&gt;63 ／ 63&gt;65 ／ 64&gt;66 ／ 65&gt;67 ／ 70&gt;72 ／ 71&gt;73 ／ 74&gt;76 ／ 76&gt;78 ／ 77&gt;79 ／ 78&gt;80</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P05</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 49–60 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>2,424</td><td>[&quot;79&gt;81&quot;,&quot;80&gt;82&quot;,&quot;81&gt;83&quot;,&quot;83&gt;85&quot;,&quot;84&gt;86&quot;,&quot;85&gt;87&quot;,&quot;88&gt;90&quot;,&quot;89&gt;91&quot;,&quot;-&gt;92&quot;,&quot;90&gt;93&quot;,&quot;91&gt;94&quot;,&quot;92&gt;95&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>607</td><td>[&quot;79&gt;81&quot;,&quot;80&gt;82&quot;,&quot;81&gt;83&quot;,&quot;83&gt;85&quot;,&quot;84&gt;86&quot;,&quot;85&gt;87&quot;,&quot;88&gt;90&quot;,&quot;89&gt;91&quot;,&quot;-&gt;92&quot;,&quot;90&gt;93&quot;,&quot;91&gt;94&quot;,&quot;92&gt;95&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　79&gt;81 ／ 80&gt;82 ／ 81&gt;83 ／ 83&gt;85 ／ 84&gt;86 ／ 85&gt;87 ／ 88&gt;90 ／ 89&gt;91 ／ -&gt;92 ／ 90&gt;93 ／ 91&gt;94 ／ 92&gt;95</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P06</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 61–72 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>3,870</td><td>[&quot;101&gt;104&quot;,&quot;103&gt;106&quot;,&quot;104&gt;107&quot;,&quot;107&gt;110&quot;,&quot;107&gt;110&quot;,&quot;108&gt;111&quot;,&quot;109&gt;112&quot;,&quot;110&gt;113&quot;,&quot;111&gt;-&quot;,&quot;114&gt;116&quot;,&quot;115&gt;117&quot;,&quot;116&gt;118&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>596</td><td>[&quot;101&gt;104&quot;,&quot;103&gt;106&quot;,&quot;104&gt;107&quot;,&quot;107&gt;110&quot;,&quot;107&gt;110&quot;,&quot;108&gt;111&quot;,&quot;109&gt;112&quot;,&quot;110&gt;113&quot;,&quot;111&gt;-&quot;,&quot;114&gt;116&quot;,&quot;115&gt;117&quot;,&quot;116&gt;118&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　101&gt;104 ／ 103&gt;106 ／ 104&gt;107 ／ 107&gt;110 ／ 107&gt;110 ／ 108&gt;111 ／ 109&gt;112 ／ 110&gt;113 ／ 111&gt;- ／ 114&gt;116 ／ 115&gt;117 ／ 116&gt;118</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P07</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 73–84 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>1,883</td><td>[&quot;119&gt;121&quot;,&quot;123&gt;125&quot;,&quot;-&gt;126&quot;,&quot;-&gt;127&quot;,&quot;-&gt;128&quot;,&quot;-&gt;129&quot;,&quot;-&gt;130&quot;,&quot;-&gt;131&quot;,&quot;-&gt;132&quot;,&quot;-&gt;133&quot;,&quot;-&gt;134&quot;,&quot;-&gt;135&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>472</td><td>[&quot;119&gt;121&quot;,&quot;123&gt;125&quot;,&quot;-&gt;126&quot;,&quot;-&gt;127&quot;,&quot;-&gt;128&quot;,&quot;-&gt;129&quot;,&quot;-&gt;130&quot;,&quot;-&gt;131&quot;,&quot;-&gt;132&quot;,&quot;-&gt;133&quot;,&quot;-&gt;134&quot;,&quot;-&gt;135&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　119&gt;121 ／ 123&gt;125 ／ -&gt;126 ／ -&gt;127 ／ -&gt;128 ／ -&gt;129 ／ -&gt;130 ／ -&gt;131 ／ -&gt;132 ／ -&gt;133 ／ -&gt;134 ／ -&gt;135</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P08</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 85–96 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>1,425</td><td>[&quot;-&gt;136&quot;,&quot;-&gt;137&quot;,&quot;-&gt;138&quot;,&quot;124&gt;139&quot;,&quot;127&gt;142&quot;,&quot;128&gt;143&quot;,&quot;130&gt;145&quot;,&quot;132&gt;147&quot;,&quot;133&gt;-&quot;,&quot;134&gt;-&quot;,&quot;135&gt;-&quot;,&quot;136&gt;-&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>516</td><td>[&quot;-&gt;136&quot;,&quot;-&gt;137&quot;,&quot;-&gt;138&quot;,&quot;124&gt;139&quot;,&quot;127&gt;142&quot;,&quot;128&gt;143&quot;,&quot;130&gt;145&quot;,&quot;132&gt;147&quot;,&quot;133&gt;-&quot;,&quot;134&gt;-&quot;,&quot;135&gt;-&quot;,&quot;136&gt;-&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　-&gt;136 ／ -&gt;137 ／ -&gt;138 ／ 124&gt;139 ／ 127&gt;142 ／ 128&gt;143 ／ 130&gt;145 ／ 132&gt;147 ／ 133&gt;- ／ 134&gt;- ／ 135&gt;- ／ 136&gt;-</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P09</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 97–108 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>1,839</td><td>[&quot;137&gt;-&quot;,&quot;138&gt;-&quot;,&quot;139&gt;-&quot;,&quot;140&gt;-&quot;,&quot;141&gt;-&quot;,&quot;142&gt;-&quot;,&quot;143&gt;-&quot;,&quot;144&gt;-&quot;,&quot;145&gt;-&quot;,&quot;146&gt;-&quot;,&quot;147&gt;148&quot;,&quot;149&gt;150&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>471</td><td>[&quot;137&gt;-&quot;,&quot;138&gt;-&quot;,&quot;139&gt;-&quot;,&quot;140&gt;-&quot;,&quot;141&gt;-&quot;,&quot;142&gt;-&quot;,&quot;143&gt;-&quot;,&quot;144&gt;-&quot;,&quot;145&gt;-&quot;,&quot;146&gt;-&quot;,&quot;147&gt;148&quot;,&quot;149&gt;150&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　137&gt;- ／ 138&gt;- ／ 139&gt;- ／ 140&gt;- ／ 141&gt;- ／ 142&gt;- ／ 143&gt;- ／ 144&gt;- ／ 145&gt;- ／ 146&gt;- ／ 147&gt;148 ／ 149&gt;150</p></details>
+<details data-g="制度换版" data-st="待人工复核">
+<summary><b>P10</b> 条号映射、新增与删除<span>待人工复核</span></summary>
+<p>change · 第 109–120 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>9 / 12</td><td>3,268</td><td>[&quot;150&gt;150&quot;,&quot;151&gt;152&quot;,&quot;152&gt;153&quot;,&quot;153&gt;154&quot;,&quot;154&gt;155&quot;,&quot;155&gt;156&quot;,&quot;156&gt;157&quot;,&quot;157&gt;158&quot;,&quot;158&gt;159&quot;,&quot;159&gt;160&quot;,&quot;160&gt;161&quot;,&quot;161&gt;162&quot;]</td></tr><tr><td>精简</td><td>9 / 12</td><td>599</td><td>[&quot;150&gt;150&quot;,&quot;151&gt;152&quot;,&quot;152&gt;153&quot;,&quot;153&gt;154&quot;,&quot;154&gt;155&quot;,&quot;155&gt;156&quot;,&quot;156&gt;157&quot;,&quot;157&gt;158&quot;,&quot;158&gt;159&quot;,&quot;159&gt;160&quot;,&quot;160&gt;161&quot;,&quot;161&gt;162&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　150&gt;150 ／ 151&gt;52 ／ 152&gt;3 ／ 153&gt;154 ／ 154&gt;155 ／ 155&gt;156 ／ 156&gt;7 ／ 157&gt;158 ／ 158&gt;159 ／ 159&gt;160 ／ 160&gt;161 ／ 161&gt;162</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P11</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 121–132 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>4,699</td><td>[&quot;163&gt;164&quot;,&quot;165&gt;166&quot;,&quot;166&gt;167&quot;,&quot;167&gt;168&quot;,&quot;168&gt;169&quot;,&quot;170&gt;171&quot;,&quot;175&gt;176&quot;,&quot;176&gt;177&quot;,&quot;177&gt;178&quot;,&quot;179&gt;180&quot;,&quot;180&gt;181&quot;,&quot;185&gt;186&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>609</td><td>[&quot;163&gt;164&quot;,&quot;165&gt;166&quot;,&quot;166&gt;167&quot;,&quot;167&gt;168&quot;,&quot;168&gt;169&quot;,&quot;170&gt;171&quot;,&quot;175&gt;176&quot;,&quot;176&gt;177&quot;,&quot;177&gt;178&quot;,&quot;179&gt;180&quot;,&quot;180&gt;181&quot;,&quot;185&gt;186&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　163&gt;164 ／ 165&gt;166 ／ 166&gt;167 ／ 167&gt;168 ／ 168&gt;169 ／ 170&gt;171 ／ 175&gt;176 ／ 176&gt;177 ／ 177&gt;178 ／ 179&gt;180 ／ 180&gt;181 ／ 185&gt;186</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P12</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 133–144 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>2,133</td><td>[&quot;187&gt;188&quot;,&quot;-&gt;189&quot;,&quot;-&gt;190&quot;,&quot;-&gt;191&quot;,&quot;-&gt;192&quot;,&quot;-&gt;193&quot;,&quot;189&gt;194&quot;,&quot;194&gt;199&quot;,&quot;198&gt;203&quot;,&quot;199&gt;204&quot;,&quot;201&gt;206&quot;,&quot;202&gt;207&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>543</td><td>[&quot;187&gt;188&quot;,&quot;-&gt;189&quot;,&quot;-&gt;190&quot;,&quot;-&gt;191&quot;,&quot;-&gt;192&quot;,&quot;-&gt;193&quot;,&quot;189&gt;194&quot;,&quot;194&gt;199&quot;,&quot;198&gt;203&quot;,&quot;199&gt;204&quot;,&quot;201&gt;206&quot;,&quot;202&gt;207&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　187&gt;188 ／ -&gt;189 ／ -&gt;190 ／ -&gt;191 ／ -&gt;192 ／ -&gt;193 ／ 189&gt;194 ／ 194&gt;199 ／ 198&gt;203 ／ 199&gt;204 ／ 201&gt;206 ／ 202&gt;207</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P13</b> 条号映射、新增与删除<span>首轮通过</span></summary>
+<p>change · 第 145–156 行　按行顺序提取旧文和新文开头的条号。每项填“旧数字&gt;新数字”，用阿拉伯数字。新增的旧侧、删除的新侧用半角减号，例如 -&gt;9、18&gt;-、24&gt;26。忽略正文里的交叉引用。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>12 / 12</td><td>2,232</td><td>[&quot;203&gt;208&quot;,&quot;205&gt;210&quot;,&quot;206&gt;211&quot;,&quot;207&gt;212&quot;,&quot;208&gt;213&quot;,&quot;209&gt;214&quot;,&quot;210&gt;215&quot;,&quot;213&gt;218&quot;,&quot;214&gt;219&quot;,&quot;215&gt;220&quot;,&quot;218&gt;223&quot;,&quot;219&gt;224&quot;]</td></tr><tr><td>精简</td><td>12 / 12</td><td>609</td><td>[&quot;203&gt;208&quot;,&quot;205&gt;210&quot;,&quot;206&gt;211&quot;,&quot;207&gt;212&quot;,&quot;208&gt;213&quot;,&quot;209&gt;214&quot;,&quot;210&gt;215&quot;,&quot;213&gt;218&quot;,&quot;214&gt;219&quot;,&quot;215&gt;220&quot;,&quot;218&gt;223&quot;,&quot;219&gt;224&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　203&gt;208 ／ 205&gt;210 ／ 206&gt;211 ／ 207&gt;212 ／ 208&gt;213 ／ 209&gt;214 ／ 210&gt;215 ／ 213&gt;218 ／ 214&gt;219 ／ 215&gt;220 ／ 218&gt;223 ／ 219&gt;224</p></details>
+<details data-g="制度换版" data-st="复测通过">
+<summary><b>P14</b> 制度时限与生效条款<span>复测通过</span></summary>
+<p>policy · 第 1–9 页　只给阿拉伯数字。按顺序填到位后协议签署时限（月）、专户支取累计区间（月）、支取比例通知阈值（百分数）、自筹支付后置换时限（月）、单次补充流动资金最长期（月）、现金管理产品最长期（月）、投资计划调整的预期差异阈值（百分数）、规定制度生效的条号。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>7 / 8</td><td>4,074</td><td>[&quot;1&quot;,&quot;12&quot;,&quot;20&quot;,&quot;6&quot;,&quot;12&quot;,&quot;12&quot;,&quot;30&quot;,&quot;第三十九条&quot;]</td></tr><tr><td>精简</td><td>7 / 8</td><td>662</td><td>[&quot;1&quot;,&quot;12&quot;,&quot;20&quot;,&quot;6&quot;,&quot;12&quot;,&quot;12&quot;,&quot;30&quot;,&quot;第三十九条&quot;]</td></tr><tr><td>复测</td><td>8 / 8</td><td>681</td><td>[&quot;1&quot;,&quot;12&quot;,&quot;20&quot;,&quot;6&quot;,&quot;12&quot;,&quot;12&quot;,&quot;30&quot;,&quot;39&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　1 ／ 12 ／ 20 ／ 6 ／ 12 ／ 12 ／ 30 ／ 39</p></details>
+<details data-g="制度换版" data-st="首轮通过">
+<summary><b>P15</b> 制度生效分组<span>首轮通过</span></summary>
+<p>change · 第 1–3 页　依次给出董事会通过即生效的序号起止、须股东会通过才生效的序号起止，以及更名并废止旧制度的两个序号，从小到大。共六个数字。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>6 / 6</td><td>1,043</td><td>[&quot;1&quot;, &quot;17&quot;, &quot;18&quot;, &quot;23&quot;, &quot;8&quot;, &quot;11&quot;]</td></tr><tr><td>精简</td><td>6 / 6</td><td>383</td><td>[&quot;1&quot;,&quot;17&quot;,&quot;18&quot;,&quot;23&quot;,&quot;8&quot;,&quot;11&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　1 ／ 17 ／ 18 ／ 23 ／ 8 ／ 11</p></details>
+<details data-g="会议跟踪" data-st="首轮通过">
+<summary><b>M01</b> 董事会决议与下次会议<span>首轮通过</span></summary>
+<p>board · 第 1–4 页　依次给出本次开会日期 YYYY-MM-DD、实际出席董事人数、董事会审议生效的制度个数、转交股东会逐项审议的制度个数、拟定的股东会日期 YYYY-MM-DD。人数、个数只填数字。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>5 / 5</td><td>1,577</td><td>[&quot;2025-10-30&quot;,&quot;6&quot;,&quot;17&quot;,&quot;6&quot;,&quot;2025-12-05&quot;]</td></tr><tr><td>精简</td><td>5 / 5</td><td>583</td><td>[&quot;2025-10-30&quot;,&quot;6&quot;,&quot;17&quot;,&quot;6&quot;,&quot;2025-12-05&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　2025-10-30 ／ 6 ／ 17 ／ 6 ／ 2025-12-05</p></details>
+<details data-g="会议跟踪" data-st="首轮通过">
+<summary><b>M02</b> 通知与议案编码<span>首轮通过</span></summary>
+<p>notice · 第 1–8 页　依次给出股权登记日、现场会议日（均 YYYY-MM-DD），再给出章程以及股东会议事规则、董事会议事规则、募集资金、关联交易、会计师事务所选聘、对外担保的提案编码，保留两位小数。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>9 / 9</td><td>2,776</td><td>[&quot;2025-11-26&quot;,&quot;2025-12-05&quot;,&quot;1.00&quot;,&quot;2.01&quot;,&quot;2.02&quot;,&quot;2.03&quot;,&quot;2.04&quot;,&quot;2.05&quot;,&quot;2.06&quot;]</td></tr><tr><td>精简</td><td>9 / 9</td><td>736</td><td>[&quot;2025-11-26&quot;,&quot;2025-12-05&quot;,&quot;1.00&quot;,&quot;2.01&quot;,&quot;2.02&quot;,&quot;2.03&quot;,&quot;2.04&quot;,&quot;2.05&quot;,&quot;2.06&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　2025-11-26 ／ 2025-12-05 ／ 1.00 ／ 2.01 ／ 2.02 ／ 2.03 ／ 2.04 ／ 2.05 ／ 2.06</p></details>
+<details data-g="会议跟踪" data-st="首轮通过">
+<summary><b>M03</b> 决议票数与通过率<span>首轮通过</span></summary>
+<p>vote · 第 1–4 页　按照议案 1.00、2.01 至 2.06 的顺序，填入各项全体股东赞成比例的数字，保留四位小数，别带 %。勿使用单独 A 股或 H 股数值。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>7 / 7</td><td>2,273</td><td>[&quot;95.1260&quot;,&quot;76.0192&quot;,&quot;80.2802&quot;,&quot;80.4342&quot;,&quot;80.4323&quot;,&quot;80.4335&quot;,&quot;80.4296&quot;]</td></tr><tr><td>精简</td><td>7 / 7</td><td>709</td><td>[&quot;95.1260&quot;,&quot;76.0192&quot;,&quot;80.2802&quot;,&quot;80.4342&quot;,&quot;80.4323&quot;,&quot;80.4335&quot;,&quot;80.4296&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　95.1260 ／ 76.0192 ／ 80.2802 ／ 80.4342 ／ 80.4323 ／ 80.4335 ／ 80.4296</p></details>
+<details data-g="会议跟踪" data-st="复测通过">
+<summary><b>M04</b> 跨市场表决证据<span>复测通过</span></summary>
+<p>hk · 第 1–3 页　按 (1) 到 (7) 顺序，依次给出每个议案的赞成股数（For），数字不要用千分位，再给出每项的共同总票数一次。共八项。</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>2 / 8</td><td>1,813</td><td>[&quot;4712756957&quot;,&quot;4954224066&quot;,&quot;3766159662&quot;,&quot;4954224066&quot;,&quot;3977263179&quot;,&quot;4954224066&quot;,&quot;3984891181&quot;,&quot;4954224066&quot;]</td></tr><tr><td>精简</td><td>0 / 8</td><td>508</td><td>[&quot;4712756957&quot;,&quot;4954224066&quot;,&quot;3766159662&quot;,&quot;4954224066&quot;,&quot;3977263179&quot;,&quot;4954224066&quot;,&quot;3984891181&quot;,&quot;4954224066&quot;,&quot;3984797930&quot;,&quot;4954224066&quot;,&quot;3984854400&quot;,&quot;4954224066&quot;,&quot;3984662829&quot;,&quot;4954224066&quot;]</td></tr><tr><td>复测</td><td>8 / 8</td><td>522</td><td>[&quot;4712756957&quot;,&quot;3766159662&quot;,&quot;3977263179&quot;,&quot;3984891181&quot;,&quot;3984797930&quot;,&quot;3984854400&quot;,&quot;3984662829&quot;,&quot;4954224066&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　4712756957 ／ 3766159662 ／ 3977263179 ／ 3984891181 ／ 3984797930 ／ 3984854400 ／ 3984662829 ／ 4954224066</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>C01</b> 旧版需求基线回查<span>首轮通过</span></summary>
+<p>old · 第 1–20 行　根据旧版附录 C，第一列是段号，第二列是 SWE 编号。请按以下编号顺序返回对应的段号，保留小数点。编号：033，013，024，034，036，037，039，040，042，139，121，125，027，015，151，174，016，018，046，017</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>20 / 20</td><td>1,849</td><td>[&quot;3.1.2&quot;,&quot;3.1.3&quot;,&quot;3.1.4&quot;,&quot;3.1.5&quot;,&quot;3.1.6&quot;,&quot;3.1.7&quot;,&quot;3.1.8&quot;,&quot;3.1.9&quot;,&quot;3.1.10&quot;,&quot;3.1.11&quot;,&quot;3.1.12&quot;,&quot;3.1.13&quot;,&quot;3.1.14&quot;,&quot;3.2.1&quot;,&quot;3.2.2&quot;,&quot;3.2.3&quot;,&quot;3.3.1&quot;,&quot;3.3.2&quot;,&quot;3.3.3&quot;,&quot;3.4.1&quot;]</td></tr><tr><td>精简</td><td>20 / 20</td><td>441</td><td>[&quot;3.1.2&quot;,&quot;3.1.3&quot;,&quot;3.1.4&quot;,&quot;3.1.5&quot;,&quot;3.1.6&quot;,&quot;3.1.7&quot;,&quot;3.1.8&quot;,&quot;3.1.9&quot;,&quot;3.1.10&quot;,&quot;3.1.11&quot;,&quot;3.1.12&quot;,&quot;3.1.13&quot;,&quot;3.1.14&quot;,&quot;3.2.1&quot;,&quot;3.2.2&quot;,&quot;3.2.3&quot;,&quot;3.3.1&quot;,&quot;3.3.2&quot;,&quot;3.3.3&quot;,&quot;3.4.1&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　3.1.2 ／ 3.1.3 ／ 3.1.4 ／ 3.1.5 ／ 3.1.6 ／ 3.1.7 ／ 3.1.8 ／ 3.1.9 ／ 3.1.10 ／ 3.1.11 ／ 3.1.12 ／ 3.1.13 ／ 3.1.14 ／ 3.2.1 ／ 3.2.2 ／ 3.2.3 ／ 3.3.1 ／ 3.3.2 ／ 3.3.3 ／ 3.4.1</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>C02</b> 旧版需求基线回查<span>首轮通过</span></summary>
+<p>old · 第 21–40 行　根据旧版附录 C，第一列是段号，第二列是 SWE 编号。请按以下编号顺序返回对应的段号，保留小数点。编号：020，176，022，141，131，178，179，205，023，134，146，206，032，147，148，156，154，157，158，155</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>20 / 20</td><td>1,968</td><td>[&quot;3.5.1&quot;,&quot;3.5.2&quot;,&quot;3.6.1&quot;,&quot;3.6.2&quot;,&quot;3.6.3&quot;,&quot;3.6.4&quot;,&quot;3.6.5&quot;,&quot;3.7.1&quot;,&quot;3.7.2&quot;,&quot;3.7.3&quot;,&quot;3.8.1&quot;,&quot;3.8.2&quot;,&quot;3.9.3&quot;,&quot;3.10.1&quot;,&quot;3.10.2&quot;,&quot;3.11.2&quot;,&quot;3.11.3&quot;,&quot;3.11.4&quot;,&quot;3.11.5&quot;,&quot;3.11.6&quot;]</td></tr><tr><td>精简</td><td>20 / 20</td><td>441</td><td>[&quot;3.5.1&quot;,&quot;3.5.2&quot;,&quot;3.6.1&quot;,&quot;3.6.2&quot;,&quot;3.6.3&quot;,&quot;3.6.4&quot;,&quot;3.6.5&quot;,&quot;3.7.1&quot;,&quot;3.7.2&quot;,&quot;3.7.3&quot;,&quot;3.8.1&quot;,&quot;3.8.2&quot;,&quot;3.9.3&quot;,&quot;3.10.1&quot;,&quot;3.10.2&quot;,&quot;3.11.2&quot;,&quot;3.11.3&quot;,&quot;3.11.4&quot;,&quot;3.11.5&quot;,&quot;3.11.6&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　3.5.1 ／ 3.5.2 ／ 3.6.1 ／ 3.6.2 ／ 3.6.3 ／ 3.6.4 ／ 3.6.5 ／ 3.7.1 ／ 3.7.2 ／ 3.7.3 ／ 3.8.1 ／ 3.8.2 ／ 3.9.3 ／ 3.10.1 ／ 3.10.2 ／ 3.11.2 ／ 3.11.3 ／ 3.11.4 ／ 3.11.5 ／ 3.11.6</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>C03</b> 旧版需求基线回查<span>首轮通过</span></summary>
+<p>old · 第 41–60 行　根据旧版附录 C，第一列是段号，第二列是 SWE 编号。请按以下编号顺序返回对应的段号，保留小数点。编号：159，207，185，052，050，051，184，053，054，055，057，143，058，060，061，135，062，186，063，136</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>20 / 20</td><td>1,324</td><td>[&quot;3.11.7&quot;,&quot;3.11.8&quot;,&quot;3.11.9&quot;,&quot;3.12.1&quot;,&quot;4.1.2&quot;,&quot;4.1.3&quot;,&quot;4.1.4&quot;,&quot;4.1.5&quot;,&quot;4.1.6&quot;,&quot;4.1.7&quot;,&quot;4.2.3&quot;,&quot;4.2.4&quot;,&quot;4.3.2&quot;,&quot;4.4.2&quot;,&quot;4.4.3&quot;,&quot;4.4.4&quot;,&quot;4.4.5&quot;,&quot;4.4.6&quot;,&quot;4.4.7&quot;,&quot;4.4.8&quot;]</td></tr><tr><td>精简</td><td>20 / 20</td><td>441</td><td>[&quot;3.11.7&quot;,&quot;3.11.8&quot;,&quot;3.11.9&quot;,&quot;3.12.1&quot;,&quot;4.1.2&quot;,&quot;4.1.3&quot;,&quot;4.1.4&quot;,&quot;4.1.5&quot;,&quot;4.1.6&quot;,&quot;4.1.7&quot;,&quot;4.2.3&quot;,&quot;4.2.4&quot;,&quot;4.3.2&quot;,&quot;4.4.2&quot;,&quot;4.4.3&quot;,&quot;4.4.4&quot;,&quot;4.4.5&quot;,&quot;4.4.6&quot;,&quot;4.4.7&quot;,&quot;4.4.8&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　3.11.7 ／ 3.11.8 ／ 3.11.9 ／ 3.12.1 ／ 4.1.2 ／ 4.1.3 ／ 4.1.4 ／ 4.1.5 ／ 4.1.6 ／ 4.1.7 ／ 4.2.3 ／ 4.2.4 ／ 4.3.2 ／ 4.4.2 ／ 4.4.3 ／ 4.4.4 ／ 4.4.5 ／ 4.4.6 ／ 4.4.7 ／ 4.4.8</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>C04</b> 旧版需求基线回查<span>首轮通过</span></summary>
+<p>old · 第 61–80 行　根据旧版附录 C，第一列是段号，第二列是 SWE 编号。请按以下编号顺序返回对应的段号，保留小数点。编号：065，066，187，068，070，071，073，189，190，191，192，193，211，075，077，194，195，196，079，080</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>20 / 20</td><td>1,308</td><td>[&quot;4.5.2&quot;,&quot;4.5.3&quot;,&quot;4.5.4&quot;,&quot;4.5.5&quot;,&quot;4.5.6&quot;,&quot;4.5.7&quot;,&quot;4.5.8&quot;,&quot;4.5.9&quot;,&quot;4.5.10&quot;,&quot;4.5.11&quot;,&quot;4.5.12&quot;,&quot;4.5.13&quot;,&quot;4.5.14&quot;,&quot;4.6.2&quot;,&quot;4.6.3&quot;,&quot;4.6.4&quot;,&quot;4.6.5&quot;,&quot;4.6.6&quot;,&quot;5.1.2&quot;,&quot;5.1.3&quot;]</td></tr><tr><td>精简</td><td>20 / 20</td><td>441</td><td>[&quot;4.5.2&quot;,&quot;4.5.3&quot;,&quot;4.5.4&quot;,&quot;4.5.5&quot;,&quot;4.5.6&quot;,&quot;4.5.7&quot;,&quot;4.5.8&quot;,&quot;4.5.9&quot;,&quot;4.5.10&quot;,&quot;4.5.11&quot;,&quot;4.5.12&quot;,&quot;4.5.13&quot;,&quot;4.5.14&quot;,&quot;4.6.2&quot;,&quot;4.6.3&quot;,&quot;4.6.4&quot;,&quot;4.6.5&quot;,&quot;4.6.6&quot;,&quot;5.1.2&quot;,&quot;5.1.3&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　4.5.2 ／ 4.5.3 ／ 4.5.4 ／ 4.5.5 ／ 4.5.6 ／ 4.5.7 ／ 4.5.8 ／ 4.5.9 ／ 4.5.10 ／ 4.5.11 ／ 4.5.12 ／ 4.5.13 ／ 4.5.14 ／ 4.6.2 ／ 4.6.3 ／ 4.6.4 ／ 4.6.5 ／ 4.6.6 ／ 5.1.2 ／ 5.1.3</p></details>
+<details data-g="需求管理" data-st="首轮通过">
+<summary><b>C05</b> 旧版需求基线回查<span>首轮通过</span></summary>
+<p>old · 第 81–99 行　根据旧版附录 C，第一列是段号，第二列是 SWE 编号。请按以下编号顺序返回对应的段号，保留小数点。编号：081，082，083，084，085，045，086，087，088，089，090，093，094，199，200，201，202，203，204</p>
+<div class="over"><table class="answers"><thead><tr><th>输入</th><th>匹配</th><th>Token</th><th>原始回答</th></tr></thead>
+<tbody><tr><td>全文</td><td>19 / 19</td><td>1,367</td><td>[&quot;5.1.4&quot;,&quot;5.1.5&quot;,&quot;5.1.6&quot;,&quot;5.1.7&quot;,&quot;5.1.8&quot;,&quot;5.1.9&quot;,&quot;5.2.1&quot;,&quot;5.3.2&quot;,&quot;5.3.3&quot;,&quot;5.3.4&quot;,&quot;5.4.2&quot;,&quot;5.4.3&quot;,&quot;5.4.4&quot;,&quot;5.4.5&quot;,&quot;5.4.6&quot;,&quot;5.5.1&quot;,&quot;5.5.2&quot;,&quot;5.5.3&quot;,&quot;5.5.4&quot;]</td></tr><tr><td>精简</td><td>19 / 19</td><td>424</td><td>[&quot;5.1.4&quot;,&quot;5.1.5&quot;,&quot;5.1.6&quot;,&quot;5.1.7&quot;,&quot;5.1.8&quot;,&quot;5.1.9&quot;,&quot;5.2.1&quot;,&quot;5.3.2&quot;,&quot;5.3.3&quot;,&quot;5.3.4&quot;,&quot;5.4.2&quot;,&quot;5.4.3&quot;,&quot;5.4.4&quot;,&quot;5.4.5&quot;,&quot;5.4.6&quot;,&quot;5.5.1&quot;,&quot;5.5.2&quot;,&quot;5.5.3&quot;,&quot;5.5.4&quot;]</td></tr></tbody></table></div>
+<p>首轮评分参考　5.1.4 ／ 5.1.5 ／ 5.1.6 ／ 5.1.7 ／ 5.1.8 ／ 5.1.9 ／ 5.2.1 ／ 5.3.2 ／ 5.3.3 ／ 5.3.4 ／ 5.4.2 ／ 5.4.3 ／ 5.4.4 ／ 5.4.5 ／ 5.4.6 ／ 5.5.1 ／ 5.5.2 ／ 5.5.3 ／ 5.5.4</p></details></section>
+<footer>ICTPAW　/　公开材料回放　·　Debian 13 测试环境　<a href="https://github.com/guangyugeng/ICTPAW/tree/main/experiments">GitHub 实验目录与校验方法</a></footer>
+</main><script>
+const byId=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const modes=[
+[157647,24315,byId('annotation').textContent],
+[149831,22127,'仅计 8 份 PDF 的 43 组对照，排除 5 组旧版网页矩阵。复测和中心开销仍然全部扣除。'],
+[140424,24315,'仅计首轮两边都全对的 44 组全文基线。G08、P10、P14、M04 的全文用量全部剔除，仍扣除完整 48 组的精简用量、复测和中心开销。']];
+function show(i){const [a,s,msg]=modes[i],b=s+1570+13920;
+byId('a').textContent=fmt(a);byId('b').textContent=fmt(b);byId('net').textContent=fmt(a-b);
+byId('ratio').textContent='Token　·　降幅 '+(100*(a-b)/a).toFixed(2)+'%';
+byId('slabel').textContent='精简首轮 '+fmt(s);byId('annotation').textContent=msg;
+for(const [k,v] of Object.entries({sel:s,retry:1570,center:13920}))byId(k).style.width=100*v/a+'%';
+document.querySelectorAll('#tabs button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j))}
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.onclick=()=>show(i));show(0);
+function filter(){let n=0;const g=byId('group'),s=byId('status');
+document.querySelectorAll('details').forEach(el=>{el.hidden=!!((g.selectedIndex&&el.dataset.g!==g.value)||(s.selectedIndex===1?el.dataset.st==='首轮通过':s.selectedIndex&&el.dataset.st!==s.value));if(!el.hidden)n++});
+byId('count').textContent='显示 '+n+' / 48 组'}
+byId('group').onchange=byId('status').onchange=filter;filter()
+</script></body></html>

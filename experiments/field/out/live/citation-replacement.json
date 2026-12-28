@@ -1,0 +1,59 @@
+{
+  "selfApprovalDenied": true,
+  "independentTestAccount": true,
+  "exported": true,
+  "runs": [
+    {
+      "id": "aca7959a4eaa490394099fc1c1e955d0",
+      "source": "4c49cb5ae01a42358fb0cd5992c81c36",
+      "sha": "363a8443e5212aec3fea86516c6db1de12cb4a99d53ea6012d6fe7dfb71de790",
+      "expected": "[SWE-200]",
+      "actual": "[SWE-200]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "f0cad257c87044c28e2ff222bb4821a6",
+      "source": "4c49cb5ae01a42358fb0cd5992c81c36",
+      "sha": "3bd319e61a18677d101659433ad66b08efc4a0e802775bbcf23a03b16c780514",
+      "expected": "[SWE-201]",
+      "actual": "[SWE-201]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "ad96c23880f346beb1b48a9549452167",
+      "source": "4c49cb5ae01a42358fb0cd5992c81c36",
+      "sha": "66ef122ff2bf5fe590f9323a6f02e17aa62b4492da8f81fd4d04ed3ffed46001",
+      "expected": "[SWE-202]",
+      "actual": "[SWE-202]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "b9cf03a216ce4646ad71fb1b1bcd5275",
+      "source": "4c49cb5ae01a42358fb0cd5992c81c36",
+      "sha": "f1d6fb3588ffab9831169f4cdbd4fa3248bb3ecd1385b070bee6faea4a56e2c6",
+      "expected": "[SWE-203]",
+      "actual": "[SWE-203]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "e48278c37e4949ed8f901df8062a5651",
+      "source": "4c49cb5ae01a42358fb0cd5992c81c36",
+      "sha": "444dade4966b4c8f69953de285eb791d5944d99c59339394fc8edaac22270f1c",
+      "expected": "[SWE-204]",
+      "actual": "[SWE-204]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    }
+  ],
+  "rollback": true,
+  "withdrawnBlocked": true
+}

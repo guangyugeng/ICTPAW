@@ -1,0 +1,19 @@
+{
+  "selfApprovalDenied": true,
+  "independentTestAccount": true,
+  "exported": true,
+  "runs": [
+    {
+      "id": "a6bd9a9656b44a4899001b739dd3018b",
+      "source": "42687dc5ac514045b8dae8089886905a",
+      "sha": "e757582eff738fbec0b6f4e86b8e4d7812ff795f646e124440de1b28bac0a7d7",
+      "expected": "N",
+      "actual": "N",
+      "ok": true,
+      "tokens": 76,
+      "replayed": false
+    }
+  ],
+  "rollback": true,
+  "withdrawnBlocked": true
+}

@@ -1,0 +1,60 @@
+{
+  "qwenpaw": "2.3.1.post1",
+  "agentscope": "2.0.10",
+  "sync_created": 1,
+  "repeat_sync_created": 0,
+  "template_digest": "f2ee6ed696b8317a05cafb45974e23ffb53547dee8f8bea59422f7b1418c4df7",
+  "gate_after_step": 4,
+  "author_cannot_approve": true,
+  "temporary_accounts": true,
+  "runs": [
+    {
+      "zone": "east",
+      "status": "completed",
+      "steps": [
+        "read_file",
+        "sop_filter",
+        "sop_filter",
+        "sop_filter",
+        "write_file",
+        "write_file",
+        "write_file",
+        "write_file"
+      ],
+      "files": 4,
+      "queue_counts": [
+        5,
+        2,
+        1
+      ],
+      "repeated_request_reused": true
+    },
+    {
+      "zone": "west",
+      "status": "rejected",
+      "steps": 4,
+      "files": 0
+    },
+    {
+      "zone": "west",
+      "status": "completed",
+      "steps": [
+        "read_file",
+        "sop_filter",
+        "sop_filter",
+        "sop_filter",
+        "write_file",
+        "write_file",
+        "write_file",
+        "write_file"
+      ],
+      "files": 4,
+      "queue_counts": [
+        6,
+        2,
+        1
+      ],
+      "repeated_request_reused": true
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "label": "ordering-regression",
+  "name": "ordering-regression",
+  "kind": "sop",
+  "id": "efc88bba50ae4b02accae1ce6161bef7",
+  "state": "blocked",
+  "message": "",
+  "tokens": 0,
+  "pins": {
+    "arsi": {
+      "digest": "aedb5b05960332d5f10281bdc4e7a30b8ae972e6a2fa15c4cec95f141916fc94",
+      "slot": "a1"
+    },
+    "etch": {
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095",
+      "slot": "e2"
+    },
+    "judge": {
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf",
+      "slot": "j2"
+    },
+    "paw": {
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772",
+      "slot": "q2"
+    },
+    "sop": {
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af",
+      "slot": "s2"
+    }
+  },
+  "model": null,
+  "result": {
+    "after": {
+      "score": 0.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "asset": {
+      "prompt": "仅去重不排序，作为回退防护测试。",
+      "steps": [
+        "trim",
+        "unique"
+      ]
+    },
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "eligible": false,
+    "operations": 6,
+    "payback": null,
+    "percent": null,
+    "reasons": [
+      "留出集低于验收线",
+      "已通过的留出样本发生回退",
+      "留出集质量、Token 或步数未改善"
+    ],
+    "saved": 0,
+    "tokens": 0,
+    "version": 1
+  },
+  "measurements": [
+    {
+      "version": 0,
+      "split": "training",
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "e989fdf4887f76bb54f813db558745621bdf0ded8ccd128d2dcd95b721620c40",
+          "expected": "SWE-013|APP-C|056\nSWE-013|ISWE|054\nSWE-013|ISWE|140\nSWE-013|NPR|020",
+          "actual": "SWE-013|APP-C|056\nSWE-013|ISWE|054\nSWE-013|ISWE|140\nSWE-013|NPR|020",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "e1f7fa586629f258d9fc6be9e9d137ab06a507a7cad4400bffbc05cf8b8ba45c"
+        },
+        {
+          "inputSHA256": "e1742a6e81d5eb15d1b9f5e6cd77be0ff6d9242e4c61c4226499138b8849477f",
+          "expected": "SWE-036|APP-C|056\nSWE-036|ISWE|054\nSWE-036|NPR|021",
+          "actual": "SWE-036|APP-C|056\nSWE-036|ISWE|054\nSWE-036|NPR|021",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "6f690fda61c6d0c40453f6579f690df8f8cf1af719ca6705ea26938bf6729645"
+        },
+        {
+          "inputSHA256": "3816272f8792952a5d350c001acb08ca3d84507e46d8e177fc18cf48547259c3",
+          "expected": "SWE-121|APP-C|058\nSWE-121|ISWE|054\nSWE-121|NPR|022",
+          "actual": "SWE-121|APP-C|058\nSWE-121|ISWE|054\nSWE-121|NPR|022",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "a59f40d69fa353713bc5f3bf1ce17d79e550cf02523fe12acd0c403d9c77300a"
+        },
+        {
+          "inputSHA256": "9f3cc41c1a291aaf47fe44b2ffc6b3135ebc617256ab2294cf06bf1e637e6542",
+          "expected": "SWE-151|APP-C|060\nSWE-151|ISWE|059\nSWE-151|NPR|023",
+          "actual": "SWE-151|APP-C|060\nSWE-151|ISWE|059\nSWE-151|NPR|023",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "3a284c08a27260162bae9f64befab33ef327b22d4ce1b2304ef4b2b6ba5a4235"
+        },
+        {
+          "inputSHA256": "5a5f973c98c3d867517ce1ae8f7e37604a0bdbec8f54b609f4c1652ce5e26337",
+          "expected": "SWE-174|APP-C|060\nSWE-174|ISWE|059\nSWE-174|NPR|024",
+          "actual": "SWE-174|APP-C|060\nSWE-174|ISWE|059\nSWE-174|NPR|024",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "f61f2fee3f7f1ec50a04397d0bc9f28eb5b727acafefdd6c6a8cfa1a0fcb362b"
+        },
+        {
+          "inputSHA256": "94d15e480fe0800afd0b9be74ef945d6045599889119ff7b9840225f7e4b8095",
+          "expected": "SWE-141|APP-C|062\nSWE-141|ISWE|124\nSWE-141|NPR|025",
+          "actual": "SWE-141|APP-C|062\nSWE-141|ISWE|124\nSWE-141|NPR|025",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "9f46ec731fc047831f9dee04167de7ea4b405ff05a5994652fbcb34e76619c48"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "training",
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "e989fdf4887f76bb54f813db558745621bdf0ded8ccd128d2dcd95b721620c40",
+          "expected": "SWE-013|APP-C|056\nSWE-013|ISWE|054\nSWE-013|ISWE|140\nSWE-013|NPR|020",
+          "actual": "SWE-013|APP-C|056\nSWE-013|ISWE|054\nSWE-013|ISWE|140\nSWE-013|NPR|020",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "fb95715e1c0592151a136ae7ba7de721012643f0a1a11c189c33e5d67974e091"
+        },
+        {
+          "inputSHA256": "e1742a6e81d5eb15d1b9f5e6cd77be0ff6d9242e4c61c4226499138b8849477f",
+          "expected": "SWE-036|APP-C|056\nSWE-036|ISWE|054\nSWE-036|NPR|021",
+          "actual": "SWE-036|APP-C|056\nSWE-036|ISWE|054\nSWE-036|NPR|021",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "d01c0c7ea348e7cc62de2fe11ea4fdd5794812c71c3ff21cf522dcfdd13f30ae"
+        },
+        {
+          "inputSHA256": "3816272f8792952a5d350c001acb08ca3d84507e46d8e177fc18cf48547259c3",
+          "expected": "SWE-121|APP-C|058\nSWE-121|ISWE|054\nSWE-121|NPR|022",
+          "actual": "SWE-121|APP-C|058\nSWE-121|ISWE|054\nSWE-121|NPR|022",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "c1976ec293e223cc1a0e0c1d81df0022709a2da7fa22a5739bb4f5c2e362c2f4"
+        },
+        {
+          "inputSHA256": "9f3cc41c1a291aaf47fe44b2ffc6b3135ebc617256ab2294cf06bf1e637e6542",
+          "expected": "SWE-151|APP-C|060\nSWE-151|ISWE|059\nSWE-151|NPR|023",
+          "actual": "SWE-151|APP-C|060\nSWE-151|ISWE|059\nSWE-151|NPR|023",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "29f99377e0d0b476c96107269fc886fb73e89ff3c400716c675776803b50174a"
+        },
+        {
+          "inputSHA256": "5a5f973c98c3d867517ce1ae8f7e37604a0bdbec8f54b609f4c1652ce5e26337",
+          "expected": "SWE-174|APP-C|060\nSWE-174|ISWE|059\nSWE-174|NPR|024",
+          "actual": "SWE-174|APP-C|060\nSWE-174|ISWE|059\nSWE-174|NPR|024",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "08ba37802aae49d1871ba1a8451f128f2995ed246f3345da3d7df9940148aecf"
+        },
+        {
+          "inputSHA256": "94d15e480fe0800afd0b9be74ef945d6045599889119ff7b9840225f7e4b8095",
+          "expected": "SWE-141|APP-C|062\nSWE-141|ISWE|124\nSWE-141|NPR|025",
+          "actual": "SWE-141|APP-C|062\nSWE-141|ISWE|124\nSWE-141|NPR|025",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "3ba20edbb9fcbc4842dac7b02b2e16c72e1967359569f8fc94c30119627f2536"
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "split": "holdout",
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "bd99fb8388ffb8e593bc348a17bd471b1d012373a8a512c11f63534fb0028318",
+          "expected": "SWE-032|APP-C|066\nSWE-032|ISWE|079\nSWE-032|NPR|028",
+          "actual": "SWE-032|APP-C|066\nSWE-032|ISWE|079\nSWE-032|NPR|028",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "e8b8eed7fbfb2a3a9a9c5583a9f6557034b6da1a2e623c6f953393bf2506e595"
+        },
+        {
+          "inputSHA256": "1a6f1b53b69660a7cb582fbacee5ceaf85325adfba50b746fe0bcd4aead2593e",
+          "expected": "SWE-156|APP-C|068\nSWE-156|ISWE|133\nSWE-156|NPR|030",
+          "actual": "SWE-156|APP-C|068\nSWE-156|ISWE|133\nSWE-156|NPR|030",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "3a1a24b6de7d265f34c8879b0a6a66bb9799f9a14bf5cd094d12bccfbd36bb1c"
+        },
+        {
+          "inputSHA256": "f441621a0fda37aa42fd11eba575848fa457619ca8db6428724015b7abb1d65c",
+          "expected": "SWE-154|APP-C|068\nSWE-154|ISWE|133\nSWE-154|NPR|030",
+          "actual": "SWE-154|APP-C|068\nSWE-154|ISWE|133\nSWE-154|NPR|030",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "bbe6753345b22f11e608292604b32c5ed7e01bf783e8d7834e94bf007ff919ce"
+        },
+        {
+          "inputSHA256": "f4a0673c9e668afcedd1d03ad084c834f0c9cbacf167130a5d6950249a575d22",
+          "expected": "SWE-157|APP-C|068\nSWE-157|ISWE|134\nSWE-157|NPR|030",
+          "actual": "SWE-157|APP-C|068\nSWE-157|ISWE|134\nSWE-157|NPR|030",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "0b7be760f963b06fc9dde00c42ae45a8703800943de043d48053235cb51858ed"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "holdout",
+      "score": 0.0,
+      "steps": 2,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "bd99fb8388ffb8e593bc348a17bd471b1d012373a8a512c11f63534fb0028318",
+          "expected": "SWE-032|APP-C|066\nSWE-032|ISWE|079\nSWE-032|NPR|028",
+          "actual": "SWE-032|ISWE|079\nSWE-032|APP-C|066\nSWE-032|NPR|028",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 0,
+          "trace": "86fbf179b77fbf894c058ae3651492aa3fb317e7a4e4d1b109e47465249c0e98"
+        },
+        {
+          "inputSHA256": "1a6f1b53b69660a7cb582fbacee5ceaf85325adfba50b746fe0bcd4aead2593e",
+          "expected": "SWE-156|APP-C|068\nSWE-156|ISWE|133\nSWE-156|NPR|030",
+          "actual": "SWE-156|ISWE|133\nSWE-156|APP-C|068\nSWE-156|NPR|030",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 0,
+          "trace": "18f1a21df06bc068d995925c4a6bc956e41a278cc16c5c429c99d8c88cbeffcd"
+        },
+        {
+          "inputSHA256": "f441621a0fda37aa42fd11eba575848fa457619ca8db6428724015b7abb1d65c",
+          "expected": "SWE-154|APP-C|068\nSWE-154|ISWE|133\nSWE-154|NPR|030",
+          "actual": "SWE-154|ISWE|133\nSWE-154|APP-C|068\nSWE-154|NPR|030",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 0,
+          "trace": "a773e71046ccac12ee5994b8cb843e7d8fd491c17c84bf65f3acaed9ff40e6de"
+        },
+        {
+          "inputSHA256": "f4a0673c9e668afcedd1d03ad084c834f0c9cbacf167130a5d6950249a575d22",
+          "expected": "SWE-157|APP-C|068\nSWE-157|ISWE|134\nSWE-157|NPR|030",
+          "actual": "SWE-157|ISWE|134\nSWE-157|APP-C|068\nSWE-157|NPR|030",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 0,
+          "trace": "266f7db05b54f2c9152e73c0dee896ce6f81d3a6ee80b37f2a52b380eed05ac2"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "asset": {
+        "prompt": "对含有来源或日期的业务记录按完整行去重，排序后交付核对。",
+        "steps": [
+          "trim",
+          "unique",
+          "sort"
+        ]
+      },
+      "parent": null,
+      "source": "baseline",
+      "version": 0
+    },
+    {
+      "asset": {
+        "prompt": "仅去重不排序，作为回退防护测试。",
+        "steps": [
+          "trim",
+          "unique"
+        ]
+      },
+      "parent": 0,
+      "source": "provided",
+      "version": 1
+    }
+  ],
+  "selected": [
+    {
+      "previous": 0,
+      "selected": 1,
+      "trial": 1
+    }
+  ],
+  "etch": [
+    {
+      "bindings": [
+        {
+          "value": "{{ inputs.value }}"
+        },
+        {
+          "value": "{{ vars.trim.value }}"
+        }
+      ],
+      "mode": "draft",
+      "plan": {
+        "apiVersion": "etchplan/v1alpha1",
+        "budget": {
+          "max_cost_usd": 0.015,
+          "max_latency_ms": 2000,
+          "max_tool_calls": 3
+        },
+        "fallbacks": {
+          "fallback_original_agent": {
+            "agent": "support_agent_baseline",
+            "reason": "{{ runtime.last_guard_failure }}",
+            "type": "agent.invoke"
+          }
+        },
+        "inputs": {
+          "schema": {
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "type": "object"
+          }
+        },
+        "kind": "ExecutionPlan",
+        "metadata": {
+          "approval_status": "draft",
+          "baseline_cost_usd": 0.0,
+          "baseline_latency_ms": 0.0,
+          "baseline_provenance": "recorded",
+          "created_at": "2026-12-27T13:56:59.803839+00:00",
+          "description": "Synthesized from pattern pattern_17d4062844b8f957 (support 6, success rate 1.000) with learned guards and original-agent fallback.",
+          "name": "managed_text_fast_path",
+          "owner": "support_automation",
+          "plan_id": "plan_4fb475c3aaba98ac",
+          "plan_version_id": "planver_e3293443bb301b1c",
+          "source_patterns": [
+            "pattern_17d4062844b8f957"
+          ]
+        },
+        "nodes": [
+          {
+            "args": {
+              "value": "{{ inputs.value }}"
+            },
+            "body": [],
+            "function": null,
+            "guards": [],
+            "id": "trim",
+            "input": {},
+            "mode": null,
+            "mutability": "read_only",
+            "on_fail": null,
+            "output": {
+              "var": "trim"
+            },
+            "policy": null,
+            "template": null,
+            "tool": "trim",
+            "type": "tool.call"
+          },
+          {
+            "args": {
+              "value": "{{ vars.trim.value }}"
+            },
+            "body": [],
+            "function": null,
+            "guards": [],
+            "id": "unique",
+            "input": {},
+            "mode": null,
+            "mutability": "read_only",
+            "on_fail": null,
+            "output": {
+              "var": "unique"
+            },
+            "policy": null,
+            "template": null,
+            "tool": "unique",
+            "type": "tool.call"
+          }
+        ],
+        "outputs": {
+          "response": null,
+          "structured": {}
+        },
+        "runtime_policies": {
+          "allow_live_writes": true,
+          "canary_percentage": 5,
+          "max_fallback_rate": 0.15,
+          "require_idempotency_for_mutations": true,
+          "write_mode": "guarded"
+        },
+        "selector": {
+          "confidence_threshold": 0.8,
+          "input_predicates": [],
+          "workflow": "managed_text"
+        },
+        "state_requirements": {
+          "required_resources": [
+            "trim",
+            "unique"
+          ]
+        }
+      },
+      "replayed": 4,
+      "status": "verified",
+      "support": 6,
+      "tools": [
+        "trim",
+        "unique"
+      ]
+    }
+  ],
+  "usage": [],
+  "batch": [],
+  "events": {
+    "candidate": 2,
+    "sample": 20,
+    "measurement": 4,
+    "selection": 1,
+    "etch": 1
+  }
+}

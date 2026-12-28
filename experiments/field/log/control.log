@@ -1,0 +1,7 @@
+START citation-control
+citation-control review  806 {'score': 1.0, 'steps': 1, 'tokens': 360, 'version': 0} {'score': 1.0, 'steps': 2, 'tokens': 0, 'version': 1} []
+TRIAL citation-control 0 True 0
+TRIAL citation-control 1 True 0
+TRIAL citation-control 2 True 0
+TRIAL citation-control 3 True 0
+TRIAL citation-control 4 True 0

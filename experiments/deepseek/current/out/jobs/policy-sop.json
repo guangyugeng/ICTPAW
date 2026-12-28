@@ -1,0 +1,529 @@
+{
+  "label": "policy-sop",
+  "name": "policy-sop",
+  "kind": "sop",
+  "id": "ec1e3ed126134c88bbb69129964499aa",
+  "state": "review",
+  "message": "",
+  "tokens": 0,
+  "pins": {
+    "arsi": {
+      "digest": "aedb5b05960332d5f10281bdc4e7a30b8ae972e6a2fa15c4cec95f141916fc94",
+      "slot": "a1"
+    },
+    "etch": {
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095",
+      "slot": "e2"
+    },
+    "judge": {
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf",
+      "slot": "j2"
+    },
+    "paw": {
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772",
+      "slot": "q2"
+    },
+    "sop": {
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af",
+      "slot": "s2"
+    }
+  },
+  "model": null,
+  "result": {
+    "after": {
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "asset": {
+      "prompt": "对含有来源或日期的业务记录按完整行去重，排序后交付核对。",
+      "steps": [
+        "unique",
+        "sort"
+      ]
+    },
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "eligible": true,
+    "operations": 9,
+    "payback": null,
+    "percent": null,
+    "reasons": [],
+    "saved": 0,
+    "tokens": 0,
+    "version": 1
+  },
+  "measurements": [
+    {
+      "version": 0,
+      "split": "training",
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "e8fa950b0abe5d2c0564a30585ee0501dc68895fb565163b66681fba1f2e7c9f",
+          "expected": "013|NEW|第二十七条\n013|OLD|无\n013|PAGE|008\n013|PAGE|009",
+          "actual": "013|NEW|第二十七条\n013|OLD|无\n013|PAGE|008\n013|PAGE|009",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "3f28f23f13593d25ea2d15724ade03ba77733ba71a87b1ec13c3758dc5ebb43f"
+        },
+        {
+          "inputSHA256": "ac39af3d70f912b673ae7d5af9fe98e13a20e92847499a18e4cc36722e9ae8ae",
+          "expected": "069|NEW|无\n069|OLD|第一百一十一条\n069|PAGE|039\n069|PAGE|040",
+          "actual": "069|NEW|无\n069|OLD|第一百一十一条\n069|PAGE|039\n069|PAGE|040",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "d4905d8b868d7cea1686805f34913f4f954642b2a761353a39822a12d8e95453"
+        },
+        {
+          "inputSHA256": "ff8e6442c0a3d4261603f9468f76746fa4c87355c1fde78f649f6a6225982c6c",
+          "expected": "021|NEW|第三十七条\n021|OLD|第三十四条\n021|PAGE|012",
+          "actual": "021|NEW|第三十七条\n021|OLD|第三十四条\n021|PAGE|012",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "624086ee0b12fd4609bc094397cb130a1ea5505561585b85ca1788272c2e5d0c"
+        },
+        {
+          "inputSHA256": "54ccff11826fbfc1c29bdf2d08c541249536856fb5ccfd082df54bed6f7b4c7d",
+          "expected": "002|NEW|第四条\n002|OLD|第四条\n002|PAGE|004\n002|PAGE|005",
+          "actual": "002|NEW|第四条\n002|OLD|第四条\n002|PAGE|004\n002|PAGE|005",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "cfb3ca2268702929a06eef5787f99c461deab68166050f2d4f54c9fdbb395b6a"
+        },
+        {
+          "inputSHA256": "fa1cee0f89cc1b7cb09d621cff826bb2d3120fb0c409fce92b1d6eaa86a4068b",
+          "expected": "057|NEW|第九十二条\n057|OLD|无\n057|PAGE|033",
+          "actual": "057|NEW|第九十二条\n057|OLD|无\n057|PAGE|033",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "8aae08d03d3a598b88d2e1e5e30fb6ce0e109e5e44e91c3dac6f6a773e1a35d6"
+        },
+        {
+          "inputSHA256": "6a054cc313e3f0366dfd2eeb336b8b451c372abf085b422bc0e49cbc9a409d51",
+          "expected": "155|NEW|第二百二十三条\n155|OLD|第二百一十八条\n155|PAGE|073",
+          "actual": "155|NEW|第二百二十三条\n155|OLD|第二百一十八条\n155|PAGE|073",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "f6a32ec8f2d56548f6cdb52fb1553abf6d5a13ae3b8d37cb9821cfdd416eba7a"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "training",
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "e8fa950b0abe5d2c0564a30585ee0501dc68895fb565163b66681fba1f2e7c9f",
+          "expected": "013|NEW|第二十七条\n013|OLD|无\n013|PAGE|008\n013|PAGE|009",
+          "actual": "013|NEW|第二十七条\n013|OLD|无\n013|PAGE|008\n013|PAGE|009",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "d5f41216d4eb1dfeb972d5dac3cfe1d983623fa77550fc7ab9ac803a617d99ac"
+        },
+        {
+          "inputSHA256": "ac39af3d70f912b673ae7d5af9fe98e13a20e92847499a18e4cc36722e9ae8ae",
+          "expected": "069|NEW|无\n069|OLD|第一百一十一条\n069|PAGE|039\n069|PAGE|040",
+          "actual": "069|NEW|无\n069|OLD|第一百一十一条\n069|PAGE|039\n069|PAGE|040",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "06cd29e94a1696a3e3f9cd8c423b0d555533068ac99c8e7fba7eeb53cf186cd5"
+        },
+        {
+          "inputSHA256": "ff8e6442c0a3d4261603f9468f76746fa4c87355c1fde78f649f6a6225982c6c",
+          "expected": "021|NEW|第三十七条\n021|OLD|第三十四条\n021|PAGE|012",
+          "actual": "021|NEW|第三十七条\n021|OLD|第三十四条\n021|PAGE|012",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "cf01ead45fb13d1069569798627e9773650bcf153df7c29860ae9233a7d01019"
+        },
+        {
+          "inputSHA256": "54ccff11826fbfc1c29bdf2d08c541249536856fb5ccfd082df54bed6f7b4c7d",
+          "expected": "002|NEW|第四条\n002|OLD|第四条\n002|PAGE|004\n002|PAGE|005",
+          "actual": "002|NEW|第四条\n002|OLD|第四条\n002|PAGE|004\n002|PAGE|005",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "e6bbfc430668ae274857abf9ad082fd83b0d6cf4ea944940f093c284ef284af4"
+        },
+        {
+          "inputSHA256": "fa1cee0f89cc1b7cb09d621cff826bb2d3120fb0c409fce92b1d6eaa86a4068b",
+          "expected": "057|NEW|第九十二条\n057|OLD|无\n057|PAGE|033",
+          "actual": "057|NEW|第九十二条\n057|OLD|无\n057|PAGE|033",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "e66a0743dc8bedbf263e57257f971d5c1cef665643cb89a3303b2fb251ab45cf"
+        },
+        {
+          "inputSHA256": "6a054cc313e3f0366dfd2eeb336b8b451c372abf085b422bc0e49cbc9a409d51",
+          "expected": "155|NEW|第二百二十三条\n155|OLD|第二百一十八条\n155|PAGE|073",
+          "actual": "155|NEW|第二百二十三条\n155|OLD|第二百一十八条\n155|PAGE|073",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "c9f3330c523feb8dc9356513e611b943d8f25eca9992959a962a5472ed37977a"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "split": "training",
+      "score": 0.0,
+      "steps": 1,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "e8fa950b0abe5d2c0564a30585ee0501dc68895fb565163b66681fba1f2e7c9f",
+          "expected": "013|NEW|第二十七条\n013|OLD|无\n013|PAGE|008\n013|PAGE|009",
+          "actual": "013|NEW|第二十七条\n013|OLD|无\n013|PAGE|008\n013|PAGE|009\n013|PAGE|009",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "424b62770bc9c24319b5a3dbee629ac6c17c44862c3bf4196d8dbcf4de75b1c4"
+        },
+        {
+          "inputSHA256": "ac39af3d70f912b673ae7d5af9fe98e13a20e92847499a18e4cc36722e9ae8ae",
+          "expected": "069|NEW|无\n069|OLD|第一百一十一条\n069|PAGE|039\n069|PAGE|040",
+          "actual": "069|NEW|无\n069|OLD|第一百一十一条\n069|PAGE|039\n069|PAGE|040\n069|PAGE|040",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "f467cc7813a922fdc94bc0d7b460c82ad24f7837eee2cdbdabc27c88f521f16e"
+        },
+        {
+          "inputSHA256": "ff8e6442c0a3d4261603f9468f76746fa4c87355c1fde78f649f6a6225982c6c",
+          "expected": "021|NEW|第三十七条\n021|OLD|第三十四条\n021|PAGE|012",
+          "actual": "021|NEW|第三十七条\n021|OLD|第三十四条\n021|PAGE|012\n021|PAGE|012",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "878e00c60e65279f107c2c3d2d8d69262ef16e46bde3a4c0d34aba8da8f4bfe4"
+        },
+        {
+          "inputSHA256": "54ccff11826fbfc1c29bdf2d08c541249536856fb5ccfd082df54bed6f7b4c7d",
+          "expected": "002|NEW|第四条\n002|OLD|第四条\n002|PAGE|004\n002|PAGE|005",
+          "actual": "002|NEW|第四条\n002|OLD|第四条\n002|PAGE|004\n002|PAGE|005\n002|PAGE|005",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "45a36af7f90605e2b0b25fcf3c9514bc63f5eff950b4f2fdf4ccd424e4523167"
+        },
+        {
+          "inputSHA256": "fa1cee0f89cc1b7cb09d621cff826bb2d3120fb0c409fce92b1d6eaa86a4068b",
+          "expected": "057|NEW|第九十二条\n057|OLD|无\n057|PAGE|033",
+          "actual": "057|NEW|第九十二条\n057|OLD|无\n057|PAGE|033\n057|PAGE|033",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "22e7d98b983311612fedc3e30a57e84cdf7b9d5988cea4ffa06facaf34320c6a"
+        },
+        {
+          "inputSHA256": "6a054cc313e3f0366dfd2eeb336b8b451c372abf085b422bc0e49cbc9a409d51",
+          "expected": "155|NEW|第二百二十三条\n155|OLD|第二百一十八条\n155|PAGE|073",
+          "actual": "155|NEW|第二百二十三条\n155|OLD|第二百一十八条\n155|PAGE|073\n155|PAGE|073",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "dde56fb7a1423cd087fa29ec7c1ceb7599811b15382d609241668690895640b4"
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "split": "holdout",
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "ea8015a770aeb2c735ab28513dfe8891afbc5e50d19a9f560e483073c8cd44f0",
+          "expected": "094|NEW|无\n094|OLD|第一百三十四条\n094|PAGE|048\n094|PAGE|049",
+          "actual": "094|NEW|无\n094|OLD|第一百三十四条\n094|PAGE|048\n094|PAGE|049",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "35237a68b1a6449b207dc88bfeb2099ef027ef2c09199a9adf16761997e43487"
+        },
+        {
+          "inputSHA256": "942b4bd2e9f237990582bfaff3f0b947941534742b7fe4f96ab627e1b23202ce",
+          "expected": "076|NEW|第一百二十七条\n076|OLD|无\n076|PAGE|043",
+          "actual": "076|NEW|第一百二十七条\n076|OLD|无\n076|PAGE|043",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "a583ae9a02486f16d2615b9c127cf132547ae8d43721bbea56eff73e7d4272b0"
+        },
+        {
+          "inputSHA256": "c159e9082271836214f5492869f0d68c52e2bf793ba2307a8038400043da49f6",
+          "expected": "134|NEW|第一百八十九条\n134|OLD|无\n134|PAGE|066",
+          "actual": "134|NEW|第一百八十九条\n134|OLD|无\n134|PAGE|066",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "5ccc09ee5fcdf81e63ce2c51a6d252384616e4078878cf105e77aa43c0025fbf"
+        },
+        {
+          "inputSHA256": "e5abdd956e311d4eb8506a1cf95331d08474128ff5339c60569a09fead6fdb4a",
+          "expected": "156|NEW|第二百二十四条\n156|OLD|第二百一十九条\n156|PAGE|073",
+          "actual": "156|NEW|第二百二十四条\n156|OLD|第二百一十九条\n156|PAGE|073",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "9923f3ff9c856ff8118b0ea246c2af6ede8682fab0649fd63e46e1e5c02c58da"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "holdout",
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "ea8015a770aeb2c735ab28513dfe8891afbc5e50d19a9f560e483073c8cd44f0",
+          "expected": "094|NEW|无\n094|OLD|第一百三十四条\n094|PAGE|048\n094|PAGE|049",
+          "actual": "094|NEW|无\n094|OLD|第一百三十四条\n094|PAGE|048\n094|PAGE|049",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "199c9ac9ad36e291b1db8ccfef7b8af76ab081eab5524bcb5b5ff6450af8e5ca"
+        },
+        {
+          "inputSHA256": "942b4bd2e9f237990582bfaff3f0b947941534742b7fe4f96ab627e1b23202ce",
+          "expected": "076|NEW|第一百二十七条\n076|OLD|无\n076|PAGE|043",
+          "actual": "076|NEW|第一百二十七条\n076|OLD|无\n076|PAGE|043",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "5d800be87524c9e28b944649d746f7fe587646087ef8c86f7ab7d4de178d6e38"
+        },
+        {
+          "inputSHA256": "c159e9082271836214f5492869f0d68c52e2bf793ba2307a8038400043da49f6",
+          "expected": "134|NEW|第一百八十九条\n134|OLD|无\n134|PAGE|066",
+          "actual": "134|NEW|第一百八十九条\n134|OLD|无\n134|PAGE|066",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "2db5c018f68871d2902dbf3e8646c932bb25e8c2d8968c2880a813f831ee463a"
+        },
+        {
+          "inputSHA256": "e5abdd956e311d4eb8506a1cf95331d08474128ff5339c60569a09fead6fdb4a",
+          "expected": "156|NEW|第二百二十四条\n156|OLD|第二百一十九条\n156|PAGE|073",
+          "actual": "156|NEW|第二百二十四条\n156|OLD|第二百一十九条\n156|PAGE|073",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "ca3c33114550f8df4bb84890aa8815fda2a245ba3635364aa82d9f4000bc2f9d"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "asset": {
+        "prompt": "对含有来源或日期的业务记录按完整行去重，排序后交付核对。",
+        "steps": [
+          "trim",
+          "unique",
+          "sort"
+        ]
+      },
+      "parent": null,
+      "source": "baseline",
+      "version": 0
+    },
+    {
+      "asset": {
+        "prompt": "对含有来源或日期的业务记录按完整行去重，排序后交付核对。",
+        "steps": [
+          "unique",
+          "sort"
+        ]
+      },
+      "parent": 0,
+      "source": "rules",
+      "version": 1
+    },
+    {
+      "asset": {
+        "prompt": "对含有来源或日期的业务记录按完整行去重，排序后交付核对。",
+        "steps": [
+          "sort"
+        ]
+      },
+      "parent": 1,
+      "source": "rules",
+      "version": 2
+    }
+  ],
+  "selected": [
+    {
+      "previous": 0,
+      "selected": 1,
+      "trial": 1
+    },
+    {
+      "previous": 1,
+      "selected": 1,
+      "trial": 2
+    }
+  ],
+  "etch": [
+    {
+      "bindings": [
+        {
+          "value": "{{ inputs.value }}"
+        },
+        {
+          "value": "{{ vars.unique.value }}"
+        }
+      ],
+      "mode": "draft",
+      "plan": {
+        "apiVersion": "etchplan/v1alpha1",
+        "budget": {
+          "max_cost_usd": 0.015,
+          "max_latency_ms": 2000,
+          "max_tool_calls": 3
+        },
+        "fallbacks": {
+          "fallback_original_agent": {
+            "agent": "support_agent_baseline",
+            "reason": "{{ runtime.last_guard_failure }}",
+            "type": "agent.invoke"
+          }
+        },
+        "inputs": {
+          "schema": {
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "type": "object"
+          }
+        },
+        "kind": "ExecutionPlan",
+        "metadata": {
+          "approval_status": "draft",
+          "baseline_cost_usd": 0.0,
+          "baseline_latency_ms": 0.0,
+          "baseline_provenance": "recorded",
+          "created_at": "2026-12-27T23:55:17.181557+00:00",
+          "description": "Synthesized from pattern pattern_669042e96fde1892 (support 6, success rate 1.000) with learned guards and original-agent fallback.",
+          "name": "managed_text_fast_path",
+          "owner": "support_automation",
+          "plan_id": "plan_f22f6f8875da2f1b",
+          "plan_version_id": "planver_74c35a287a31fbc6",
+          "source_patterns": [
+            "pattern_669042e96fde1892"
+          ]
+        },
+        "nodes": [
+          {
+            "args": {
+              "value": "{{ inputs.value }}"
+            },
+            "body": [],
+            "function": null,
+            "guards": [],
+            "id": "unique",
+            "input": {},
+            "mode": null,
+            "mutability": "read_only",
+            "on_fail": null,
+            "output": {
+              "var": "unique"
+            },
+            "policy": null,
+            "template": null,
+            "tool": "unique",
+            "type": "tool.call"
+          },
+          {
+            "args": {
+              "value": "{{ vars.unique.value }}"
+            },
+            "body": [],
+            "function": null,
+            "guards": [],
+            "id": "sort",
+            "input": {},
+            "mode": null,
+            "mutability": "read_only",
+            "on_fail": null,
+            "output": {
+              "var": "sort"
+            },
+            "policy": null,
+            "template": null,
+            "tool": "sort",
+            "type": "tool.call"
+          }
+        ],
+        "outputs": {
+          "response": null,
+          "structured": {}
+        },
+        "runtime_policies": {
+          "allow_live_writes": true,
+          "canary_percentage": 5,
+          "max_fallback_rate": 0.15,
+          "require_idempotency_for_mutations": true,
+          "write_mode": "guarded"
+        },
+        "selector": {
+          "confidence_threshold": 0.8,
+          "input_predicates": [],
+          "workflow": "managed_text"
+        },
+        "state_requirements": {
+          "required_resources": [
+            "sort",
+            "unique"
+          ]
+        }
+      },
+      "replayed": 4,
+      "status": "verified",
+      "support": 6,
+      "tools": [
+        "unique",
+        "sort"
+      ]
+    }
+  ],
+  "usage": [],
+  "batch": [],
+  "events": {
+    "candidate": 3,
+    "sample": 26,
+    "measurement": 5,
+    "selection": 2,
+    "etch": 1
+  }
+}

@@ -1,0 +1,8 @@
+START budget-stop
+budget-stop failed ValueError · Token 预算不足，已阻止新请求 0 None None None
+START req-routing
+req-routing blocked  2405 {'score': 0.75, 'steps': 1, 'tokens': 498, 'version': 0} {'score': 0.75, 'steps': 1, 'tokens': 382, 'version': 2} ['留出集低于验收线']
+START policy-change
+policy-change failed RuntimeError · 内网模型调用失败或协议异常 1190 None None None
+START vote-stage
+vote-stage blocked  2759 {'score': 1.0, 'steps': 1, 'tokens': 510, 'version': 0} {'score': 1.0, 'steps': 1, 'tokens': 510, 'version': 0} ['训练集未选出改进版本', '留出集质量、Token 或步数未改善']

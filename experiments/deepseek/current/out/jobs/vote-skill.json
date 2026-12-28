@@ -1,0 +1,537 @@
+{
+  "label": "vote-skill",
+  "name": "vote-skill",
+  "kind": "skill",
+  "id": "070a7b65b5304c18bb33b759090782ff",
+  "state": "review",
+  "message": "",
+  "tokens": 0,
+  "pins": {
+    "arsi": {
+      "digest": "aedb5b05960332d5f10281bdc4e7a30b8ae972e6a2fa15c4cec95f141916fc94",
+      "slot": "a1"
+    },
+    "etch": {
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095",
+      "slot": "e2"
+    },
+    "judge": {
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf",
+      "slot": "j2"
+    },
+    "paw": {
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772",
+      "slot": "q2"
+    },
+    "sop": {
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af",
+      "slot": "s2"
+    }
+  },
+  "model": null,
+  "result": {
+    "after": {
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "asset": {
+      "prompt": "把已校核的单条 JSON 台账紧凑序列化并封装为单元素数组。保持原有字段和值。",
+      "steps": [
+        "compact_json",
+        "label"
+      ]
+    },
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "eligible": true,
+    "operations": 9,
+    "payback": null,
+    "percent": null,
+    "reasons": [],
+    "saved": 0,
+    "tokens": 0,
+    "version": 1
+  },
+  "measurements": [
+    {
+      "version": 0,
+      "split": "training",
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "bf479ce69b456c8a5306b51a6121bb8675f041ceb25a3bd7172b094659f96ec1",
+          "expected": "[{\"code\":\"1.00\",\"item\":\"公司章程\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\"code\":\"1.00\",\"item\":\"公司章程\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "1d411644e0451a2ff5fc9cc21464d634916542b6669268b19cdf1de56a80080b"
+        },
+        {
+          "inputSHA256": "6a3674ac395353bdeaf2f5f61a72eacdcf9ed0e701976f63268db9792db8e57c",
+          "expected": "[{\"code\":\"1.00\",\"item\":\"公司章程\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"95.1260\",\"page\":2}]",
+          "actual": "[{\"code\":\"1.00\",\"item\":\"公司章程\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"95.1260\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "e1740ca1947fd7d3a29e580e787b55c53acdabb53bb3013cd7d8b5245f777f24"
+        },
+        {
+          "inputSHA256": "b21c444161fd8d9cf36a07e55fc1ac24ff3cdc28d4c06696dfb744401ddceec2",
+          "expected": "[{\"code\":\"2.01\",\"item\":\"股东会议事规则\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\"code\":\"2.01\",\"item\":\"股东会议事规则\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "c55982ad81f58efb1de54c2a80196762e423a9c93557a11f6f48d0c9636ff0ef"
+        },
+        {
+          "inputSHA256": "415964a6ea4f7813011ac168e963b3a81b5b69334eca62e552d0d0e7e5b02450",
+          "expected": "[{\"code\":\"2.01\",\"item\":\"股东会议事规则\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"76.0192\",\"page\":3}]",
+          "actual": "[{\"code\":\"2.01\",\"item\":\"股东会议事规则\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"76.0192\",\"page\":3}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "803ebefb8795bf3164621a25475f169dd36ec779d718dc165067fc3716cb2de6"
+        },
+        {
+          "inputSHA256": "a2899e090feaeb3728458c43972030ddbee8f233a4897d7d73c2ca85e720443e",
+          "expected": "[{\"code\":\"2.02\",\"item\":\"董事会议事规则\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\"code\":\"2.02\",\"item\":\"董事会议事规则\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "bbb3e92ae64420cf10d854263b2c8788234d0f1cd76ed0b6fbfc79ee629e55ad"
+        },
+        {
+          "inputSHA256": "8b4e65d1c2286eab5785e3c34d06e5215e4fa79239dce0a001ccc26081d9e5c2",
+          "expected": "[{\"code\":\"2.02\",\"item\":\"董事会议事规则\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.2802\",\"page\":3}]",
+          "actual": "[{\"code\":\"2.02\",\"item\":\"董事会议事规则\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.2802\",\"page\":3}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "efc49ac6a6ec435700955ea03f737118130760ac53d171d5bcbdb21ff8c9a446"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "training",
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "bf479ce69b456c8a5306b51a6121bb8675f041ceb25a3bd7172b094659f96ec1",
+          "expected": "[{\"code\":\"1.00\",\"item\":\"公司章程\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\"code\":\"1.00\",\"item\":\"公司章程\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "31cefb45519357a5b1359cc1fe5f75421c488ee5803ca00552d740dabd464f03"
+        },
+        {
+          "inputSHA256": "6a3674ac395353bdeaf2f5f61a72eacdcf9ed0e701976f63268db9792db8e57c",
+          "expected": "[{\"code\":\"1.00\",\"item\":\"公司章程\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"95.1260\",\"page\":2}]",
+          "actual": "[{\"code\":\"1.00\",\"item\":\"公司章程\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"95.1260\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "490326b4c5a14b7b70ac06f679ddbbd36a1f5e05c48d049c10f1481eeca89784"
+        },
+        {
+          "inputSHA256": "b21c444161fd8d9cf36a07e55fc1ac24ff3cdc28d4c06696dfb744401ddceec2",
+          "expected": "[{\"code\":\"2.01\",\"item\":\"股东会议事规则\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\"code\":\"2.01\",\"item\":\"股东会议事规则\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "2dd2c54d53b56628574beff7ba21ce7535b69f8fc00cc964ec8ee35118051ca7"
+        },
+        {
+          "inputSHA256": "415964a6ea4f7813011ac168e963b3a81b5b69334eca62e552d0d0e7e5b02450",
+          "expected": "[{\"code\":\"2.01\",\"item\":\"股东会议事规则\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"76.0192\",\"page\":3}]",
+          "actual": "[{\"code\":\"2.01\",\"item\":\"股东会议事规则\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"76.0192\",\"page\":3}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "18ddc35e4baddb31edcd4927c6f14237569f5fce15aaa1328a0e3be5cb2c1773"
+        },
+        {
+          "inputSHA256": "a2899e090feaeb3728458c43972030ddbee8f233a4897d7d73c2ca85e720443e",
+          "expected": "[{\"code\":\"2.02\",\"item\":\"董事会议事规则\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\"code\":\"2.02\",\"item\":\"董事会议事规则\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "5e5119520d7b12a3b623ae269eaa0b32390fe43baf52e003cc10fe4bed37b6f2"
+        },
+        {
+          "inputSHA256": "8b4e65d1c2286eab5785e3c34d06e5215e4fa79239dce0a001ccc26081d9e5c2",
+          "expected": "[{\"code\":\"2.02\",\"item\":\"董事会议事规则\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.2802\",\"page\":3}]",
+          "actual": "[{\"code\":\"2.02\",\"item\":\"董事会议事规则\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.2802\",\"page\":3}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "991540c43386490ba78558d59500dcb922828ae41d8304ab2d9cf6d0e8d1f67e"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "split": "training",
+      "score": 0.0,
+      "steps": 1,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "bf479ce69b456c8a5306b51a6121bb8675f041ceb25a3bd7172b094659f96ec1",
+          "expected": "[{\"code\":\"1.00\",\"item\":\"公司章程\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\n  \"code\": \"1.00\",\n  \"item\": \"公司章程\",\n  \"stage\": \"列入议程\",\n  \"src\": \"2025-061\",\n  \"page\": 2\n}]",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 0,
+          "trace": "7c8ae1a592bfc2ef97f81a2e3c869c1d3073aef86682caf302eb8055d642785f"
+        },
+        {
+          "inputSHA256": "6a3674ac395353bdeaf2f5f61a72eacdcf9ed0e701976f63268db9792db8e57c",
+          "expected": "[{\"code\":\"1.00\",\"item\":\"公司章程\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"95.1260\",\"page\":2}]",
+          "actual": "[{\n  \"code\": \"1.00\",\n  \"item\": \"公司章程\",\n  \"stage\": \"通过\",\n  \"src\": \"2025-064\",\n  \"pct\": \"95.1260\",\n  \"page\": 2\n}]",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 0,
+          "trace": "e9e977896163edc394bb9a8482e4a96f51cc032f702d3efb1eb8123efe2c943c"
+        },
+        {
+          "inputSHA256": "b21c444161fd8d9cf36a07e55fc1ac24ff3cdc28d4c06696dfb744401ddceec2",
+          "expected": "[{\"code\":\"2.01\",\"item\":\"股东会议事规则\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\n  \"code\": \"2.01\",\n  \"item\": \"股东会议事规则\",\n  \"stage\": \"列入议程\",\n  \"src\": \"2025-061\",\n  \"page\": 2\n}]",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 0,
+          "trace": "9202122fd5c02ee54bb3c49a19bc2862f028e881736fa534d24d7fb4ab75eb23"
+        },
+        {
+          "inputSHA256": "415964a6ea4f7813011ac168e963b3a81b5b69334eca62e552d0d0e7e5b02450",
+          "expected": "[{\"code\":\"2.01\",\"item\":\"股东会议事规则\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"76.0192\",\"page\":3}]",
+          "actual": "[{\n  \"code\": \"2.01\",\n  \"item\": \"股东会议事规则\",\n  \"stage\": \"通过\",\n  \"src\": \"2025-064\",\n  \"pct\": \"76.0192\",\n  \"page\": 3\n}]",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 0,
+          "trace": "16610f2c39479ad80b2b67dfd763ab12b749baef2cdfd8939507adda96b992f9"
+        },
+        {
+          "inputSHA256": "a2899e090feaeb3728458c43972030ddbee8f233a4897d7d73c2ca85e720443e",
+          "expected": "[{\"code\":\"2.02\",\"item\":\"董事会议事规则\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\n  \"code\": \"2.02\",\n  \"item\": \"董事会议事规则\",\n  \"stage\": \"列入议程\",\n  \"src\": \"2025-061\",\n  \"page\": 2\n}]",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 0,
+          "trace": "a11b8f589d5ebc697134a7ecda2ae723ed460cf13a401b136df49b9e62cb7d5a"
+        },
+        {
+          "inputSHA256": "8b4e65d1c2286eab5785e3c34d06e5215e4fa79239dce0a001ccc26081d9e5c2",
+          "expected": "[{\"code\":\"2.02\",\"item\":\"董事会议事规则\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.2802\",\"page\":3}]",
+          "actual": "[{\n  \"code\": \"2.02\",\n  \"item\": \"董事会议事规则\",\n  \"stage\": \"通过\",\n  \"src\": \"2025-064\",\n  \"pct\": \"80.2802\",\n  \"page\": 3\n}]",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 0,
+          "trace": "a927904d4f8fa0e6563bce370b8d3732fbe773a95e4b1a3c835284627d9666e4"
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "split": "holdout",
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "707825bd33c6a5a4f76c51002dc3e295183983f144cabc2518f62a7ef9fd532e",
+          "expected": "[{\"code\":\"2.03\",\"item\":\"募集资金管理制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\"code\":\"2.03\",\"item\":\"募集资金管理制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "fd64a8ce5c184007612247930b4766f879bcfab8181b4920bc02cc8f6f613093"
+        },
+        {
+          "inputSHA256": "5977a7708d411513467d12c30de94ef51cd0da394cf6fa3928137d63b14b98a5",
+          "expected": "[{\"code\":\"2.03\",\"item\":\"募集资金管理制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4342\",\"page\":3}]",
+          "actual": "[{\"code\":\"2.03\",\"item\":\"募集资金管理制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4342\",\"page\":3}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "887c2e747bd83259527791072dbef2b23a24d6c6222be216eb81f77824241592"
+        },
+        {
+          "inputSHA256": "3c8a5ae1b982b7047f76e8b5c4e8029452216fc0a3d96e0b4397c04135887951",
+          "expected": "[{\"code\":\"2.04\",\"item\":\"关联交易决策制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\"code\":\"2.04\",\"item\":\"关联交易决策制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "17e5c47e87acf0230544934a2d1b29c6dc1e4af590495dd6dbca3f693c8382f9"
+        },
+        {
+          "inputSHA256": "c4d2503fb3ac541fc10afa6219d21202d44cbb3abcfe3a8ad0ca7b74735ad996",
+          "expected": "[{\"code\":\"2.04\",\"item\":\"关联交易决策制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4323\",\"page\":3}]",
+          "actual": "[{\"code\":\"2.04\",\"item\":\"关联交易决策制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4323\",\"page\":3}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "ac64eaccfea9f79ba64d61ea40ec7001fa85828f07e5c54bb7e3f61dd767b3e5"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "holdout",
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "707825bd33c6a5a4f76c51002dc3e295183983f144cabc2518f62a7ef9fd532e",
+          "expected": "[{\"code\":\"2.03\",\"item\":\"募集资金管理制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\"code\":\"2.03\",\"item\":\"募集资金管理制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "8a9e0e8eea436571b4b359efdc40b7cd9c6dd4223ce7d4d071144029753f1e54"
+        },
+        {
+          "inputSHA256": "5977a7708d411513467d12c30de94ef51cd0da394cf6fa3928137d63b14b98a5",
+          "expected": "[{\"code\":\"2.03\",\"item\":\"募集资金管理制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4342\",\"page\":3}]",
+          "actual": "[{\"code\":\"2.03\",\"item\":\"募集资金管理制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4342\",\"page\":3}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "74a11653810eaa2b5f1dff4cfbcd75d4aefbba6fa99e4a029992bc705b7b2d9e"
+        },
+        {
+          "inputSHA256": "3c8a5ae1b982b7047f76e8b5c4e8029452216fc0a3d96e0b4397c04135887951",
+          "expected": "[{\"code\":\"2.04\",\"item\":\"关联交易决策制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "actual": "[{\"code\":\"2.04\",\"item\":\"关联交易决策制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "1e9402889ffb1534beaa064536448639d20f81377771b35c9b3bb3f5b4161a79"
+        },
+        {
+          "inputSHA256": "c4d2503fb3ac541fc10afa6219d21202d44cbb3abcfe3a8ad0ca7b74735ad996",
+          "expected": "[{\"code\":\"2.04\",\"item\":\"关联交易决策制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4323\",\"page\":3}]",
+          "actual": "[{\"code\":\"2.04\",\"item\":\"关联交易决策制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4323\",\"page\":3}]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "431cf553e75beca961730d90c02add152cf651e2950af2d5066b565805f62ba3"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "asset": {
+        "prompt": "把已校核的单条 JSON 台账紧凑序列化并封装为单元素数组。保持原有字段和值。",
+        "steps": [
+          "trim",
+          "compact_json",
+          "label"
+        ]
+      },
+      "parent": null,
+      "source": "baseline",
+      "version": 0
+    },
+    {
+      "asset": {
+        "prompt": "把已校核的单条 JSON 台账紧凑序列化并封装为单元素数组。保持原有字段和值。",
+        "steps": [
+          "compact_json",
+          "label"
+        ]
+      },
+      "parent": 0,
+      "source": "rules",
+      "version": 1
+    },
+    {
+      "asset": {
+        "prompt": "把已校核的单条 JSON 台账紧凑序列化并封装为单元素数组。保持原有字段和值。",
+        "steps": [
+          "label"
+        ]
+      },
+      "parent": 1,
+      "source": "rules",
+      "version": 2
+    }
+  ],
+  "selected": [
+    {
+      "previous": 0,
+      "selected": 1,
+      "trial": 1
+    },
+    {
+      "previous": 1,
+      "selected": 1,
+      "trial": 2
+    }
+  ],
+  "etch": [
+    {
+      "bindings": [
+        {
+          "value": "{{ inputs.value }}"
+        },
+        {
+          "value": "{{ vars.compact_json.value }}"
+        }
+      ],
+      "mode": "draft",
+      "plan": {
+        "apiVersion": "etchplan/v1alpha1",
+        "budget": {
+          "max_cost_usd": 0.015,
+          "max_latency_ms": 2000,
+          "max_tool_calls": 3
+        },
+        "fallbacks": {
+          "fallback_original_agent": {
+            "agent": "support_agent_baseline",
+            "reason": "{{ runtime.last_guard_failure }}",
+            "type": "agent.invoke"
+          }
+        },
+        "inputs": {
+          "schema": {
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "type": "object"
+          }
+        },
+        "kind": "ExecutionPlan",
+        "metadata": {
+          "approval_status": "draft",
+          "baseline_cost_usd": 0.0,
+          "baseline_latency_ms": 0.0,
+          "baseline_provenance": "recorded",
+          "created_at": "2026-12-27T23:55:47.347588+00:00",
+          "description": "Synthesized from pattern pattern_d57c8028e61f76a5 (support 6, success rate 1.000) with learned guards and original-agent fallback.",
+          "name": "managed_text_fast_path",
+          "owner": "support_automation",
+          "plan_id": "plan_221355f93471f8a4",
+          "plan_version_id": "planver_cdc38cd86c021b73",
+          "source_patterns": [
+            "pattern_d57c8028e61f76a5"
+          ]
+        },
+        "nodes": [
+          {
+            "args": {
+              "value": "{{ inputs.value }}"
+            },
+            "body": [],
+            "function": null,
+            "guards": [],
+            "id": "compact_json",
+            "input": {},
+            "mode": null,
+            "mutability": "read_only",
+            "on_fail": null,
+            "output": {
+              "var": "compact_json"
+            },
+            "policy": null,
+            "template": null,
+            "tool": "compact_json",
+            "type": "tool.call"
+          },
+          {
+            "args": {
+              "value": "{{ vars.compact_json.value }}"
+            },
+            "body": [],
+            "function": null,
+            "guards": [],
+            "id": "label",
+            "input": {},
+            "mode": null,
+            "mutability": "read_only",
+            "on_fail": null,
+            "output": {
+              "var": "label"
+            },
+            "policy": null,
+            "template": null,
+            "tool": "label",
+            "type": "tool.call"
+          }
+        ],
+        "outputs": {
+          "response": null,
+          "structured": {}
+        },
+        "runtime_policies": {
+          "allow_live_writes": true,
+          "canary_percentage": 5,
+          "max_fallback_rate": 0.15,
+          "require_idempotency_for_mutations": true,
+          "write_mode": "guarded"
+        },
+        "selector": {
+          "confidence_threshold": 0.8,
+          "input_predicates": [],
+          "workflow": "managed_text"
+        },
+        "state_requirements": {
+          "required_resources": [
+            "compact_json",
+            "label"
+          ]
+        }
+      },
+      "replayed": 4,
+      "status": "verified",
+      "support": 6,
+      "tools": [
+        "compact_json",
+        "label"
+      ]
+    }
+  ],
+  "usage": [],
+  "batch": [
+    {
+      "bytes": 151,
+      "mode": "native-batch",
+      "verified": 4
+    }
+  ],
+  "events": {
+    "candidate": 3,
+    "sample": 26,
+    "measurement": 5,
+    "selection": 2,
+    "etch": 1,
+    "building": 1,
+    "skill": 1
+  }
+}

@@ -1,0 +1,12 @@
+START budget-stop
+budget-stop failed ValueError · Token 预算不足，已阻止新请求 0 None None None
+START req-routing
+req-routing blocked  1630 {'score': 1.0, 'steps': 1, 'tokens': 434, 'version': 0} {'score': 0.75, 'steps': 1, 'tokens': 194, 'version': 1} ['留出集低于验收线', '已通过的留出样本发生回退', '留出集质量、Token 或步数未改善']
+START policy-change
+policy-change review  2407 {'score': 1.0, 'steps': 1, 'tokens': 437, 'version': 0} {'score': 1.0, 'steps': 1, 'tokens': 409, 'version': 2} []
+TRIAL policy-change 0 True 96
+TRIAL policy-change 1 True 96
+START vote-stage
+vote-stage review  2027 {'score': 1.0, 'steps': 1, 'tokens': 413, 'version': 0} {'score': 1.0, 'steps': 1, 'tokens': 197, 'version': 1} []
+TRIAL vote-stage 0 True 47
+TRIAL vote-stage 1 True 50

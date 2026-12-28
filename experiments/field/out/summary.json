@@ -1,0 +1,1138 @@
+{
+  "totals": {
+    "usage": 15353,
+    "receipts": 153,
+    "model": 853,
+    "passN": 35,
+    "live": 35,
+    "et": 34,
+    "actual": 34
+  },
+  "jobs": [
+    {
+      "key": "req-sop",
+      "name": "需求 · 证据去重排序",
+      "kind": "sop",
+      "state": "试发后撤回",
+      "cost": 0,
+      "count": 0,
+      "before": "100% · 0",
+      "after": "100% · 0",
+      "decisions": "临时复核账号批准，试用后已撤回。",
+      "method": "unique → sort",
+      "steps": "3 → 2",
+      "trials": 4,
+      "passes": 4,
+      "verified": 4,
+      "holdback": 4,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 2,
+          "split": "训练",
+          "score": 0,
+          "n": 6,
+          "tokens": 0,
+          "errors": [
+            "第1条 SWE-013|APP-C| → SWE-013|APP-C|",
+            "第2条 SWE-036|APP-C| → SWE-036|APP-C|",
+            "第3条 SWE-121|APP-C| → SWE-121|APP-C|",
+            "第4条 SWE-151|APP-C| → SWE-151|APP-C|"
+          ]
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        }
+      ],
+      "observed": "56285510cd4a4ec6afa8a94e0930c803",
+      "proposal": 0
+    },
+    {
+      "key": "req-skill",
+      "name": "需求 · 追踪台账封装",
+      "kind": "skill",
+      "state": "试发后撤回",
+      "cost": 0,
+      "count": 0,
+      "before": "100% · 0",
+      "after": "100% · 0",
+      "decisions": "临时复核账号批准，试用后已撤回。",
+      "method": "compact_json → label",
+      "steps": "3 → 2",
+      "trials": 4,
+      "passes": 4,
+      "verified": 4,
+      "holdback": 4,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 2,
+          "split": "训练",
+          "score": 0,
+          "n": 6,
+          "tokens": 0,
+          "errors": [
+            "第1条 [{\"id\":\"SWE-01 → [{\n  \"id\": \"SW",
+            "第2条 [{\"id\":\"SWE-03 → [{\n  \"id\": \"SW",
+            "第3条 [{\"id\":\"SWE-12 → [{\n  \"id\": \"SW",
+            "第4条 [{\"id\":\"SWE-15 → [{\n  \"id\": \"SW"
+          ]
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        }
+      ],
+      "observed": "a11129e7d2a1402abe2cfd1960ea4479",
+      "proposal": 0
+    },
+    {
+      "key": "policy-sop",
+      "name": "制度 · 修订索引去重",
+      "kind": "sop",
+      "state": "试发后撤回",
+      "cost": 0,
+      "count": 0,
+      "before": "100% · 0",
+      "after": "100% · 0",
+      "decisions": "临时复核账号批准，试用后已撤回。",
+      "method": "unique → sort",
+      "steps": "3 → 2",
+      "trials": 4,
+      "passes": 4,
+      "verified": 4,
+      "holdback": 4,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 2,
+          "split": "训练",
+          "score": 0,
+          "n": 6,
+          "tokens": 0,
+          "errors": [
+            "第1条 013|NEW|第二十七条\n → 013|NEW|第二十七条\n",
+            "第2条 069|NEW|无\n069| → 069|NEW|无\n069|",
+            "第3条 021|NEW|第三十七条\n → 021|NEW|第三十七条\n",
+            "第4条 002|NEW|第四条\n00 → 002|NEW|第四条\n00"
+          ]
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        }
+      ],
+      "observed": "e79aab439d814f0ca47e566db2af40bc",
+      "proposal": 0
+    },
+    {
+      "key": "policy-skill",
+      "name": "制度 · 版本记录封装",
+      "kind": "skill",
+      "state": "试发后撤回",
+      "cost": 0,
+      "count": 0,
+      "before": "100% · 0",
+      "after": "100% · 0",
+      "decisions": "临时复核账号批准，试用后已撤回。",
+      "method": "compact_json → label",
+      "steps": "3 → 2",
+      "trials": 4,
+      "passes": 4,
+      "verified": 4,
+      "holdback": 4,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 2,
+          "split": "训练",
+          "score": 0,
+          "n": 6,
+          "tokens": 0,
+          "errors": [
+            "第1条 [{\"id\":13,\"old → [{\n  \"id\": 13,",
+            "第2条 [{\"id\":69,\"old → [{\n  \"id\": 69,",
+            "第3条 [{\"id\":21,\"old → [{\n  \"id\": 21,",
+            "第4条 [{\"id\":2,\"old\" → [{\n  \"id\": 2,\n"
+          ]
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        }
+      ],
+      "observed": "5cfe54fa3c8c4970a42580b23c5465d4",
+      "proposal": 0
+    },
+    {
+      "key": "vote-sop",
+      "name": "决议 · 事件排序",
+      "kind": "sop",
+      "state": "试发后撤回",
+      "cost": 0,
+      "count": 0,
+      "before": "100% · 0",
+      "after": "100% · 0",
+      "decisions": "临时复核账号批准，试用后已撤回。",
+      "method": "unique → sort",
+      "steps": "3 → 2",
+      "trials": 4,
+      "passes": 4,
+      "verified": 4,
+      "holdback": 4,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 2,
+          "split": "训练",
+          "score": 0,
+          "n": 6,
+          "tokens": 0,
+          "errors": [
+            "第1条 1.00|2025-10-3 → 1.00|2025-10-3",
+            "第2条 1.00|2025-10-3 → 1.00|2025-10-3",
+            "第3条 2.01|2025-10-3 → 2.01|2025-10-3",
+            "第4条 2.01|2025-10-3 → 2.01|2025-10-3"
+          ]
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        }
+      ],
+      "observed": "74a50af0dfc44e6a9afc0c1ef725de2f",
+      "proposal": 0
+    },
+    {
+      "key": "vote-skill",
+      "name": "决议 · 阶段台账封装",
+      "kind": "skill",
+      "state": "试发后撤回",
+      "cost": 0,
+      "count": 0,
+      "before": "100% · 0",
+      "after": "100% · 0",
+      "decisions": "临时复核账号批准，试用后已撤回。",
+      "method": "compact_json → label",
+      "steps": "3 → 2",
+      "trials": 4,
+      "passes": 4,
+      "verified": 4,
+      "holdback": 4,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 2,
+          "split": "训练",
+          "score": 0,
+          "n": 6,
+          "tokens": 0,
+          "errors": [
+            "第1条 [{\"code\":\"1.00 → [{\n  \"code\": \"",
+            "第2条 [{\"code\":\"1.00 → [{\n  \"code\": \"",
+            "第3条 [{\"code\":\"2.01 → [{\n  \"code\": \"",
+            "第4条 [{\"code\":\"2.01 → [{\n  \"code\": \""
+          ]
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        }
+      ],
+      "observed": "3018dbebf776409b9eede02b54d55bf7",
+      "proposal": 0
+    },
+    {
+      "key": "req-routing",
+      "name": "需求 · 英文义务分流",
+      "kind": "prompt",
+      "state": "未达门槛",
+      "cost": 2405,
+      "count": 24,
+      "before": "75% · 498",
+      "after": "75% · 382",
+      "decisions": "留出集低于验收线",
+      "method": "model",
+      "steps": "1 → 1",
+      "trials": 0,
+      "passes": 0,
+      "verified": 0,
+      "holdback": 0,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 3,
+          "n": 5,
+          "tokens": 578,
+          "errors": [
+            "第3条 O → C",
+            "第5条 O → T"
+          ]
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 2,
+          "n": 5,
+          "tokens": 263,
+          "errors": [
+            "第1条 C → T",
+            "第3条 O → T",
+            "第5条 O → T"
+          ]
+        },
+        {
+          "v": 2,
+          "split": "训练",
+          "score": 4,
+          "n": 5,
+          "tokens": 433,
+          "errors": [
+            "第5条 O → C"
+          ]
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 3,
+          "n": 4,
+          "tokens": 498,
+          "errors": [
+            "第3条 O → C"
+          ]
+        },
+        {
+          "v": 2,
+          "split": "留出",
+          "score": 3,
+          "n": 4,
+          "tokens": 382,
+          "errors": [
+            "第3条 O → C"
+          ]
+        }
+      ],
+      "observed": "b60e8109d1a54fa8b21d9f93ced49ae2",
+      "proposal": 251
+    },
+    {
+      "key": "req-repair",
+      "name": "需求 · 轮换 6 条样本",
+      "kind": "prompt",
+      "state": "未达门槛",
+      "cost": 2022,
+      "count": 24,
+      "before": "33.3% · 580",
+      "after": "66.7% · 466",
+      "decisions": "留出集低于验收线",
+      "method": "model",
+      "steps": "1 → 1",
+      "trials": 0,
+      "passes": 0,
+      "verified": 0,
+      "holdback": 0,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 4,
+          "n": 6,
+          "tokens": 545,
+          "errors": [
+            "第5条 O → C",
+            "第6条 O → C"
+          ]
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 431,
+          "errors": []
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 2,
+          "n": 6,
+          "tokens": 580,
+          "errors": [
+            "第2条 T → C",
+            "第3条 O → C",
+            "第4条 T → C",
+            "第6条 T → C"
+          ]
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 4,
+          "n": 6,
+          "tokens": 466,
+          "errors": [
+            "第2条 T → O",
+            "第4条 T → C"
+          ]
+        }
+      ],
+      "observed": "2474455c0c9049f98fde44b71804ff54",
+      "proposal": 0
+    },
+    {
+      "key": "policy-change",
+      "name": "制度 · 提示词自动改写",
+      "kind": "prompt",
+      "state": "超时停止",
+      "cost": 1190,
+      "count": 11,
+      "before": "—",
+      "after": "未另测",
+      "decisions": "RuntimeError · 内网模型调用失败或协议异常",
+      "method": "",
+      "steps": "—",
+      "trials": 0,
+      "passes": 0,
+      "verified": 0,
+      "holdback": 0,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 5,
+          "n": 5,
+          "tokens": 616,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 2,
+          "n": 5,
+          "tokens": 316,
+          "errors": [
+            "第1条 A → M",
+            "第3条 M → D",
+            "第4条 A → M"
+          ]
+        }
+      ],
+      "observed": "4833a2ffd3d54edd8e398813bd2f8a9e",
+      "proposal": 258
+    },
+    {
+      "key": "policy-change-bounded",
+      "name": "制度 · 单候选复测",
+      "kind": "prompt",
+      "state": "未达门槛",
+      "cost": 1438,
+      "count": 14,
+      "before": "100% · 506",
+      "after": "未另测",
+      "decisions": "训练集未选出改进版本、留出集质量、Token 或步数未改善",
+      "method": "model",
+      "steps": "1 → 1",
+      "trials": 0,
+      "passes": 0,
+      "verified": 0,
+      "holdback": 0,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 5,
+          "n": 5,
+          "tokens": 616,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 2,
+          "n": 5,
+          "tokens": 316,
+          "errors": [
+            "第1条 A → M",
+            "第3条 M → D",
+            "第4条 A → M"
+          ]
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 506,
+          "errors": []
+        }
+      ],
+      "observed": "34a9b9b086c743a58e93905322839c06",
+      "proposal": 0
+    },
+    {
+      "key": "vote-stage",
+      "name": "决议 · 三阶段识别",
+      "kind": "prompt",
+      "state": "未达门槛",
+      "cost": 2759,
+      "count": 23,
+      "before": "100% · 510",
+      "after": "未另测",
+      "decisions": "训练集未选出改进版本、留出集质量、Token 或步数未改善",
+      "method": "model",
+      "steps": "1 → 1",
+      "trials": 0,
+      "passes": 0,
+      "verified": 0,
+      "holdback": 0,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 763,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 4,
+          "n": 6,
+          "tokens": 379,
+          "errors": [
+            "第1条 B → P",
+            "第4条 B → P"
+          ]
+        },
+        {
+          "v": 2,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 763,
+          "errors": []
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 510,
+          "errors": []
+        }
+      ],
+      "observed": "b54b8cce11804570b8a2caa6878a1022",
+      "proposal": 344
+    },
+    {
+      "key": "policy-v2",
+      "name": "制度 · 另 6 条复测",
+      "kind": "prompt",
+      "state": "未达门槛",
+      "cost": 1754,
+      "count": 16,
+      "before": "100% · 747",
+      "after": "未另测",
+      "decisions": "训练集未选出改进版本、留出集质量、Token 或步数未改善",
+      "method": "model",
+      "steps": "1 → 1",
+      "trials": 0,
+      "passes": 0,
+      "verified": 0,
+      "holdback": 0,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 5,
+          "n": 5,
+          "tokens": 616,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 4,
+          "n": 5,
+          "tokens": 391,
+          "errors": [
+            "第3条 M → D"
+          ]
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 6,
+          "n": 6,
+          "tokens": 747,
+          "errors": []
+        }
+      ],
+      "observed": "c702f87a8e734c4fb108cc30d207fb7c",
+      "proposal": 0
+    },
+    {
+      "key": "vote-v2",
+      "name": "决议 · 另一个议案复测",
+      "kind": "prompt",
+      "state": "试发后撤回",
+      "cost": 1836,
+      "count": 18,
+      "before": "100% · 380",
+      "after": "100% · 230",
+      "decisions": "临时复核账号批准，试用后已撤回。",
+      "method": "model",
+      "steps": "1 → 1",
+      "trials": 1,
+      "passes": 1,
+      "verified": 0,
+      "holdback": 0,
+      "extra": 76,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 763,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 463,
+          "errors": []
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 3,
+          "n": 3,
+          "tokens": 380,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 3,
+          "n": 3,
+          "tokens": 230,
+          "errors": []
+        }
+      ],
+      "observed": "42687dc5ac514045b8dae8089886905a",
+      "proposal": 0
+    },
+    {
+      "key": "citation-replacement",
+      "name": "需求 · 模型转规则",
+      "kind": "skill",
+      "state": "试发后撤回",
+      "cost": 1067,
+      "count": 11,
+      "before": "0% · 485",
+      "after": "100% · 0",
+      "decisions": "临时复核账号批准，试用后已撤回。",
+      "method": "unique → label",
+      "steps": "1 → 2",
+      "trials": 5,
+      "passes": 5,
+      "verified": 5,
+      "holdback": 5,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 1,
+          "n": 6,
+          "tokens": 582,
+          "errors": [
+            "第2条 [SWE-083] → [ABC-001]",
+            "第3条 [SWE-084] → [ABC-001]",
+            "第4条 [SWE-085] → [ABC-001]",
+            "第5条 [SWE-045] → [ABC-001]"
+          ]
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 0,
+          "n": 5,
+          "tokens": 485,
+          "errors": [
+            "第1条 [SWE-087] → [ABC-001]",
+            "第2条 [SWE-089] → [ABC-001]",
+            "第3条 [SWE-090] → [ABC-001]",
+            "第4条 [SWE-093] → [ABC-001]"
+          ]
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 5,
+          "n": 5,
+          "tokens": 0,
+          "errors": []
+        }
+      ],
+      "observed": "4c49cb5ae01a42358fb0cd5992c81c36",
+      "proposal": 0
+    },
+    {
+      "key": "citation-control",
+      "name": "需求 · 去掉示例后复测",
+      "kind": "skill",
+      "state": "试发后撤回",
+      "cost": 806,
+      "count": 11,
+      "before": "100% · 360",
+      "after": "100% · 0",
+      "decisions": "临时复核账号批准，试用后已撤回。",
+      "method": "unique → label",
+      "steps": "1 → 2",
+      "trials": 5,
+      "passes": 5,
+      "verified": 5,
+      "holdback": 5,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 446,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 5,
+          "n": 5,
+          "tokens": 360,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 5,
+          "n": 5,
+          "tokens": 0,
+          "errors": []
+        }
+      ],
+      "observed": "0572cf27f6234be580775e0f65da028d",
+      "proposal": 0
+    },
+    {
+      "key": "budget-stop",
+      "name": "防护 · 极小预算",
+      "kind": "prompt",
+      "state": "预算拦截",
+      "cost": 0,
+      "count": 0,
+      "before": "—",
+      "after": "未另测",
+      "decisions": "ValueError · Token 预算不足，已阻止新请求",
+      "method": "",
+      "steps": "—",
+      "trials": 0,
+      "passes": 0,
+      "verified": 0,
+      "holdback": 0,
+      "extra": 0,
+      "stats": [],
+      "observed": "383670920de04f1d906cbce1ff1355ed",
+      "proposal": 0
+    },
+    {
+      "key": "ordering-regression",
+      "name": "防护 · 漏排序",
+      "kind": "sop",
+      "state": "未达门槛",
+      "cost": 0,
+      "count": 0,
+      "before": "100% · 0",
+      "after": "0% · 0",
+      "decisions": "留出集低于验收线、已通过的留出样本发生回退、留出集质量、Token 或步数未改善",
+      "method": "trim → unique",
+      "steps": "3 → 2",
+      "trials": 0,
+      "passes": 0,
+      "verified": 0,
+      "holdback": 4,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 0,
+          "n": 4,
+          "tokens": 0,
+          "errors": [
+            "第1条 SWE-032|APP-C| → SWE-032|ISWE|0",
+            "第2条 SWE-156|APP-C| → SWE-156|ISWE|1",
+            "第3条 SWE-154|APP-C| → SWE-154|ISWE|1",
+            "第4条 SWE-157|APP-C| → SWE-157|ISWE|1"
+          ]
+        }
+      ],
+      "observed": "efc88bba50ae4b02accae1ce6161bef7",
+      "proposal": 0
+    },
+    {
+      "key": "reject-test",
+      "name": "治理 · 审批驳回",
+      "kind": "sop",
+      "state": "测试驳回",
+      "cost": 0,
+      "count": 0,
+      "before": "100% · 0",
+      "after": "100% · 0",
+      "decisions": "以复核账号明确驳回，未生效。",
+      "method": "unique → sort",
+      "steps": "3 → 2",
+      "trials": 0,
+      "passes": 0,
+      "verified": 0,
+      "holdback": 4,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 2,
+          "split": "训练",
+          "score": 0,
+          "n": 6,
+          "tokens": 0,
+          "errors": [
+            "第1条 SWE-013|APP-C| → SWE-013|APP-C|",
+            "第2条 SWE-036|APP-C| → SWE-036|APP-C|",
+            "第3条 SWE-121|APP-C| → SWE-121|APP-C|",
+            "第4条 SWE-151|APP-C| → SWE-151|APP-C|"
+          ]
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        }
+      ],
+      "observed": "fa159969f7bb4a34bbf2979a1cfc4067",
+      "proposal": 0
+    },
+    {
+      "key": "reconsidered",
+      "name": "治理 · 驳回后重试",
+      "kind": "sop",
+      "state": "测试驳回",
+      "cost": 0,
+      "count": 0,
+      "before": "100% · 0",
+      "after": "100% · 0",
+      "decisions": "以复核账号明确驳回，未生效。",
+      "method": "unique → sort",
+      "steps": "3 → 2",
+      "trials": 0,
+      "passes": 0,
+      "verified": 0,
+      "holdback": 4,
+      "extra": 0,
+      "stats": [
+        {
+          "v": 0,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "训练",
+          "score": 6,
+          "n": 6,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 2,
+          "split": "训练",
+          "score": 0,
+          "n": 6,
+          "tokens": 0,
+          "errors": [
+            "第1条 SWE-013|APP-C| → SWE-013|APP-C|",
+            "第2条 SWE-036|APP-C| → SWE-036|APP-C|",
+            "第3条 SWE-121|APP-C| → SWE-121|APP-C|",
+            "第4条 SWE-151|APP-C| → SWE-151|APP-C|"
+          ]
+        },
+        {
+          "v": 0,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        },
+        {
+          "v": 1,
+          "split": "留出",
+          "score": 4,
+          "n": 4,
+          "tokens": 0,
+          "errors": []
+        }
+      ],
+      "observed": "9afe8b54e0fe42d39657b2fad762dc1c",
+      "proposal": 0
+    }
+  ]
+}

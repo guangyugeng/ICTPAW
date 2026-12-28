@@ -1,0 +1,4 @@
+START req-repair
+req-repair review  1304 {'score': 0.6666666666666666, 'steps': 1, 'tokens': 299, 'version': 0} {'score': 1.0, 'steps': 1, 'tokens': 389, 'version': 1} []
+TRIAL req-repair 0 True 64
+TRIAL req-repair 1 True 69

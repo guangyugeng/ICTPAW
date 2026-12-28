@@ -1,0 +1,546 @@
+{
+  "label": "citation-replacement",
+  "name": "citation-replacement",
+  "kind": "skill",
+  "id": "837b718ae60741a196f6da97638425d6",
+  "state": "review",
+  "message": "",
+  "tokens": 759,
+  "pins": {
+    "arsi": {
+      "digest": "aedb5b05960332d5f10281bdc4e7a30b8ae972e6a2fa15c4cec95f141916fc94",
+      "slot": "a1"
+    },
+    "etch": {
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095",
+      "slot": "e2"
+    },
+    "judge": {
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf",
+      "slot": "j2"
+    },
+    "paw": {
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772",
+      "slot": "q2"
+    },
+    "sop": {
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af",
+      "slot": "s2"
+    }
+  },
+  "model": {
+    "endpoint": "7b47666468b3eecc96eabdfcda2e8d0480ef0eb1666a6fd9b19ce874feacb434",
+    "name": "deepseek-flash",
+    "revision": "2026-12-28-disabled"
+  },
+  "result": {
+    "after": {
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "asset": {
+      "prompt": "前置条件为同一编号的多行引用。去重后用半角方括号封装。",
+      "steps": [
+        "unique",
+        "label"
+      ]
+    },
+    "before": {
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 345,
+      "version": 0
+    },
+    "eligible": true,
+    "operations": 6,
+    "payback": 11,
+    "percent": 100.0,
+    "reasons": [],
+    "saved": 345,
+    "tokens": 759,
+    "version": 1
+  },
+  "measurements": [
+    {
+      "version": 0,
+      "split": "training",
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 414,
+      "rows": [
+        {
+          "inputSHA256": "09dc396acb4d7af07a9a9664cbbc871a205b2ca873e2ce0c57d0116b04773f6b",
+          "expected": "[SWE-082]",
+          "actual": "[SWE-082]",
+          "passed": true,
+          "reason": null,
+          "tokens": 69,
+          "trace": "2f8adc5f0e5af5f39fc37cdb7e18c2cdc06cccb9551ad8fefd9aec57346c1566"
+        },
+        {
+          "inputSHA256": "6c566f722edfd5eaff032bbea3e55886b4bc43ee5a8b1aa07fad4e4930af51b4",
+          "expected": "[SWE-083]",
+          "actual": "[SWE-083]",
+          "passed": true,
+          "reason": null,
+          "tokens": 69,
+          "trace": "e2599ac4ed26fefe5cc45ea6b79cabeebef235ae9562528d0cc0da10b2258fb5"
+        },
+        {
+          "inputSHA256": "2f4582ab46e41eddb450acc833f561e254bf5c7ed3c6fcc989ba3a5d7e6968e1",
+          "expected": "[SWE-084]",
+          "actual": "[SWE-084]",
+          "passed": true,
+          "reason": null,
+          "tokens": 69,
+          "trace": "e17aff6589ec6a781264edec73fc1c28a8d420a0cbc53958486f35c5908eec84"
+        },
+        {
+          "inputSHA256": "405039e6fd4e024bf3f3d46cde4ca42207d5c9cd280232951937ad7ea4db9e8e",
+          "expected": "[SWE-085]",
+          "actual": "[SWE-085]",
+          "passed": true,
+          "reason": null,
+          "tokens": 69,
+          "trace": "8c4506e5879721afc34a605434702402ec72df3de90363b91afa7659496ee429"
+        },
+        {
+          "inputSHA256": "c7416918c1a33dcbcd75ce3bbb0a6e988205d8231b19a4f270e28300b0dde40b",
+          "expected": "[SWE-045]",
+          "actual": "[SWE-045]",
+          "passed": true,
+          "reason": null,
+          "tokens": 69,
+          "trace": "e8951195f4c40816432d65bbedaeff91430f4a6976b1b4390e243c90d8c53bd5"
+        },
+        {
+          "inputSHA256": "8492e1e309d42eb00b52fac97b65a26b001800a59e6848adab0230096034e912",
+          "expected": "[SWE-086]",
+          "actual": "[SWE-086]",
+          "passed": true,
+          "reason": null,
+          "tokens": 69,
+          "trace": "827a0498724d2abf449f9cb6a096f02ddf6e169cd8a36e0f1bc26dadbc91ec17"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "training",
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "09dc396acb4d7af07a9a9664cbbc871a205b2ca873e2ce0c57d0116b04773f6b",
+          "expected": "[SWE-082]",
+          "actual": "[SWE-082]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "2db7890e9c33c72e945b294f915c9428d41bb377b4cf6bb4a9759f0d95b7c392"
+        },
+        {
+          "inputSHA256": "6c566f722edfd5eaff032bbea3e55886b4bc43ee5a8b1aa07fad4e4930af51b4",
+          "expected": "[SWE-083]",
+          "actual": "[SWE-083]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "8092907a65d43ec309ca990986b50486e41040d19ddd7b10dac98d917ea5326f"
+        },
+        {
+          "inputSHA256": "2f4582ab46e41eddb450acc833f561e254bf5c7ed3c6fcc989ba3a5d7e6968e1",
+          "expected": "[SWE-084]",
+          "actual": "[SWE-084]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "b0497a1400071a33b8ee2c86462cc0a41d9c1e7516159287f6d8eee66cb2093d"
+        },
+        {
+          "inputSHA256": "405039e6fd4e024bf3f3d46cde4ca42207d5c9cd280232951937ad7ea4db9e8e",
+          "expected": "[SWE-085]",
+          "actual": "[SWE-085]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "ecba2950d46e468422b6ce04b12a2e0968b504611a308429f4f8622056a7e31e"
+        },
+        {
+          "inputSHA256": "c7416918c1a33dcbcd75ce3bbb0a6e988205d8231b19a4f270e28300b0dde40b",
+          "expected": "[SWE-045]",
+          "actual": "[SWE-045]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "431f194b1a59f41e8317231c4ac7ab9d587578aa284f3a5118026b1d3f8871e6"
+        },
+        {
+          "inputSHA256": "8492e1e309d42eb00b52fac97b65a26b001800a59e6848adab0230096034e912",
+          "expected": "[SWE-086]",
+          "actual": "[SWE-086]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "c8d90afeb2764a7ecac5d407cd148b2afb001492177675b901c9c1e6b12cd757"
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "split": "holdout",
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 345,
+      "rows": [
+        {
+          "inputSHA256": "e56e21455be42dfc0f5e76e0f00f5539bfc23ab344cfe1dad8122a797e129b85",
+          "expected": "[SWE-087]",
+          "actual": "[SWE-087]",
+          "passed": true,
+          "reason": null,
+          "tokens": 69,
+          "trace": "39263b752d27b9e184d9415b2dd5ebb2b5fa96eac86e3913d0d926d0d0d54e3f"
+        },
+        {
+          "inputSHA256": "e6eb4002ab8a32e3382033dca00adbcd0bbda746203e38b3eb6b581b7b49c086",
+          "expected": "[SWE-089]",
+          "actual": "[SWE-089]",
+          "passed": true,
+          "reason": null,
+          "tokens": 69,
+          "trace": "4cb1262a6d3649bc650cd500dd523a03ba53623590bf031b8939bef494d8685f"
+        },
+        {
+          "inputSHA256": "c9099e90fb62908a9f4834f02788e117fb53f96a7f0167cd6973451e272bf2c4",
+          "expected": "[SWE-090]",
+          "actual": "[SWE-090]",
+          "passed": true,
+          "reason": null,
+          "tokens": 69,
+          "trace": "f8556e4cafb653337dfbd8f6c58caaad944908e647672bf5523b619c04e5a5d1"
+        },
+        {
+          "inputSHA256": "e4a756f7f4423cba735e59bf9392ede54da026ef895bb6a3accf4bbfbc40cd65",
+          "expected": "[SWE-093]",
+          "actual": "[SWE-093]",
+          "passed": true,
+          "reason": null,
+          "tokens": 69,
+          "trace": "d48b14525890a73cc05827d14700fa354e5e127a02ac13b7f0a24b49d3dd51aa"
+        },
+        {
+          "inputSHA256": "445a250bc1513794d52716859b7a1c0b26faa6f47cfd5286c398c0147c200ff2",
+          "expected": "[SWE-094]",
+          "actual": "[SWE-094]",
+          "passed": true,
+          "reason": null,
+          "tokens": 69,
+          "trace": "623b80f0c25a1dbafbbe3fc1981ce0ed4f48a0c405812b153c5e95a507439ec2"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "holdout",
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "e56e21455be42dfc0f5e76e0f00f5539bfc23ab344cfe1dad8122a797e129b85",
+          "expected": "[SWE-087]",
+          "actual": "[SWE-087]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "02a05920e79bdb57623c0bfc0465bc358723c7a8d6d8d7eea94856951ebc205f"
+        },
+        {
+          "inputSHA256": "e6eb4002ab8a32e3382033dca00adbcd0bbda746203e38b3eb6b581b7b49c086",
+          "expected": "[SWE-089]",
+          "actual": "[SWE-089]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "017e6e377ec68df8148fff89fba5412acdf3eb11508ba93b77a9a46494d09e88"
+        },
+        {
+          "inputSHA256": "c9099e90fb62908a9f4834f02788e117fb53f96a7f0167cd6973451e272bf2c4",
+          "expected": "[SWE-090]",
+          "actual": "[SWE-090]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "a92db3ca9ed1622b908bc4a58596d71a0ca1ff4542482886b094f41a57219586"
+        },
+        {
+          "inputSHA256": "e4a756f7f4423cba735e59bf9392ede54da026ef895bb6a3accf4bbfbc40cd65",
+          "expected": "[SWE-093]",
+          "actual": "[SWE-093]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "0fda0c3346639ef509df9f2dbf83fc876721d245ac4a59c64d252c9fbf4885d8"
+        },
+        {
+          "inputSHA256": "445a250bc1513794d52716859b7a1c0b26faa6f47cfd5286c398c0147c200ff2",
+          "expected": "[SWE-094]",
+          "actual": "[SWE-094]",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "e84f4d2ddce0ce0d4015e99a88fa2bd863ea51efd26ec734ebbaa9885d6307c6"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "asset": {
+        "prompt": "各行是同一个需求在不同证据中的编号。去重并以半角方括号包住唯一编号，只返回一行引用。例如遇到重复的 ABC-001 时输出 [ABC-001]，不要解释。",
+        "steps": [
+          "model"
+        ]
+      },
+      "parent": null,
+      "source": "baseline",
+      "version": 0
+    },
+    {
+      "asset": {
+        "prompt": "前置条件为同一编号的多行引用。去重后用半角方括号封装。",
+        "steps": [
+          "unique",
+          "label"
+        ]
+      },
+      "parent": 0,
+      "source": "provided",
+      "version": 1
+    }
+  ],
+  "selected": [
+    {
+      "previous": 0,
+      "selected": 1,
+      "trial": 1
+    }
+  ],
+  "etch": [
+    {
+      "bindings": [
+        {
+          "value": "{{ inputs.value }}"
+        },
+        {
+          "value": "{{ vars.unique.value }}"
+        }
+      ],
+      "mode": "draft",
+      "plan": {
+        "apiVersion": "etchplan/v1alpha1",
+        "budget": {
+          "max_cost_usd": 0.015,
+          "max_latency_ms": 2000,
+          "max_tool_calls": 3
+        },
+        "fallbacks": {
+          "fallback_original_agent": {
+            "agent": "support_agent_baseline",
+            "reason": "{{ runtime.last_guard_failure }}",
+            "type": "agent.invoke"
+          }
+        },
+        "inputs": {
+          "schema": {
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "type": "object"
+          }
+        },
+        "kind": "ExecutionPlan",
+        "metadata": {
+          "approval_status": "draft",
+          "baseline_cost_usd": 0.0,
+          "baseline_latency_ms": 0.0,
+          "baseline_provenance": "recorded",
+          "created_at": "2026-12-27T23:55:14.839819+00:00",
+          "description": "Synthesized from pattern pattern_525f7ab31071e6ec (support 6, success rate 1.000) with learned guards and original-agent fallback.",
+          "name": "managed_text_fast_path",
+          "owner": "support_automation",
+          "plan_id": "plan_e495a138b8744889",
+          "plan_version_id": "planver_ff01c9ca562c5cb4",
+          "source_patterns": [
+            "pattern_525f7ab31071e6ec"
+          ]
+        },
+        "nodes": [
+          {
+            "args": {
+              "value": "{{ inputs.value }}"
+            },
+            "body": [],
+            "function": null,
+            "guards": [],
+            "id": "unique",
+            "input": {},
+            "mode": null,
+            "mutability": "read_only",
+            "on_fail": null,
+            "output": {
+              "var": "unique"
+            },
+            "policy": null,
+            "template": null,
+            "tool": "unique",
+            "type": "tool.call"
+          },
+          {
+            "args": {
+              "value": "{{ vars.unique.value }}"
+            },
+            "body": [],
+            "function": null,
+            "guards": [],
+            "id": "label",
+            "input": {},
+            "mode": null,
+            "mutability": "read_only",
+            "on_fail": null,
+            "output": {
+              "var": "label"
+            },
+            "policy": null,
+            "template": null,
+            "tool": "label",
+            "type": "tool.call"
+          }
+        ],
+        "outputs": {
+          "response": null,
+          "structured": {}
+        },
+        "runtime_policies": {
+          "allow_live_writes": true,
+          "canary_percentage": 5,
+          "max_fallback_rate": 0.15,
+          "require_idempotency_for_mutations": true,
+          "write_mode": "guarded"
+        },
+        "selector": {
+          "confidence_threshold": 0.8,
+          "input_predicates": [],
+          "workflow": "managed_text"
+        },
+        "state_requirements": {
+          "required_resources": [
+            "label",
+            "unique"
+          ]
+        }
+      },
+      "replayed": 5,
+      "status": "verified",
+      "support": 6,
+      "tools": [
+        "unique",
+        "label"
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "input": 63,
+      "output": 6,
+      "phase": "execute",
+      "total": 69
+    },
+    {
+      "input": 63,
+      "output": 6,
+      "phase": "execute",
+      "total": 69
+    },
+    {
+      "input": 63,
+      "output": 6,
+      "phase": "execute",
+      "total": 69
+    },
+    {
+      "input": 63,
+      "output": 6,
+      "phase": "execute",
+      "total": 69
+    },
+    {
+      "input": 63,
+      "output": 6,
+      "phase": "execute",
+      "total": 69
+    },
+    {
+      "input": 63,
+      "output": 6,
+      "phase": "execute",
+      "total": 69
+    },
+    {
+      "input": 63,
+      "output": 6,
+      "phase": "execute",
+      "total": 69
+    },
+    {
+      "input": 63,
+      "output": 6,
+      "phase": "execute",
+      "total": 69
+    },
+    {
+      "input": 63,
+      "output": 6,
+      "phase": "execute",
+      "total": 69
+    },
+    {
+      "input": 63,
+      "output": 6,
+      "phase": "execute",
+      "total": 69
+    },
+    {
+      "input": 63,
+      "output": 6,
+      "phase": "execute",
+      "total": 69
+    }
+  ],
+  "batch": [
+    {
+      "bytes": 145,
+      "mode": "native-batch",
+      "verified": 5
+    }
+  ],
+  "events": {
+    "candidate": 2,
+    "usage": 11,
+    "sample": 22,
+    "measurement": 4,
+    "selection": 1,
+    "etch": 1,
+    "building": 1,
+    "skill": 1
+  }
+}

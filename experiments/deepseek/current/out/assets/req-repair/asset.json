@@ -1,0 +1,39 @@
+{
+  "schema": "hub.asset/1",
+  "name": "req-repair",
+  "kind": "prompt",
+  "asset": {
+    "prompt": "Read the software obligation. Return one letter only. Default O (design, planning, release, acquisition, code). Use T for test or validation. Use C only for tracking changes.",
+    "steps": [
+      "model"
+    ]
+  },
+  "pins": {
+    "arsi": {
+      "digest": "aedb5b05960332d5f10281bdc4e7a30b8ae972e6a2fa15c4cec95f141916fc94",
+      "slot": "a1"
+    },
+    "etch": {
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095",
+      "slot": "e2"
+    },
+    "judge": {
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf",
+      "slot": "j2"
+    },
+    "paw": {
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772",
+      "slot": "q2"
+    },
+    "sop": {
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af",
+      "slot": "s2"
+    }
+  },
+  "model": {
+    "endpoint": "7b47666468b3eecc96eabdfcda2e8d0480ef0eb1666a6fd9b19ce874feacb434",
+    "name": "deepseek-flash",
+    "revision": "2026-12-28-disabled"
+  },
+  "source": "29856b1ea2e24eb3ab344e29feb40770"
+}

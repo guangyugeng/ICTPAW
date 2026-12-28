@@ -1,0 +1,36 @@
+{
+  "schema": "hub.asset/1",
+  "name": "req-skill",
+  "kind": "skill",
+  "asset": {
+    "prompt": "把已校核的单条 JSON 台账紧凑序列化并封装为单元素数组。保持原有字段和值。",
+    "steps": [
+      "compact_json",
+      "label"
+    ]
+  },
+  "pins": {
+    "arsi": {
+      "digest": "aedb5b05960332d5f10281bdc4e7a30b8ae972e6a2fa15c4cec95f141916fc94",
+      "slot": "a1"
+    },
+    "etch": {
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095",
+      "slot": "e2"
+    },
+    "judge": {
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf",
+      "slot": "j2"
+    },
+    "paw": {
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772",
+      "slot": "q2"
+    },
+    "sop": {
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af",
+      "slot": "s2"
+    }
+  },
+  "model": null,
+  "source": "177e67ff93a245aa83b99c4fd945b426"
+}

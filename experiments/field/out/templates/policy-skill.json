@@ -1,0 +1,61 @@
+{
+  "name": "policy-skill",
+  "title": "制度版本 · 台账封装",
+  "kind": "skill",
+  "base": {
+    "steps": [
+      "trim",
+      "compact_json",
+      "label"
+    ],
+    "prompt": "把已校核的单条 JSON 台账紧凑序列化并封装为单元素数组。保持原有字段和值。"
+  },
+  "training": [
+    {
+      "input": "{\n  \"id\": 13,\n  \"old\": \"无\",\n  \"new\": \"第二十七条\",\n  \"action\": \"新增\",\n  \"pages\": [\n    8,\n    9\n  ]\n}",
+      "expected": "[{\"id\":13,\"old\":\"无\",\"new\":\"第二十七条\",\"action\":\"新增\",\"pages\":[8,9]}]"
+    },
+    {
+      "input": "{\n  \"id\": 69,\n  \"old\": \"第一百一十一条\",\n  \"new\": \"无\",\n  \"action\": \"删除\",\n  \"pages\": [\n    39,\n    40\n  ]\n}",
+      "expected": "[{\"id\":69,\"old\":\"第一百一十一条\",\"new\":\"无\",\"action\":\"删除\",\"pages\":[39,40]}]"
+    },
+    {
+      "input": "{\n  \"id\": 21,\n  \"old\": \"第三十四条\",\n  \"new\": \"第三十七条\",\n  \"action\": \"修订\",\n  \"pages\": [\n    12\n  ]\n}",
+      "expected": "[{\"id\":21,\"old\":\"第三十四条\",\"new\":\"第三十七条\",\"action\":\"修订\",\"pages\":[12]}]"
+    },
+    {
+      "input": "{\n  \"id\": 2,\n  \"old\": \"第四条\",\n  \"new\": \"第四条\",\n  \"action\": \"修订\",\n  \"pages\": [\n    4,\n    5\n  ]\n}",
+      "expected": "[{\"id\":2,\"old\":\"第四条\",\"new\":\"第四条\",\"action\":\"修订\",\"pages\":[4,5]}]"
+    },
+    {
+      "input": "{\n  \"id\": 57,\n  \"old\": \"无\",\n  \"new\": \"第九十二条\",\n  \"action\": \"新增\",\n  \"pages\": [\n    33\n  ]\n}",
+      "expected": "[{\"id\":57,\"old\":\"无\",\"new\":\"第九十二条\",\"action\":\"新增\",\"pages\":[33]}]"
+    },
+    {
+      "input": "{\n  \"id\": 155,\n  \"old\": \"第二百一十八条\",\n  \"new\": \"第二百二十三条\",\n  \"action\": \"修订\",\n  \"pages\": [\n    73\n  ]\n}",
+      "expected": "[{\"id\":155,\"old\":\"第二百一十八条\",\"new\":\"第二百二十三条\",\"action\":\"修订\",\"pages\":[73]}]"
+    }
+  ],
+  "holdout": [
+    {
+      "input": "{\n  \"id\": 94,\n  \"old\": \"第一百三十四条\",\n  \"new\": \"无\",\n  \"action\": \"删除\",\n  \"pages\": [\n    48,\n    49\n  ]\n}",
+      "expected": "[{\"id\":94,\"old\":\"第一百三十四条\",\"new\":\"无\",\"action\":\"删除\",\"pages\":[48,49]}]"
+    },
+    {
+      "input": "{\n  \"id\": 76,\n  \"old\": \"无\",\n  \"new\": \"第一百二十七条\",\n  \"action\": \"新增\",\n  \"pages\": [\n    43\n  ]\n}",
+      "expected": "[{\"id\":76,\"old\":\"无\",\"new\":\"第一百二十七条\",\"action\":\"新增\",\"pages\":[43]}]"
+    },
+    {
+      "input": "{\n  \"id\": 134,\n  \"old\": \"无\",\n  \"new\": \"第一百八十九条\",\n  \"action\": \"新增\",\n  \"pages\": [\n    66\n  ]\n}",
+      "expected": "[{\"id\":134,\"old\":\"无\",\"new\":\"第一百八十九条\",\"action\":\"新增\",\"pages\":[66]}]"
+    },
+    {
+      "input": "{\n  \"id\": 156,\n  \"old\": \"第二百一十九条\",\n  \"new\": \"第二百二十四条\",\n  \"action\": \"修订\",\n  \"pages\": [\n    73\n  ]\n}",
+      "expected": "[{\"id\":156,\"old\":\"第二百一十九条\",\"new\":\"第二百二十四条\",\"action\":\"修订\",\"pages\":[73]}]"
+    }
+  ],
+  "rounds": 2,
+  "proposal": "rules",
+  "etch_required": true,
+  "rule": "exact"
+}

@@ -1,0 +1,28 @@
+{
+  "series": [
+    {
+      "day": "2026-12-28",
+      "input": 693,
+      "output": 66,
+      "live": 0,
+      "proposals": 0,
+      "total": 759
+    }
+  ],
+  "assets": [
+    {
+      "id": "837b718ae60741a196f6da97638425d6",
+      "name": "citation-replacement",
+      "generation": 0,
+      "title": "需求证据 · 多处引用合并",
+      "cost": 759,
+      "saved": 345,
+      "payback": 11,
+      "cases": 5,
+      "baseline": 345,
+      "candidate": 0,
+      "executions": 5,
+      "actual": 0
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+PASS east [5, 2, 1]
+PASS rejected run cannot export or resume west
+PASS west [6, 2, 1]

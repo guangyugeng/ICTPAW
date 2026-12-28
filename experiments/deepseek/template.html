@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><title>QwenPaw Hub · 办公任务 Token 实测</title>
+<style>
+:root{--bg:#071222;--fg:#eff7ff;--dim:#a6bbd3;--cyan:#64ecd3;--blue:#86adff;--gold:#ffcb75;--line:#243c56}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:radial-gradient(ellipse 75% 570px at 78% 0,#133760,transparent),var(--bg);font:16px/1.75 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,91vw);margin:auto;padding:24px 0 64px}
+header,nav,.barlabel,summary,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{font:13px/1.7 ui-monospace,monospace;letter-spacing:1px;color:var(--dim);padding:12px 0 20px;border-bottom:1px solid var(--line)}
+header b{color:var(--cyan);margin-right:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,50px);letter-spacing:-.04em;line-height:1.25}
+h2{font-size:clamp(22px,2.5vw,31px);line-height:1.45;margin-bottom:14px}
+h3{font-size:18px;margin:18px 0 5px}p{color:var(--dim);max-width:82ch}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+small,.label{font-size:14px;color:var(--dim)}.label{font-family:ui-monospace,monospace;letter-spacing:2px;display:block;color:var(--cyan);margin-bottom:12px}
+.hero{display:grid;grid-template-columns:1fr 1.13fr;gap:48px;align-items:center;margin:26px 0 18px}
+.big{font:700 clamp(58px,7vw,98px)/1.2 Arial,sans-serif;letter-spacing:-.055em;color:var(--cyan)}
+strong{color:var(--fg)}.highlight{font-size:20px;color:var(--cyan)}
+.barlabel{justify-content:space-between;color:var(--dim);font-size:15px}
+.track{margin:8px 0 16px;background:#193047;width:100%;display:flex;height:28px;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--cyan)}
+#full{background:var(--blue);width:100%}#retry{background:var(--gold)}#center{background:#af94ff}
+.legend{font-size:13px;color:var(--dim)}.legend span{display:inline-block;margin-right:9px}
+.legend span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;background:var(--cyan)}
+.legend span:nth-child(2):before{background:var(--gold)}.legend span:nth-child(3):before{background:#af94ff}
+button,select{font:inherit;font-size:14px;color:var(--fg);border:1px solid #41617e;background:#0c2036;border-radius:6px;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true]{color:#042824;background:var(--cyan);border-color:var(--cyan);font-weight:700}
+nav{margin:18px 0 12px;gap:8px}button:hover,select:hover,summary:hover{color:var(--cyan);border-color:var(--cyan)}
+.over{overflow:auto;margin:16px 0}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:15px}
+th,td{padding:13px 10px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--dim)}th:first-child,td:first-child{text-align:left;padding-left:0}
+td:nth-child(6),tfoot td,summary b{color:var(--cyan)}tfoot{font-weight:650}
+.note{margin:20px 0 0;border-left:3px solid var(--gold);background:#172434;padding:14px 20px;color:#efdfc6;max-width:none}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:38px}details{border-top:1px solid var(--line);padding:13px 2px}
+summary{cursor:pointer;line-height:1.6;font-size:15px}summary:before{content:"+";color:var(--dim);font:19px monospace}
+details[open] summary:before{content:"−"}summary span{font-size:14px;margin-left:auto;color:var(--dim)}
+details[data-st="待人工复核"] summary span{color:var(--gold)}details[data-st="复测通过"] summary span{color:var(--cyan)}
+details p{margin-top:14px;font-size:14px;overflow-wrap:anywhere}
+.answers td:last-child,.answers th:last-child{text-align:left;white-space:normal;min-width:250px;overflow-wrap:anywhere}
+a{color:var(--blue)}footer{padding-top:24px;border:0}#annotation{min-height:3.6em}
+@media(max-width:790px){.hero,.twocol{grid-template-columns:1fr;gap:18px}.hero{margin-top:22px}section{padding:28px 0}header{gap:4px}header b{width:100%}summary{gap:7px;font-size:14px}summary span{font-size:12px}button,select{padding:6px 10px}body{font-size:15px}}
+@media print{body{background:#fff;--fg:#08233c;--dim:#304d60;--cyan:#067a70;--line:#ccc;--blue:#234986}.track,.note{print-color-adjust:exact}.note{background:#fff8eb;color:#473012}section{break-inside:avoid}.over{overflow:visible}table{font-size:11px}th,td{padding:6px 3px}#browse,nav{display:none}.hero{gap:18px}}
+</style></head>
+<body><main>
+<header><b>QWENPAW HUB　/　智能体自进化中心</b><span>DEEPSEEK-FLASH　·　2026.12.28</span></header>
+<section>
+<span class="label">01　/　API 实测</span>
+<h1>三类办公任务的 Token 用量</h1>
+<nav id="tabs" aria-label="切换核算范围"><button aria-pressed="true">全部 48 组</button><button aria-pressed="false">主实验 43 组</button><button aria-pressed="false">保守核算</button></nav>
+<div class="hero" aria-live="polite">
+<div><p>扣除复测与中心开销后，净节省</p><div class="big" id="net">117,842</div><div class="highlight" id="ratio">Token　·　降幅 74.75%</div></div>
+<div><div class="barlabel">计入的全文基线<strong id="a">157,647</strong></div><div class="track"><i id="full"></i></div>
+<div class="barlabel">优化方案用量<strong id="b">39,805</strong></div><div class="track"><i id="sel"></i><i id="retry"></i><i id="center"></i></div>
+<div class="legend"><span id="slabel">精简首轮 24,315</span><span>复测 1,570</span><span>中心 13,920</span></div></div></div>
+<p id="annotation">主实验覆盖 8 份公开 PDF，另用旧版网页矩阵补测 5 组。两个方案回答相同的问题，按输入与输出 Token 合计。所有复测与中心开销都由优化方案承担。</p>
+<small>实际运行两套方案共 284 次调用，消耗 197,452 Token。输入 190,872，输出 6,580，缓存命中的 896 已计入输入。净节省表示两种方案的用量差，未折算费用。</small>
+</section>
+<section><span class="label">02　/　业务效果</span><h2>需求管理贡献了最多的节省量</h2>
+<p>在本地提取章节、需求编号和表格列，再交给模型复核。下表的节省量已扣复测，中心开销在汇总时统一扣除。命中数依次列出全文、精简首轮、复测后结果。</p>
+<div class="over"><table><thead><tr><th>场景</th><th>组数</th><th>全文</th><th>精简首轮</th><th>复测</th><th>节省</th><th>命中数 / 共计</th></tr></thead>
+<tbody><!--GROUPS--></tbody><tfoot><tr><td>合计</td><td>48</td><td>157,647</td><td>24,315</td><td>1,570</td><td>131,762</td><td>613 → 605 → 620 / 623</td></tr></tfoot></table></div>
+<div class="twocol"><div><h3>首轮少答对 8 项</h3><p>6 个页码带了字母 P，另有一组会议决议将赞成票和总票数交替输出。对页码、制度条号、票数三组补充格式要求后，22 个字段全部匹配。这是同题复测，不能当作新样本成绩。</p></div>
+<div><h3>证据范围影响解读</h3><p>原件共 533 页，长文按页段拆分，章程正文按 156 行旧文和新文对照。实验考查指定字段的提取与核对。会议表决通过后仍需执行凭证，不能据此认定事项办结。</p></div></div>
+<p class="note">保留人工复核　修订表第 110、111、115 行的中文条号写法异常，解析器和两组模型给出了不同读法。原评分保留三处未匹配，回查原件第 53–57 页后再决定是否入库。</p>
+</section>
+<section><span class="label">03　/　中心实测</span><h2>中心拦下了省 Token 却降低准确率的版本</h2>
+<p>需求分流候选把留出集用量从 434 降到 194 Token，正确率从 4/4 降至 3/4，中心阻止了发布。换用 6 条新样本复测后，候选从 4/6 改进到 6/6，用量则从 299 增至 389 Token。</p>
+<div class="twocol"><div><h3>19 个任务，13 个版本完成试用和撤回</h3><p>ARSI 选择候选，OpenJudge 复核结果。3 个任务被质量或改进门槛拦截，1 个预算不足测试在发起请求前终止。另有 2 个任务用于驳回和重试。</p></div><div><h3>316 条批处理全部匹配</h3><p>原生 Make Skill 和 Batch 处理了 130 条需求、179 条制度记录与 7 项决议。AgentScope SOP 推进步骤。44 次试用中，34 次核对了 Etchplan 轨迹，10 次执行模型调用。</p></div></div>
+<p class="note">适用边界　文档节省来自按版式编写的本地取证规则。自进化中心在同一资料集上独立验证候选和发布流程。没有把文档节省归因于 ARSI 自动发现，也没有用历史实验累加本轮数值。</p>
+</section>
+<section id="browse"><span class="label">04　/　逐组复核</span><h2>查看问题、模型原始回答与评分参考</h2>
+<nav><select aria-label="业务场景" id="group"><option>全部场景</option><option>需求管理</option><option>制度换版</option><option>会议跟踪</option></select>
+<select aria-label="复核状态" id="status"><option>全部状态</option><option selected>首轮有差异</option><option>首轮通过</option><option>复测通过</option><option>待人工复核</option></select>
+<small id="count" aria-live="polite"></small></nav>
+<!--CASES--></section>
+<footer>ICTPAW　/　公开材料回放　·　Debian 13 测试环境　<a href="https://github.com/guangyugeng/ICTPAW/tree/main/experiments">GitHub 实验目录与校验方法</a></footer>
+</main><script>
+const byId=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const modes=[
+[157647,24315,byId('annotation').textContent],
+[149831,22127,'仅计 8 份 PDF 的 43 组对照，排除 5 组旧版网页矩阵。复测和中心开销仍然全部扣除。'],
+[140424,24315,'仅计首轮两边都全对的 44 组全文基线。G08、P10、P14、M04 的全文用量全部剔除，仍扣除完整 48 组的精简用量、复测和中心开销。']];
+function show(i){const [a,s,msg]=modes[i],b=s+1570+13920;
+byId('a').textContent=fmt(a);byId('b').textContent=fmt(b);byId('net').textContent=fmt(a-b);
+byId('ratio').textContent='Token　·　降幅 '+(100*(a-b)/a).toFixed(2)+'%';
+byId('slabel').textContent='精简首轮 '+fmt(s);byId('annotation').textContent=msg;
+for(const [k,v] of Object.entries({sel:s,retry:1570,center:13920}))byId(k).style.width=100*v/a+'%';
+document.querySelectorAll('#tabs button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j))}
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.onclick=()=>show(i));show(0);
+function filter(){let n=0;const g=byId('group'),s=byId('status');
+document.querySelectorAll('details').forEach(el=>{el.hidden=!!((g.selectedIndex&&el.dataset.g!==g.value)||(s.selectedIndex===1?el.dataset.st==='首轮通过':s.selectedIndex&&el.dataset.st!==s.value));if(!el.hidden)n++});
+byId('count').textContent='显示 '+n+' / 48 组'}
+byId('group').onchange=byId('status').onchange=filter;filter()
+</script></body></html>

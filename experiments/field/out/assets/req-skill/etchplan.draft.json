@@ -1,0 +1,108 @@
+{
+  "apiVersion": "etchplan/v1alpha1",
+  "budget": {
+    "max_cost_usd": 0.015,
+    "max_latency_ms": 2000,
+    "max_tool_calls": 3
+  },
+  "fallbacks": {
+    "fallback_original_agent": {
+      "agent": "support_agent_baseline",
+      "reason": "{{ runtime.last_guard_failure }}",
+      "type": "agent.invoke"
+    }
+  },
+  "inputs": {
+    "schema": {
+      "properties": {
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "kind": "ExecutionPlan",
+  "metadata": {
+    "approval_status": "draft",
+    "baseline_cost_usd": 0.0,
+    "baseline_latency_ms": 0.0,
+    "baseline_provenance": "recorded",
+    "created_at": "2026-12-27T13:54:04.905822+00:00",
+    "description": "Synthesized from pattern pattern_d57c8028e61f76a5 (support 6, success rate 1.000) with learned guards and original-agent fallback.",
+    "name": "managed_text_fast_path",
+    "owner": "support_automation",
+    "plan_id": "plan_221355f93471f8a4",
+    "plan_version_id": "planver_cdc38cd86c021b73",
+    "source_patterns": [
+      "pattern_d57c8028e61f76a5"
+    ]
+  },
+  "nodes": [
+    {
+      "args": {
+        "value": "{{ inputs.value }}"
+      },
+      "body": [],
+      "function": null,
+      "guards": [],
+      "id": "compact_json",
+      "input": {},
+      "mode": null,
+      "mutability": "read_only",
+      "on_fail": null,
+      "output": {
+        "var": "compact_json"
+      },
+      "policy": null,
+      "template": null,
+      "tool": "compact_json",
+      "type": "tool.call"
+    },
+    {
+      "args": {
+        "value": "{{ vars.compact_json.value }}"
+      },
+      "body": [],
+      "function": null,
+      "guards": [],
+      "id": "label",
+      "input": {},
+      "mode": null,
+      "mutability": "read_only",
+      "on_fail": null,
+      "output": {
+        "var": "label"
+      },
+      "policy": null,
+      "template": null,
+      "tool": "label",
+      "type": "tool.call"
+    }
+  ],
+  "outputs": {
+    "response": null,
+    "structured": {}
+  },
+  "runtime_policies": {
+    "allow_live_writes": true,
+    "canary_percentage": 5,
+    "max_fallback_rate": 0.15,
+    "require_idempotency_for_mutations": true,
+    "write_mode": "guarded"
+  },
+  "selector": {
+    "confidence_threshold": 0.8,
+    "input_predicates": [],
+    "workflow": "managed_text"
+  },
+  "state_requirements": {
+    "required_resources": [
+      "compact_json",
+      "label"
+    ]
+  }
+}

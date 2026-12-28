@@ -1,0 +1,28 @@
+{
+  "series": [
+    {
+      "day": "2026-12-27",
+      "input": 3596,
+      "output": 70,
+      "live": 76,
+      "proposals": 0,
+      "total": 3666
+    }
+  ],
+  "assets": [
+    {
+      "id": "42687dc5ac514045b8dae8089886905a",
+      "name": "vote-v2",
+      "generation": 0,
+      "title": "决议跟踪 · 单一议案三阶段",
+      "cost": 1836,
+      "saved": 150,
+      "payback": 37,
+      "cases": 3,
+      "baseline": 380,
+      "candidate": 230,
+      "executions": 1,
+      "actual": 76
+    }
+  ]
+}

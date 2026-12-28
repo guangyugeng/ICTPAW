@@ -1,0 +1,56 @@
+
+[unit]
+Ran 14 tests in 0.532s
+OK
+
+[acceptance]
+Running transactions
+Ran 12 tests in 0.278s
+OK
+Running hub
+PASS admin routes, both Hub entry forms, input and path limits
+PASS independent slots and ARSI qualification, active combo
+PASS pinned in-flight job, native Make Skill, approved export
+PASS rollback invalidates queued execution, scheduling, retry, cancellation
+Running recovery
+PASS cold restart and changed digest rejection
+PASS process exit and token preservation, no automatic spending after restart
+Running cancel
+PASS cancelled in 0.1
+PASS retry following cancellation
+Running clock
+waiting for 2026-12-27T17:51:00+08:00
+PASS dispatch lag 1 seconds, one run, awaiting review
+
+[alt]
+PASS admin routes, both Hub entry forms, input and path limits
+PASS independent slots and ARSI qualification, active combo
+PASS pinned in-flight job, native Make Skill, approved export
+PASS rollback invalidates queued execution, scheduling, retry, cancellation
+
+[browser]
+admin routing, role checks, submission PASS
+schedule, independent review, export, execution, rollback PASS
+single-component switch, approval and rollback PASS
+real-model UI, template import, token costs PASS
+mobile, audit, components PASS
+
+[stress]
+PASS 1 12 live assets 27.22 rss_kib 26732 fds 13
+PASS 2 24 live assets 29.93 rss_kib 27120 fds 13
+PASS 3 36 live assets 33.18 rss_kib 27632 fds 13
+PASS 4 48 live assets 35.99 rss_kib 27632 fds 13
+PASS 5 60 live assets 38.82 rss_kib 28044 fds 13
+PASS 6 72 live assets 41.63 rss_kib 28044 fds 13
+TOTAL 72 executions 288 submissions
+
+[check_extra]
+PASS admin identity, batch import, no execution, 401/403, 5 invalid batches
+
+[no_model]
+BEGIN acceptance
+PASS acceptance
+BEGIN alt
+PASS alt
+BEGIN stress
+PASS stress

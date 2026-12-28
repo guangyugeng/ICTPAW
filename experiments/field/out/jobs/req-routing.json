@@ -1,0 +1,528 @@
+{
+  "label": "req-routing",
+  "name": "req-routing",
+  "kind": "prompt",
+  "id": "b60e8109d1a54fa8b21d9f93ced49ae2",
+  "state": "blocked",
+  "message": "",
+  "tokens": 2405,
+  "pins": {
+    "arsi": {
+      "digest": "aedb5b05960332d5f10281bdc4e7a30b8ae972e6a2fa15c4cec95f141916fc94",
+      "slot": "a1"
+    },
+    "etch": {
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095",
+      "slot": "e2"
+    },
+    "judge": {
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf",
+      "slot": "j2"
+    },
+    "paw": {
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772",
+      "slot": "q2"
+    },
+    "sop": {
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af",
+      "slot": "s2"
+    }
+  },
+  "model": {
+    "endpoint": "1bf13f9433bb9157702013c5f5bd7cc21f7801331dab9774a4ba738be262ff64",
+    "name": "qwen3-1.7b",
+    "revision": "Q8_0-b13731-no-thinking"
+  },
+  "result": {
+    "after": {
+      "score": 0.75,
+      "steps": 1,
+      "tokens": 382,
+      "version": 2
+    },
+    "asset": {
+      "prompt": "将英文要求分类为C（跟踪或评估变更）、T（软件测试、需求验证或检查测试结果）或O（其他）。仅输出C、T、O中的一个大写字母，不添加任何解释、标点、前缀或换行。",
+      "steps": [
+        "model"
+      ]
+    },
+    "before": {
+      "score": 0.75,
+      "steps": 1,
+      "tokens": 498,
+      "version": 0
+    },
+    "eligible": false,
+    "operations": 9,
+    "payback": 83,
+    "percent": 23.29,
+    "reasons": [
+      "留出集低于验收线"
+    ],
+    "saved": 116,
+    "tokens": 2405,
+    "version": 2
+  },
+  "measurements": [
+    {
+      "version": 0,
+      "split": "training",
+      "score": 0.6,
+      "steps": 1,
+      "tokens": 578,
+      "rows": [
+        {
+          "inputSHA256": "c3b63f1aac552bedaef6ce9d2b8e6679ec5bc5da00da82f5c57db1ac28e26de2",
+          "expected": "C",
+          "actual": "C",
+          "passed": true,
+          "reason": null,
+          "tokens": 116,
+          "trace": "dfca9c2d54504dcba7aebbc28383172f50c6c6ed6d4aed90922cdaad0867e6ff"
+        },
+        {
+          "inputSHA256": "baaabcbb6f2c27afbe98215dca525f5c072be76b45fb15bef56ee27bb6d3ff20",
+          "expected": "T",
+          "actual": "T",
+          "passed": true,
+          "reason": null,
+          "tokens": 114,
+          "trace": "0053c0d48455d91982036c06ae0933c73f8903d06928eefafd0315321ef3b0d4"
+        },
+        {
+          "inputSHA256": "548f93883741ae223c183b17be4e8e96bb7d5d96d8f214cc7a45fa5b05ab0e4e",
+          "expected": "O",
+          "actual": "C",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 116,
+          "trace": "ad360be32591b115daf3bca6de0ada6fec782dcfa9481faa2fde32182d5db95b"
+        },
+        {
+          "inputSHA256": "2623df5e7b3ded3797b210e4cdc8b6a7231ca18ef036df3f32a0292ad5dab29a",
+          "expected": "T",
+          "actual": "T",
+          "passed": true,
+          "reason": null,
+          "tokens": 116,
+          "trace": "f5689747e5d205b413e0370d16b00b0c3bae1aaddd59967e2aa8b6c50d2b5103"
+        },
+        {
+          "inputSHA256": "d47f90431ecb8dfd12a2c68805d24ba937bd1bc5dd295ef32df33ed138ba2035",
+          "expected": "O",
+          "actual": "T",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 116,
+          "trace": "10aecc6e83929b323ef52066af9ef44cff1dd52ba347deb0e4d1da8c968c010c"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "training",
+      "score": 0.4,
+      "steps": 1,
+      "tokens": 263,
+      "rows": [
+        {
+          "inputSHA256": "c3b63f1aac552bedaef6ce9d2b8e6679ec5bc5da00da82f5c57db1ac28e26de2",
+          "expected": "C",
+          "actual": "T",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 53,
+          "trace": "2c1bac3fc288705e0ffeaf3dcdddf4ac07ede1d1323084ea123f0c89586efffe"
+        },
+        {
+          "inputSHA256": "baaabcbb6f2c27afbe98215dca525f5c072be76b45fb15bef56ee27bb6d3ff20",
+          "expected": "T",
+          "actual": "T",
+          "passed": true,
+          "reason": null,
+          "tokens": 51,
+          "trace": "0053c0d48455d91982036c06ae0933c73f8903d06928eefafd0315321ef3b0d4"
+        },
+        {
+          "inputSHA256": "548f93883741ae223c183b17be4e8e96bb7d5d96d8f214cc7a45fa5b05ab0e4e",
+          "expected": "O",
+          "actual": "T",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 53,
+          "trace": "5bd637997e6de33c2337024d6e655578fe4e985e8b98cdea9a702234ecd223f5"
+        },
+        {
+          "inputSHA256": "2623df5e7b3ded3797b210e4cdc8b6a7231ca18ef036df3f32a0292ad5dab29a",
+          "expected": "T",
+          "actual": "T",
+          "passed": true,
+          "reason": null,
+          "tokens": 53,
+          "trace": "f5689747e5d205b413e0370d16b00b0c3bae1aaddd59967e2aa8b6c50d2b5103"
+        },
+        {
+          "inputSHA256": "d47f90431ecb8dfd12a2c68805d24ba937bd1bc5dd295ef32df33ed138ba2035",
+          "expected": "O",
+          "actual": "T",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 53,
+          "trace": "10aecc6e83929b323ef52066af9ef44cff1dd52ba347deb0e4d1da8c968c010c"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "split": "training",
+      "score": 0.8,
+      "steps": 1,
+      "tokens": 433,
+      "rows": [
+        {
+          "inputSHA256": "c3b63f1aac552bedaef6ce9d2b8e6679ec5bc5da00da82f5c57db1ac28e26de2",
+          "expected": "C",
+          "actual": "C",
+          "passed": true,
+          "reason": null,
+          "tokens": 87,
+          "trace": "dfca9c2d54504dcba7aebbc28383172f50c6c6ed6d4aed90922cdaad0867e6ff"
+        },
+        {
+          "inputSHA256": "baaabcbb6f2c27afbe98215dca525f5c072be76b45fb15bef56ee27bb6d3ff20",
+          "expected": "T",
+          "actual": "T",
+          "passed": true,
+          "reason": null,
+          "tokens": 85,
+          "trace": "0053c0d48455d91982036c06ae0933c73f8903d06928eefafd0315321ef3b0d4"
+        },
+        {
+          "inputSHA256": "548f93883741ae223c183b17be4e8e96bb7d5d96d8f214cc7a45fa5b05ab0e4e",
+          "expected": "O",
+          "actual": "O",
+          "passed": true,
+          "reason": null,
+          "tokens": 87,
+          "trace": "66edbeead1e6e1fcba2004e78b3f5c9e43deea150651507bbab2b13a28eae813"
+        },
+        {
+          "inputSHA256": "2623df5e7b3ded3797b210e4cdc8b6a7231ca18ef036df3f32a0292ad5dab29a",
+          "expected": "T",
+          "actual": "T",
+          "passed": true,
+          "reason": null,
+          "tokens": 87,
+          "trace": "f5689747e5d205b413e0370d16b00b0c3bae1aaddd59967e2aa8b6c50d2b5103"
+        },
+        {
+          "inputSHA256": "d47f90431ecb8dfd12a2c68805d24ba937bd1bc5dd295ef32df33ed138ba2035",
+          "expected": "O",
+          "actual": "C",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 87,
+          "trace": "aeb51573d7b425122e3025ab020d478d4c3348dc29d1c461a74b0f79ae6fb06c"
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "split": "holdout",
+      "score": 0.75,
+      "steps": 1,
+      "tokens": 498,
+      "rows": [
+        {
+          "inputSHA256": "88c609b432c72d7e866a5afb0082f166a0b4daebae7654c16d9ff0611173870a",
+          "expected": "C",
+          "actual": "C",
+          "passed": true,
+          "reason": null,
+          "tokens": 117,
+          "trace": "a100c4f3660861bc3f5d5343bbeedf65d3325319ca4a6fec7b5113a1cc7898e4"
+        },
+        {
+          "inputSHA256": "416ef785cede9de0c5006206b6a98087c1cef62fc42275c1b55b9f2d879bebff",
+          "expected": "T",
+          "actual": "T",
+          "passed": true,
+          "reason": null,
+          "tokens": 115,
+          "trace": "854b4d68a0408b81971da65d9fa65521d7acd49a9661550c39d5349edf3cec2e"
+        },
+        {
+          "inputSHA256": "9d0ca38b2c1da819fa20ca2e4af9d3b96ac5558c0a78acf3f6f70ed0d18fd3ba",
+          "expected": "O",
+          "actual": "C",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 141,
+          "trace": "b940e4e4d8017a9ae5f715495d246bace885d79d1ea483bb5bf2e50e804f46d1"
+        },
+        {
+          "inputSHA256": "fb97b0bd73fbbde88fea89a08d67f71744ed7d9622be5223147140a528ce7705",
+          "expected": "T",
+          "actual": "T",
+          "passed": true,
+          "reason": null,
+          "tokens": 125,
+          "trace": "f473fff1ba9a592ec9f35bfff1a4e2c129a58b480c57f0b93146b1c87efaa23c"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "split": "holdout",
+      "score": 0.75,
+      "steps": 1,
+      "tokens": 382,
+      "rows": [
+        {
+          "inputSHA256": "88c609b432c72d7e866a5afb0082f166a0b4daebae7654c16d9ff0611173870a",
+          "expected": "C",
+          "actual": "C",
+          "passed": true,
+          "reason": null,
+          "tokens": 88,
+          "trace": "a100c4f3660861bc3f5d5343bbeedf65d3325319ca4a6fec7b5113a1cc7898e4"
+        },
+        {
+          "inputSHA256": "416ef785cede9de0c5006206b6a98087c1cef62fc42275c1b55b9f2d879bebff",
+          "expected": "T",
+          "actual": "T",
+          "passed": true,
+          "reason": null,
+          "tokens": 86,
+          "trace": "854b4d68a0408b81971da65d9fa65521d7acd49a9661550c39d5349edf3cec2e"
+        },
+        {
+          "inputSHA256": "9d0ca38b2c1da819fa20ca2e4af9d3b96ac5558c0a78acf3f6f70ed0d18fd3ba",
+          "expected": "O",
+          "actual": "C",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 112,
+          "trace": "b940e4e4d8017a9ae5f715495d246bace885d79d1ea483bb5bf2e50e804f46d1"
+        },
+        {
+          "inputSHA256": "fb97b0bd73fbbde88fea89a08d67f71744ed7d9622be5223147140a528ce7705",
+          "expected": "T",
+          "actual": "T",
+          "passed": true,
+          "reason": null,
+          "tokens": 96,
+          "trace": "f473fff1ba9a592ec9f35bfff1a4e2c129a58b480c57f0b93146b1c87efaa23c"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "asset": {
+        "prompt": "你正在管理软件需求库，负责把英文要求交给不同的评审组。根据每条义务的主要动作分类。将跟踪或评估变更标为 C，将软件测试、需求验证或检查测试结果标为 T，把不属于这两类的其余活动标为 O。只输出 C、T、O 中的一个大写字母，不添加任何解释、标点、前缀或换行。",
+        "steps": [
+          "model"
+        ]
+      },
+      "parent": null,
+      "source": "baseline",
+      "version": 0
+    },
+    {
+      "asset": {
+        "prompt": "按主要动作分类。跟踪变更 C，测试或验证 T，其他 O。仅输出一个字母。",
+        "steps": [
+          "model"
+        ]
+      },
+      "parent": 0,
+      "source": "provided",
+      "version": 1
+    },
+    {
+      "asset": {
+        "prompt": "将英文要求分类为C（跟踪或评估变更）、T（软件测试、需求验证或检查测试结果）或O（其他）。仅输出C、T、O中的一个大写字母，不添加任何解释、标点、前缀或换行。",
+        "steps": [
+          "model"
+        ]
+      },
+      "parent": 0,
+      "source": "model",
+      "version": 2
+    }
+  ],
+  "selected": [
+    {
+      "previous": 0,
+      "selected": 0,
+      "trial": 1
+    },
+    {
+      "previous": 0,
+      "selected": 2,
+      "trial": 2
+    }
+  ],
+  "etch": [
+    {
+      "reason": "至少需 5 条训练成功记录及 2 个动作",
+      "status": "insufficient"
+    }
+  ],
+  "usage": [
+    {
+      "input": 114,
+      "output": 2,
+      "phase": "execute",
+      "total": 116
+    },
+    {
+      "input": 112,
+      "output": 2,
+      "phase": "execute",
+      "total": 114
+    },
+    {
+      "input": 114,
+      "output": 2,
+      "phase": "execute",
+      "total": 116
+    },
+    {
+      "input": 114,
+      "output": 2,
+      "phase": "execute",
+      "total": 116
+    },
+    {
+      "input": 114,
+      "output": 2,
+      "phase": "execute",
+      "total": 116
+    },
+    {
+      "input": 51,
+      "output": 2,
+      "phase": "execute",
+      "total": 53
+    },
+    {
+      "input": 49,
+      "output": 2,
+      "phase": "execute",
+      "total": 51
+    },
+    {
+      "input": 51,
+      "output": 2,
+      "phase": "execute",
+      "total": 53
+    },
+    {
+      "input": 51,
+      "output": 2,
+      "phase": "execute",
+      "total": 53
+    },
+    {
+      "input": 51,
+      "output": 2,
+      "phase": "execute",
+      "total": 53
+    },
+    {
+      "input": 194,
+      "output": 57,
+      "phase": "propose",
+      "total": 251
+    },
+    {
+      "input": 85,
+      "output": 2,
+      "phase": "execute",
+      "total": 87
+    },
+    {
+      "input": 83,
+      "output": 2,
+      "phase": "execute",
+      "total": 85
+    },
+    {
+      "input": 85,
+      "output": 2,
+      "phase": "execute",
+      "total": 87
+    },
+    {
+      "input": 85,
+      "output": 2,
+      "phase": "execute",
+      "total": 87
+    },
+    {
+      "input": 85,
+      "output": 2,
+      "phase": "execute",
+      "total": 87
+    },
+    {
+      "input": 115,
+      "output": 2,
+      "phase": "execute",
+      "total": 117
+    },
+    {
+      "input": 113,
+      "output": 2,
+      "phase": "execute",
+      "total": 115
+    },
+    {
+      "input": 139,
+      "output": 2,
+      "phase": "execute",
+      "total": 141
+    },
+    {
+      "input": 123,
+      "output": 2,
+      "phase": "execute",
+      "total": 125
+    },
+    {
+      "input": 86,
+      "output": 2,
+      "phase": "execute",
+      "total": 88
+    },
+    {
+      "input": 84,
+      "output": 2,
+      "phase": "execute",
+      "total": 86
+    },
+    {
+      "input": 110,
+      "output": 2,
+      "phase": "execute",
+      "total": 112
+    },
+    {
+      "input": 94,
+      "output": 2,
+      "phase": "execute",
+      "total": 96
+    }
+  ],
+  "batch": [],
+  "events": {
+    "candidate": 3,
+    "usage": 24,
+    "sample": 23,
+    "measurement": 5,
+    "selection": 2,
+    "etch": 1
+  }
+}

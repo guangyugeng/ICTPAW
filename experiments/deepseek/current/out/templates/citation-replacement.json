@@ -1,0 +1,73 @@
+{
+  "name": "citation-replacement",
+  "title": "需求证据 · 多处引用合并",
+  "kind": "skill",
+  "base": {
+    "steps": [
+      "model"
+    ],
+    "prompt": "各行是同一个需求在不同证据中的编号。去重并以半角方括号包住唯一编号，只返回一行引用。例如遇到重复的 ABC-001 时输出 [ABC-001]，不要解释。"
+  },
+  "candidates": [
+    {
+      "steps": [
+        "unique",
+        "label"
+      ],
+      "prompt": "前置条件为同一编号的多行引用。去重后用半角方括号封装。"
+    }
+  ],
+  "training": [
+    {
+      "input": "SWE-082\nSWE-082\nSWE-082",
+      "expected": "[SWE-082]"
+    },
+    {
+      "input": "SWE-083\nSWE-083\nSWE-083",
+      "expected": "[SWE-083]"
+    },
+    {
+      "input": "SWE-084\nSWE-084\nSWE-084",
+      "expected": "[SWE-084]"
+    },
+    {
+      "input": "SWE-085\nSWE-085\nSWE-085",
+      "expected": "[SWE-085]"
+    },
+    {
+      "input": "SWE-045\nSWE-045\nSWE-045",
+      "expected": "[SWE-045]"
+    },
+    {
+      "input": "SWE-086\nSWE-086\nSWE-086",
+      "expected": "[SWE-086]"
+    }
+  ],
+  "holdout": [
+    {
+      "input": "SWE-087\nSWE-087\nSWE-087",
+      "expected": "[SWE-087]"
+    },
+    {
+      "input": "SWE-089\nSWE-089\nSWE-089",
+      "expected": "[SWE-089]"
+    },
+    {
+      "input": "SWE-090\nSWE-090\nSWE-090",
+      "expected": "[SWE-090]"
+    },
+    {
+      "input": "SWE-093\nSWE-093\nSWE-093",
+      "expected": "[SWE-093]"
+    },
+    {
+      "input": "SWE-094\nSWE-094\nSWE-094",
+      "expected": "[SWE-094]"
+    }
+  ],
+  "rounds": 1,
+  "proposal": "rules",
+  "etch_required": true,
+  "rule": "exact",
+  "budget": 20000
+}

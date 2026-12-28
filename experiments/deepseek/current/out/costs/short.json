@@ -1,0 +1,42 @@
+{
+  "series": [
+    {
+      "day": "2026-12-28",
+      "input": 3564,
+      "output": 44,
+      "live": 255,
+      "proposals": 0,
+      "total": 3608
+    }
+  ],
+  "assets": [
+    {
+      "id": "a2ad180dfea24b8987476e00946c57f2",
+      "name": "vote-v2",
+      "generation": 0,
+      "title": "决议跟踪 · 单一议案三阶段",
+      "cost": 1509,
+      "saved": 117,
+      "payback": 39,
+      "cases": 3,
+      "baseline": 309,
+      "candidate": 192,
+      "executions": 1,
+      "actual": 63
+    },
+    {
+      "id": "4ab7f41a82b24de08239df549f644aad",
+      "name": "policy-v2",
+      "generation": 0,
+      "title": "制度换版 · 完整判定条件复测",
+      "cost": 1844,
+      "saved": 252,
+      "payback": 44,
+      "cases": 6,
+      "baseline": 630,
+      "candidate": 378,
+      "executions": 3,
+      "actual": 192
+    }
+  ]
+}

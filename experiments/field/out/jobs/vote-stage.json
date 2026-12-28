@@ -1,0 +1,505 @@
+{
+  "label": "vote-stage",
+  "name": "vote-stage",
+  "kind": "prompt",
+  "id": "b54b8cce11804570b8a2caa6878a1022",
+  "state": "blocked",
+  "message": "",
+  "tokens": 2759,
+  "pins": {
+    "arsi": {
+      "digest": "aedb5b05960332d5f10281bdc4e7a30b8ae972e6a2fa15c4cec95f141916fc94",
+      "slot": "a1"
+    },
+    "etch": {
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095",
+      "slot": "e2"
+    },
+    "judge": {
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf",
+      "slot": "j2"
+    },
+    "paw": {
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772",
+      "slot": "q2"
+    },
+    "sop": {
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af",
+      "slot": "s2"
+    }
+  },
+  "model": {
+    "endpoint": "1bf13f9433bb9157702013c5f5bd7cc21f7801331dab9774a4ba738be262ff64",
+    "name": "qwen3-1.7b",
+    "revision": "Q8_0-b13731-no-thinking"
+  },
+  "result": {
+    "after": {
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 510,
+      "version": 0
+    },
+    "asset": {
+      "prompt": "请在决议办理台账中判定股东会阶段。只看已提供的当期文件，不要推测未来。董事会通过但仍须提交股东会的填 B，股东会通知列明议程的填 N，股东会决议明确表决通过的填 P。仅返回单个英文字母，不附加理由、空格、括号或其余信息。董事会同意不等于股东会批准。",
+      "steps": [
+        "model"
+      ]
+    },
+    "before": {
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 510,
+      "version": 0
+    },
+    "eligible": false,
+    "operations": 9,
+    "payback": null,
+    "percent": 0.0,
+    "reasons": [
+      "训练集未选出改进版本",
+      "留出集质量、Token 或步数未改善"
+    ],
+    "saved": 0,
+    "tokens": 2759,
+    "version": 0
+  },
+  "measurements": [
+    {
+      "version": 0,
+      "split": "training",
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 763,
+      "rows": [
+        {
+          "inputSHA256": "1114f55f891443226e563a3af603785b167feb5612e66b07c724df1ee3fba7e5",
+          "expected": "B",
+          "actual": "B",
+          "passed": true,
+          "reason": null,
+          "tokens": 125,
+          "trace": "4308ee5cadc950cf68fda07641e64c76355297a46c9608c305636c83c241c131"
+        },
+        {
+          "inputSHA256": "f7dd434b52e4eb814f43009daeeacb028f0e74b754ded204f66626174de93256",
+          "expected": "N",
+          "actual": "N",
+          "passed": true,
+          "reason": null,
+          "tokens": 126,
+          "trace": "cac74e0704f97e31cc11c499557d1df733162016df2a4522c432aa0ce486f115"
+        },
+        {
+          "inputSHA256": "9e68c532cc7f713b45e04c1955479ac13de53fc24defbc93a3f1ec9465f044fc",
+          "expected": "P",
+          "actual": "P",
+          "passed": true,
+          "reason": null,
+          "tokens": 129,
+          "trace": "5b8e14016fa8fc4b1d69fd9f51022589bc54df4cbfea7c7a862ea84f873b7b8b"
+        },
+        {
+          "inputSHA256": "26ef9bc47ed61480f73ad8616441f6ebd562be5cdf501a410761474164845119",
+          "expected": "B",
+          "actual": "B",
+          "passed": true,
+          "reason": null,
+          "tokens": 128,
+          "trace": "5a5f94bdbd9fc94740164a960364a6af6709541238e478a82aa5bd86cde78b83"
+        },
+        {
+          "inputSHA256": "1efcd56d413ba547a45d7d3336249085b9a848abd76dd31b7be21c44c9f32b2d",
+          "expected": "P",
+          "actual": "P",
+          "passed": true,
+          "reason": null,
+          "tokens": 126,
+          "trace": "cdf789fcf55d3a8d5f39dc44c7b8cfab4034841ebcd52c3012ab393a3dd39417"
+        },
+        {
+          "inputSHA256": "34725d71a122686e291a055f14a3b5de16278caaec078d5b906aad17c9fbc2c8",
+          "expected": "P",
+          "actual": "P",
+          "passed": true,
+          "reason": null,
+          "tokens": 129,
+          "trace": "f381390f2115ec87bf609948365aff1add11b03708cf3b79da605f60e40c33ff"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "training",
+      "score": 0.6666666666666666,
+      "steps": 1,
+      "tokens": 379,
+      "rows": [
+        {
+          "inputSHA256": "1114f55f891443226e563a3af603785b167feb5612e66b07c724df1ee3fba7e5",
+          "expected": "B",
+          "actual": "P",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 61,
+          "trace": "bb831b4a3b40860ef105b8a5afe820740e7fabf6ae470975f227a04bd021f7a8"
+        },
+        {
+          "inputSHA256": "f7dd434b52e4eb814f43009daeeacb028f0e74b754ded204f66626174de93256",
+          "expected": "N",
+          "actual": "N",
+          "passed": true,
+          "reason": null,
+          "tokens": 62,
+          "trace": "cac74e0704f97e31cc11c499557d1df733162016df2a4522c432aa0ce486f115"
+        },
+        {
+          "inputSHA256": "9e68c532cc7f713b45e04c1955479ac13de53fc24defbc93a3f1ec9465f044fc",
+          "expected": "P",
+          "actual": "P",
+          "passed": true,
+          "reason": null,
+          "tokens": 65,
+          "trace": "5b8e14016fa8fc4b1d69fd9f51022589bc54df4cbfea7c7a862ea84f873b7b8b"
+        },
+        {
+          "inputSHA256": "26ef9bc47ed61480f73ad8616441f6ebd562be5cdf501a410761474164845119",
+          "expected": "B",
+          "actual": "P",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 64,
+          "trace": "458c9c8aa3d4fd4fe76427eb4b6faff7a73cc6da69e9c2e0707c9a56a8fca3a8"
+        },
+        {
+          "inputSHA256": "1efcd56d413ba547a45d7d3336249085b9a848abd76dd31b7be21c44c9f32b2d",
+          "expected": "P",
+          "actual": "P",
+          "passed": true,
+          "reason": null,
+          "tokens": 62,
+          "trace": "cdf789fcf55d3a8d5f39dc44c7b8cfab4034841ebcd52c3012ab393a3dd39417"
+        },
+        {
+          "inputSHA256": "34725d71a122686e291a055f14a3b5de16278caaec078d5b906aad17c9fbc2c8",
+          "expected": "P",
+          "actual": "P",
+          "passed": true,
+          "reason": null,
+          "tokens": 65,
+          "trace": "f381390f2115ec87bf609948365aff1add11b03708cf3b79da605f60e40c33ff"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "split": "training",
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 763,
+      "rows": [
+        {
+          "inputSHA256": "1114f55f891443226e563a3af603785b167feb5612e66b07c724df1ee3fba7e5",
+          "expected": "B",
+          "actual": "B",
+          "passed": true,
+          "reason": null,
+          "tokens": 125,
+          "trace": "4308ee5cadc950cf68fda07641e64c76355297a46c9608c305636c83c241c131"
+        },
+        {
+          "inputSHA256": "f7dd434b52e4eb814f43009daeeacb028f0e74b754ded204f66626174de93256",
+          "expected": "N",
+          "actual": "N",
+          "passed": true,
+          "reason": null,
+          "tokens": 126,
+          "trace": "cac74e0704f97e31cc11c499557d1df733162016df2a4522c432aa0ce486f115"
+        },
+        {
+          "inputSHA256": "9e68c532cc7f713b45e04c1955479ac13de53fc24defbc93a3f1ec9465f044fc",
+          "expected": "P",
+          "actual": "P",
+          "passed": true,
+          "reason": null,
+          "tokens": 129,
+          "trace": "5b8e14016fa8fc4b1d69fd9f51022589bc54df4cbfea7c7a862ea84f873b7b8b"
+        },
+        {
+          "inputSHA256": "26ef9bc47ed61480f73ad8616441f6ebd562be5cdf501a410761474164845119",
+          "expected": "B",
+          "actual": "B",
+          "passed": true,
+          "reason": null,
+          "tokens": 128,
+          "trace": "5a5f94bdbd9fc94740164a960364a6af6709541238e478a82aa5bd86cde78b83"
+        },
+        {
+          "inputSHA256": "1efcd56d413ba547a45d7d3336249085b9a848abd76dd31b7be21c44c9f32b2d",
+          "expected": "P",
+          "actual": "P",
+          "passed": true,
+          "reason": null,
+          "tokens": 126,
+          "trace": "cdf789fcf55d3a8d5f39dc44c7b8cfab4034841ebcd52c3012ab393a3dd39417"
+        },
+        {
+          "inputSHA256": "34725d71a122686e291a055f14a3b5de16278caaec078d5b906aad17c9fbc2c8",
+          "expected": "P",
+          "actual": "P",
+          "passed": true,
+          "reason": null,
+          "tokens": 129,
+          "trace": "f381390f2115ec87bf609948365aff1add11b03708cf3b79da605f60e40c33ff"
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "split": "holdout",
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 510,
+      "rows": [
+        {
+          "inputSHA256": "dca877a4a87d10ab2035d8156bce6ef57f51e490bc45fa2d87c924d7b731a66c",
+          "expected": "B",
+          "actual": "B",
+          "passed": true,
+          "reason": null,
+          "tokens": 126,
+          "trace": "f07c330e95bad962c137911ee4ca77f4c31f7277cb687b6d54ad255c73d9e7f7"
+        },
+        {
+          "inputSHA256": "778da6bac6ee7fca9aad9e3dcb8b87395d4ac7507ccd0a7150c6dcfb627ad390",
+          "expected": "N",
+          "actual": "N",
+          "passed": true,
+          "reason": null,
+          "tokens": 125,
+          "trace": "bd9ce13ceebfaf7c4fc02cffacfb1c2c7f8179684906dac9b2ab6415a08aeda2"
+        },
+        {
+          "inputSHA256": "87b3002ddc881882db23536a73a637e0735033778d6c96a3e979eb2bc5bc9f01",
+          "expected": "P",
+          "actual": "P",
+          "passed": true,
+          "reason": null,
+          "tokens": 131,
+          "trace": "d05095465d3d634cf513eb37e5c8160ec59f5541d2dba29243b7ff0f5cbab7e5"
+        },
+        {
+          "inputSHA256": "b1fb71815a2c75d37c754b53c93291641523119563466190d9c13bc7366a5b6e",
+          "expected": "N",
+          "actual": "N",
+          "passed": true,
+          "reason": null,
+          "tokens": 128,
+          "trace": "e57e17352ee49734335db383e8a0459a8e5b490da3502f515b68d01abefa6081"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "asset": {
+        "prompt": "请在决议办理台账中判定股东会阶段。只看已提供的当期文件，不要推测未来。董事会通过但仍须提交股东会的填 B，股东会通知列明议程的填 N，股东会决议明确表决通过的填 P。仅返回单个英文字母，不附加理由、空格、括号或其余信息。董事会同意不等于股东会批准。",
+        "steps": [
+          "model"
+        ]
+      },
+      "parent": null,
+      "source": "baseline",
+      "version": 0
+    },
+    {
+      "asset": {
+        "prompt": "只答字母。董事会待提交B，股东会通知N，股东会决议通过P。",
+        "steps": [
+          "model"
+        ]
+      },
+      "parent": 0,
+      "source": "provided",
+      "version": 1
+    },
+    {
+      "asset": {
+        "prompt": "请在决议办理台账中判定股东会阶段。只看已提供的当期文件，不要推测未来。董事会通过但仍须提交股东会的填 B，股东会通知列明议程的填 N，股东会决议明确表决通过的填 P。仅返回单个英文字母，不附加理由、空格、括号或其余信息。董事会同意不等于股东会批准。",
+        "steps": [
+          "model"
+        ]
+      },
+      "parent": 0,
+      "source": "model",
+      "version": 2
+    }
+  ],
+  "selected": [
+    {
+      "previous": 0,
+      "selected": 0,
+      "trial": 1
+    },
+    {
+      "previous": 0,
+      "selected": 0,
+      "trial": 2
+    }
+  ],
+  "etch": [
+    {
+      "reason": "至少需 5 条训练成功记录及 2 个动作",
+      "status": "insufficient"
+    }
+  ],
+  "usage": [
+    {
+      "input": 123,
+      "output": 2,
+      "phase": "execute",
+      "total": 125
+    },
+    {
+      "input": 124,
+      "output": 2,
+      "phase": "execute",
+      "total": 126
+    },
+    {
+      "input": 127,
+      "output": 2,
+      "phase": "execute",
+      "total": 129
+    },
+    {
+      "input": 126,
+      "output": 2,
+      "phase": "execute",
+      "total": 128
+    },
+    {
+      "input": 124,
+      "output": 2,
+      "phase": "execute",
+      "total": 126
+    },
+    {
+      "input": 127,
+      "output": 2,
+      "phase": "execute",
+      "total": 129
+    },
+    {
+      "input": 59,
+      "output": 2,
+      "phase": "execute",
+      "total": 61
+    },
+    {
+      "input": 60,
+      "output": 2,
+      "phase": "execute",
+      "total": 62
+    },
+    {
+      "input": 63,
+      "output": 2,
+      "phase": "execute",
+      "total": 65
+    },
+    {
+      "input": 62,
+      "output": 2,
+      "phase": "execute",
+      "total": 64
+    },
+    {
+      "input": 60,
+      "output": 2,
+      "phase": "execute",
+      "total": 62
+    },
+    {
+      "input": 63,
+      "output": 2,
+      "phase": "execute",
+      "total": 65
+    },
+    {
+      "input": 259,
+      "output": 85,
+      "phase": "propose",
+      "total": 344
+    },
+    {
+      "input": 123,
+      "output": 2,
+      "phase": "execute",
+      "total": 125
+    },
+    {
+      "input": 124,
+      "output": 2,
+      "phase": "execute",
+      "total": 126
+    },
+    {
+      "input": 127,
+      "output": 2,
+      "phase": "execute",
+      "total": 129
+    },
+    {
+      "input": 126,
+      "output": 2,
+      "phase": "execute",
+      "total": 128
+    },
+    {
+      "input": 124,
+      "output": 2,
+      "phase": "execute",
+      "total": 126
+    },
+    {
+      "input": 127,
+      "output": 2,
+      "phase": "execute",
+      "total": 129
+    },
+    {
+      "input": 124,
+      "output": 2,
+      "phase": "execute",
+      "total": 126
+    },
+    {
+      "input": 123,
+      "output": 2,
+      "phase": "execute",
+      "total": 125
+    },
+    {
+      "input": 129,
+      "output": 2,
+      "phase": "execute",
+      "total": 131
+    },
+    {
+      "input": 126,
+      "output": 2,
+      "phase": "execute",
+      "total": 128
+    }
+  ],
+  "batch": [],
+  "events": {
+    "candidate": 3,
+    "usage": 23,
+    "sample": 22,
+    "measurement": 4,
+    "selection": 2,
+    "etch": 1
+  }
+}

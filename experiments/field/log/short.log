@@ -1,0 +1,5 @@
+START policy-v2
+policy-v2 blocked  1754 {'score': 1.0, 'steps': 1, 'tokens': 747, 'version': 0} {'score': 1.0, 'steps': 1, 'tokens': 747, 'version': 0} ['训练集未选出改进版本', '留出集质量、Token 或步数未改善']
+START vote-v2
+vote-v2 review  1836 {'score': 1.0, 'steps': 1, 'tokens': 380, 'version': 0} {'score': 1.0, 'steps': 1, 'tokens': 230, 'version': 1} []
+TRIAL vote-v2 0 True 76

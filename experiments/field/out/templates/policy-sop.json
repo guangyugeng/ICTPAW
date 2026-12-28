@@ -1,0 +1,61 @@
+{
+  "name": "policy-sop",
+  "title": "制度版本 · 证据去重排序",
+  "kind": "sop",
+  "base": {
+    "steps": [
+      "trim",
+      "unique",
+      "sort"
+    ],
+    "prompt": "对含有来源或日期的业务记录按完整行去重，排序后交付核对。"
+  },
+  "training": [
+    {
+      "input": "013|PAGE|009\n013|PAGE|008\n013|NEW|第二十七条\n013|OLD|无\n013|PAGE|009",
+      "expected": "013|NEW|第二十七条\n013|OLD|无\n013|PAGE|008\n013|PAGE|009"
+    },
+    {
+      "input": "069|PAGE|040\n069|PAGE|039\n069|NEW|无\n069|OLD|第一百一十一条\n069|PAGE|040",
+      "expected": "069|NEW|无\n069|OLD|第一百一十一条\n069|PAGE|039\n069|PAGE|040"
+    },
+    {
+      "input": "021|PAGE|012\n021|NEW|第三十七条\n021|OLD|第三十四条\n021|PAGE|012",
+      "expected": "021|NEW|第三十七条\n021|OLD|第三十四条\n021|PAGE|012"
+    },
+    {
+      "input": "002|PAGE|005\n002|PAGE|004\n002|NEW|第四条\n002|OLD|第四条\n002|PAGE|005",
+      "expected": "002|NEW|第四条\n002|OLD|第四条\n002|PAGE|004\n002|PAGE|005"
+    },
+    {
+      "input": "057|PAGE|033\n057|NEW|第九十二条\n057|OLD|无\n057|PAGE|033",
+      "expected": "057|NEW|第九十二条\n057|OLD|无\n057|PAGE|033"
+    },
+    {
+      "input": "155|PAGE|073\n155|NEW|第二百二十三条\n155|OLD|第二百一十八条\n155|PAGE|073",
+      "expected": "155|NEW|第二百二十三条\n155|OLD|第二百一十八条\n155|PAGE|073"
+    }
+  ],
+  "holdout": [
+    {
+      "input": "094|PAGE|049\n094|PAGE|048\n094|NEW|无\n094|OLD|第一百三十四条\n094|PAGE|049",
+      "expected": "094|NEW|无\n094|OLD|第一百三十四条\n094|PAGE|048\n094|PAGE|049"
+    },
+    {
+      "input": "076|PAGE|043\n076|NEW|第一百二十七条\n076|OLD|无\n076|PAGE|043",
+      "expected": "076|NEW|第一百二十七条\n076|OLD|无\n076|PAGE|043"
+    },
+    {
+      "input": "134|PAGE|066\n134|NEW|第一百八十九条\n134|OLD|无\n134|PAGE|066",
+      "expected": "134|NEW|第一百八十九条\n134|OLD|无\n134|PAGE|066"
+    },
+    {
+      "input": "156|PAGE|073\n156|NEW|第二百二十四条\n156|OLD|第二百一十九条\n156|PAGE|073",
+      "expected": "156|NEW|第二百二十四条\n156|OLD|第二百一十九条\n156|PAGE|073"
+    }
+  ],
+  "rounds": 2,
+  "proposal": "rules",
+  "etch_required": true,
+  "rule": "exact"
+}

@@ -1,0 +1,49 @@
+{
+  "selfApprovalDenied": true,
+  "independentTestAccount": true,
+  "exported": true,
+  "runs": [
+    {
+      "id": "b304ebdc7fdd4d01ac2e36c99f35e17b",
+      "source": "51e160caa4e14acbb0aadd8972d904d9",
+      "sha": "125118f2c540fc44de6d8d791ea2010f529c4603faa06c7e07a72e1af16fa19e",
+      "expected": "2.05|2025-10-30|待股东会\n2.05|2025-11-13|已列入议程",
+      "actual": "2.05|2025-10-30|待股东会\n2.05|2025-11-13|已列入议程",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "ad13cb4b16204c5fa2e60ef3e1a89326",
+      "source": "51e160caa4e14acbb0aadd8972d904d9",
+      "sha": "d2ee5ba64f22467e79bd0e38270744eb2442d89310f07cbcf035743b0ff2a428",
+      "expected": "2.05|2025-10-30|待股东会\n2.05|2025-11-13|已列入议程\n2.05|2025-12-05|股东会已通过",
+      "actual": "2.05|2025-10-30|待股东会\n2.05|2025-11-13|已列入议程\n2.05|2025-12-05|股东会已通过",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "201c4bb2b6e24bb199a283e17b962f9e",
+      "source": "51e160caa4e14acbb0aadd8972d904d9",
+      "sha": "3e9e7afe55eac87fb99649aa38ecd29ba61183dafca328a692b0de6d3cad6fb4",
+      "expected": "2.06|2025-10-30|待股东会\n2.06|2025-11-13|已列入议程",
+      "actual": "2.06|2025-10-30|待股东会\n2.06|2025-11-13|已列入议程",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "c1eb560658284ac48860d900396e2b82",
+      "source": "51e160caa4e14acbb0aadd8972d904d9",
+      "sha": "02208022e041841e153868fc66d00ac2cb7fa5a8bc32b5b4f8b9b3d601e16799",
+      "expected": "2.06|2025-10-30|待股东会\n2.06|2025-11-13|已列入议程\n2.06|2025-12-05|股东会已通过",
+      "actual": "2.06|2025-10-30|待股东会\n2.06|2025-11-13|已列入议程\n2.06|2025-12-05|股东会已通过",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    }
+  ],
+  "rollback": true,
+  "withdrawnBlocked": true
+}

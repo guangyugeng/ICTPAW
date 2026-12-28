@@ -1,0 +1,8 @@
+START policy-v2
+policy-v2 review  1844 {'score': 1.0, 'steps': 1, 'tokens': 630, 'version': 0} {'score': 1.0, 'steps': 1, 'tokens': 378, 'version': 1} []
+TRIAL policy-v2 0 True 61
+TRIAL policy-v2 1 True 61
+TRIAL policy-v2 2 True 70
+START vote-v2
+vote-v2 review  1509 {'score': 1.0, 'steps': 1, 'tokens': 309, 'version': 0} {'score': 1.0, 'steps': 1, 'tokens': 192, 'version': 1} []
+TRIAL vote-v2 0 True 63

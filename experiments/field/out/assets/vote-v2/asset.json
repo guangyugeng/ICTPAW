@@ -1,0 +1,39 @@
+{
+  "schema": "hub.asset/1",
+  "name": "vote-v2",
+  "kind": "prompt",
+  "asset": {
+    "prompt": "按文件分类，只输出 B、N 或 P。董事会决议待股东会审议为 B。股东会通知为 N。股东会决议通过为 P。",
+    "steps": [
+      "model"
+    ]
+  },
+  "pins": {
+    "arsi": {
+      "digest": "aedb5b05960332d5f10281bdc4e7a30b8ae972e6a2fa15c4cec95f141916fc94",
+      "slot": "a1"
+    },
+    "etch": {
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095",
+      "slot": "e2"
+    },
+    "judge": {
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf",
+      "slot": "j2"
+    },
+    "paw": {
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772",
+      "slot": "q2"
+    },
+    "sop": {
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af",
+      "slot": "s2"
+    }
+  },
+  "model": {
+    "endpoint": "3d51ff9b42fd7aa706ca043854474088405a07ce10d6ebe4cc6a444d47c2a77e",
+    "name": "qwen3-1.7b",
+    "revision": "Q8_0-b13731-no-thinking"
+  },
+  "source": "42687dc5ac514045b8dae8089886905a"
+}

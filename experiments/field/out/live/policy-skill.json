@@ -1,0 +1,49 @@
+{
+  "selfApprovalDenied": true,
+  "independentTestAccount": true,
+  "exported": true,
+  "runs": [
+    {
+      "id": "b4292708662a4350a571e49295a19783",
+      "source": "5cfe54fa3c8c4970a42580b23c5465d4",
+      "sha": "911b8c24ca7534c21fd4b9921454e66c912004170ff38884529b30de6b55bbdc",
+      "expected": "[{\"id\":14,\"old\":\"无\",\"new\":\"第二十八条\",\"action\":\"新增\",\"pages\":[9]}]",
+      "actual": "[{\"id\":14,\"old\":\"无\",\"new\":\"第二十八条\",\"action\":\"新增\",\"pages\":[9]}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "654cf7de468d42b484d99bed3660fa67",
+      "source": "5cfe54fa3c8c4970a42580b23c5465d4",
+      "sha": "e2ddbc31274e282533845c13f3bc8546782065d10204e6597c38704707d92096",
+      "expected": "[{\"id\":75,\"old\":\"无\",\"new\":\"第一百二十六条\",\"action\":\"新增\",\"pages\":[41,42,43]}]",
+      "actual": "[{\"id\":75,\"old\":\"无\",\"new\":\"第一百二十六条\",\"action\":\"新增\",\"pages\":[41,42,43]}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "540d4886cb474ec684ed82620f0b2ea9",
+      "source": "5cfe54fa3c8c4970a42580b23c5465d4",
+      "sha": "c32d9cdb5c1cfebdb16fe931709a52623b0f96cb24d03c7d44dfa46306d38a96",
+      "expected": "[{\"id\":99,\"old\":\"第一百三十九条\",\"new\":\"无\",\"action\":\"删除\",\"pages\":[50,51]}]",
+      "actual": "[{\"id\":99,\"old\":\"第一百三十九条\",\"new\":\"无\",\"action\":\"删除\",\"pages\":[50,51]}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "e93701ed0616464886f4f42ba037ab90",
+      "source": "5cfe54fa3c8c4970a42580b23c5465d4",
+      "sha": "56bb69c93ca015ead6e3c28f99ef0908f98dbc76a5eaa1f2b1a8b5dfcb7e41a0",
+      "expected": "[{\"id\":105,\"old\":\"第一百四十五条\",\"new\":\"无\",\"action\":\"删除\",\"pages\":[51,52]}]",
+      "actual": "[{\"id\":105,\"old\":\"第一百四十五条\",\"new\":\"无\",\"action\":\"删除\",\"pages\":[51,52]}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    }
+  ],
+  "rollback": true,
+  "withdrawnBlocked": true
+}

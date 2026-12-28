@@ -1,0 +1,50 @@
+[
+  {
+    "id": "nasa",
+    "pages": 89,
+    "sha256": "1a5b7f9b0b0141e88374adf7a21a4d6ced0b29c221ca89a0a514f495d6532802",
+    "url": "https://nodis3.gsfc.nasa.gov/npg_img/N_PR_7150_002D_/N_PR_7150_002D_.pdf"
+  },
+  {
+    "id": "guide",
+    "pages": 343,
+    "sha256": "6ee378a406f36720c809a265c12c92d614ed4fcd97b08551af5e03f67577897b",
+    "url": "https://ntrs.nasa.gov/api/citations/20240007096/downloads/Public_ISWE%20for_RevD_Public.pdf"
+  },
+  {
+    "id": "change",
+    "pages": 73,
+    "sha256": "d22bf28b8ed6ab51800af3a3b409583f1d701cc382038f9a6a5ea735379bb9a0",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-10-31/1224776154.PDF"
+  },
+  {
+    "id": "board",
+    "pages": 4,
+    "sha256": "a2c5a6d8cdd829944c5d1d5209e11985acd60fec9e8660c75e6e89b6e08031c0",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-10-31/1224776129.PDF"
+  },
+  {
+    "id": "notice",
+    "pages": 8,
+    "sha256": "2c1e0ec8f38f66f9fafe3a2055fba92dcc89186bc848178e1b49b72faff993c8",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-11-13/1224801089.PDF"
+  },
+  {
+    "id": "vote",
+    "pages": 4,
+    "sha256": "8a27f576800d6b5024dec9ee26c7aaa2126de61eee976a7628320a63265c9393",
+    "url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2025/2025-12/2025-12-06/11675929.PDF"
+  },
+  {
+    "id": "hk",
+    "pages": 3,
+    "sha256": "d994753a4dcb96ca7e80734aa9e40b7bbe242b040219fb228373f550bd6bd2e9",
+    "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/1205/2025120501591.pdf"
+  },
+  {
+    "id": "policy",
+    "pages": 9,
+    "sha256": "0a36a41473ba7c169064f4eee58663647c96f03a5e6a86c3fdac44c1cea729d1",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-10-31/1224776150.PDF"
+  }
+]

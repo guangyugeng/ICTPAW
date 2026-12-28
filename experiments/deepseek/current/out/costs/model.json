@@ -1,0 +1,42 @@
+{
+  "series": [
+    {
+      "day": "2026-12-28",
+      "input": 6166,
+      "output": 187,
+      "live": 289,
+      "proposals": 622,
+      "total": 6353
+    }
+  ],
+  "assets": [
+    {
+      "id": "40c00863f4e24e419c5fd4bd21c6abb2",
+      "name": "vote-stage",
+      "generation": 0,
+      "title": "会议决议 · 区分提交、列会和通过",
+      "cost": 2027,
+      "saved": 216,
+      "payback": 38,
+      "cases": 4,
+      "baseline": 413,
+      "candidate": 197,
+      "executions": 2,
+      "actual": 97
+    },
+    {
+      "id": "dc7d8ce9789d46ccb119f757f9ca8ad6",
+      "name": "policy-change",
+      "generation": 0,
+      "title": "制度换版 · 识别条款增删和修订",
+      "cost": 2407,
+      "saved": 28,
+      "payback": 344,
+      "cases": 4,
+      "baseline": 437,
+      "candidate": 409,
+      "executions": 2,
+      "actual": 192
+    }
+  ]
+}

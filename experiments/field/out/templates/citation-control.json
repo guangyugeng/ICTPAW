@@ -1,0 +1,73 @@
+{
+  "name": "citation-control",
+  "title": "需求证据 · 多处引用合并",
+  "kind": "skill",
+  "base": {
+    "steps": [
+      "model"
+    ],
+    "prompt": "下列各行均为同一个需求编号。请复制第一行，外面加半角方括号。只输出括号和编号。"
+  },
+  "candidates": [
+    {
+      "steps": [
+        "unique",
+        "label"
+      ],
+      "prompt": "前置条件为同一编号的多行引用。去重后用半角方括号封装。"
+    }
+  ],
+  "training": [
+    {
+      "input": "SWE-055\nSWE-055\nSWE-055",
+      "expected": "[SWE-055]"
+    },
+    {
+      "input": "SWE-057\nSWE-057\nSWE-057\nSWE-057",
+      "expected": "[SWE-057]"
+    },
+    {
+      "input": "SWE-143\nSWE-143\nSWE-143",
+      "expected": "[SWE-143]"
+    },
+    {
+      "input": "SWE-058\nSWE-058\nSWE-058\nSWE-058",
+      "expected": "[SWE-058]"
+    },
+    {
+      "input": "SWE-060\nSWE-060\nSWE-060",
+      "expected": "[SWE-060]"
+    },
+    {
+      "input": "SWE-061\nSWE-061\nSWE-061",
+      "expected": "[SWE-061]"
+    }
+  ],
+  "holdout": [
+    {
+      "input": "SWE-135\nSWE-135\nSWE-135",
+      "expected": "[SWE-135]"
+    },
+    {
+      "input": "SWE-062\nSWE-062\nSWE-062",
+      "expected": "[SWE-062]"
+    },
+    {
+      "input": "SWE-186\nSWE-186\nSWE-186",
+      "expected": "[SWE-186]"
+    },
+    {
+      "input": "SWE-063\nSWE-063\nSWE-063",
+      "expected": "[SWE-063]"
+    },
+    {
+      "input": "SWE-136\nSWE-136\nSWE-136",
+      "expected": "[SWE-136]"
+    }
+  ],
+  "rounds": 1,
+  "proposal": "rules",
+  "etch_required": true,
+  "rule": "exact",
+  "budget": 20000
+}

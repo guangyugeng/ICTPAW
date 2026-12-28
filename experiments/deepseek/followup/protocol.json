@@ -1,0 +1,72 @@
+[
+  {
+    "id": "G08",
+    "group": "需求管理",
+    "doc": "guide",
+    "span": [
+      292,
+      343
+    ],
+    "title": "采购与案例培训索引",
+    "question": "按顺序给出下列标题首次出现的页码，标题为 Software Publisher Audits、Data Rights Questions、Electronic Access Requirements、Intelsat 6、Ariane 5 Explosion、Software error doomed Japanese Hitomi spacecraft 的页码。以【P】标记为准。\n返回六个纯数字页码，省略字母 P 和括号。",
+    "gold": [
+      "295",
+      "304",
+      "307",
+      "319",
+      "322",
+      "331"
+    ],
+    "kind": "text",
+    "fullHash": "ba1b119745a898d8eb6de8cdfe8a0bd39b2ddb1d263d38c3e95f9594523eb3e7",
+    "selectedHash": "dd1ad3763f10e394197bf3f6701608f638752fa025baf30f78385a9e6e2586fb"
+  },
+  {
+    "id": "P14",
+    "group": "制度换版",
+    "doc": "policy",
+    "span": [
+      1,
+      9
+    ],
+    "title": "制度时限与生效条款",
+    "question": "只给阿拉伯数字。按顺序填到位后协议签署时限（月）、专户支取累计区间（月）、支取比例通知阈值（百分数）、自筹支付后置换时限（月）、单次补充流动资金最长期（月）、现金管理产品最长期（月）、投资计划调整的预期差异阈值（百分数）、规定制度生效的条号。\n八个答案均只填阿拉伯数字，条号也转换成纯数字，省略第和条。",
+    "gold": [
+      "1",
+      "12",
+      "20",
+      "6",
+      "12",
+      "12",
+      "30",
+      "39"
+    ],
+    "kind": "text",
+    "fullHash": "baf13af0900c654f38803a57222f2d5ef31102c477ff82ac871777c5ba735df0",
+    "selectedHash": "72280312af247e6829b2fedeeb9b3539d017d19adc9f9fb1154fd2dbb659fdd6"
+  },
+  {
+    "id": "M04",
+    "group": "会议跟踪",
+    "doc": "hk",
+    "span": [
+      1,
+      3
+    ],
+    "title": "跨市场表决证据",
+    "question": "按 (1) 到 (7) 顺序，依次给出每个议案的赞成股数（For），数字不要用千分位，再给出每项的共同总票数一次。共八项。\n输出扁平数组，长度严格为 8。位置 1 到 7 每格只取该行 For 栏，位置 8 才取 Total 栏的值一次。禁止交替填写。",
+    "gold": [
+      "4712756957",
+      "3766159662",
+      "3977263179",
+      "3984891181",
+      "3984797930",
+      "3984854400",
+      "3984662829",
+      "4954224066"
+    ],
+    "kind": "text",
+    "fullHash": "64b47ead50d3e4fa7a5d02d326470de45ed3ad0b09fa99b4c118ea50eda3e837",
+    "selectedHash": "5978cf9aec5150daa5cda866e91d409990baf59db9b88b23a68b35bd727a261b"
+  }
+]

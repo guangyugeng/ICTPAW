@@ -1,0 +1,49 @@
+{
+  "selfApprovalDenied": true,
+  "independentTestAccount": true,
+  "exported": true,
+  "runs": [
+    {
+      "id": "4da9d589f2ce49e3be4a88300627b204",
+      "source": "ec1e3ed126134c88bbb69129964499aa",
+      "sha": "18965983a7fab4bdf56ecfeecd6598d5bf2640c5e9b72419da02146845f1d0a8",
+      "expected": "014|NEW|第二十八条\n014|OLD|无\n014|PAGE|009",
+      "actual": "014|NEW|第二十八条\n014|OLD|无\n014|PAGE|009",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "e0f676ef1a86403ca6324818d155a4b2",
+      "source": "ec1e3ed126134c88bbb69129964499aa",
+      "sha": "986139ffb75e222b1ac44c3aa5c5c5864eb598e4612ea7e16cfe2c8aa42aa551",
+      "expected": "075|NEW|第一百二十六条\n075|OLD|无\n075|PAGE|041\n075|PAGE|042\n075|PAGE|043",
+      "actual": "075|NEW|第一百二十六条\n075|OLD|无\n075|PAGE|041\n075|PAGE|042\n075|PAGE|043",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "77e2ffc6b2734b8c9943f281ad678c11",
+      "source": "ec1e3ed126134c88bbb69129964499aa",
+      "sha": "0950c2d86c1f92db4abbeb77afd576a89685ec919b5344087e9144c23db4ec2f",
+      "expected": "099|NEW|无\n099|OLD|第一百三十九条\n099|PAGE|050\n099|PAGE|051",
+      "actual": "099|NEW|无\n099|OLD|第一百三十九条\n099|PAGE|050\n099|PAGE|051",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "c57fc7cb7ee24ebca0a6394accb68b76",
+      "source": "ec1e3ed126134c88bbb69129964499aa",
+      "sha": "28794d0b52d0638dc971c443d328016b811c4bf2f5e786ad7286d497ee64cfb6",
+      "expected": "105|NEW|无\n105|OLD|第一百四十五条\n105|PAGE|051\n105|PAGE|052",
+      "actual": "105|NEW|无\n105|OLD|第一百四十五条\n105|PAGE|051\n105|PAGE|052",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    }
+  ],
+  "rollback": true,
+  "withdrawnBlocked": true
+}

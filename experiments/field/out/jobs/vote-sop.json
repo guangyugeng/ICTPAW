@@ -1,0 +1,529 @@
+{
+  "label": "vote-sop",
+  "name": "vote-sop",
+  "kind": "sop",
+  "id": "74a50af0dfc44e6a9afc0c1ef725de2f",
+  "state": "review",
+  "message": "",
+  "tokens": 0,
+  "pins": {
+    "arsi": {
+      "digest": "aedb5b05960332d5f10281bdc4e7a30b8ae972e6a2fa15c4cec95f141916fc94",
+      "slot": "a1"
+    },
+    "etch": {
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095",
+      "slot": "e2"
+    },
+    "judge": {
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf",
+      "slot": "j2"
+    },
+    "paw": {
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772",
+      "slot": "q2"
+    },
+    "sop": {
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af",
+      "slot": "s2"
+    }
+  },
+  "model": null,
+  "result": {
+    "after": {
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "asset": {
+      "prompt": "对含有来源或日期的业务记录按完整行去重，排序后交付核对。",
+      "steps": [
+        "unique",
+        "sort"
+      ]
+    },
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "eligible": true,
+    "operations": 9,
+    "payback": null,
+    "percent": null,
+    "reasons": [],
+    "saved": 0,
+    "tokens": 0,
+    "version": 1
+  },
+  "measurements": [
+    {
+      "version": 0,
+      "split": "training",
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "a379ed0cf57ef5107feb8a5ee5b90730f455f20421d7949ed3a7f3599a1d43df",
+          "expected": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程",
+          "actual": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "b21420d7c1f0d3a9cfc93266855a72253341cb865076379f2ae79caaff237e38"
+        },
+        {
+          "inputSHA256": "4fa463244849269605f89d5885d7215291e7f2e51a39b40e96e8aea41d858ef4",
+          "expected": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程\n1.00|2025-12-05|股东会已通过",
+          "actual": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程\n1.00|2025-12-05|股东会已通过",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "78242e957ab7a238b10053aa4af0f28901a37bd2d5f2ac0944a9691c16cc7ee7"
+        },
+        {
+          "inputSHA256": "b571564bd7decfa08b30662dcff2fb22eede2fe6f117a0b2d4a9e3b754c1959c",
+          "expected": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程",
+          "actual": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "bb128962d948fc7dcb7bf83dab63fa3e7d71578a01d3cdbfd6bf8d80c7e6bb0e"
+        },
+        {
+          "inputSHA256": "a900286510189fbbd6eb6cc198ba81c3c83c7199ba471c9659dcc45533040aad",
+          "expected": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程\n2.01|2025-12-05|股东会已通过",
+          "actual": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程\n2.01|2025-12-05|股东会已通过",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "c40c9bcd1d09db2a0eac1a7bf42fbede2672b03474cb42b1aa5a5a014afeb33b"
+        },
+        {
+          "inputSHA256": "c5d4f4ee63a4fad6d03cb2627d6276f926cd384cc6c7d7a68d6931c28a098633",
+          "expected": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程",
+          "actual": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "33d7f9c43344a0364a212f47234517926ef46dfe807e650f3ee0a578ac37535a"
+        },
+        {
+          "inputSHA256": "38efdd66b86e59219f5da7d3fcb36ec335ad231df4c26177b41ee9b4004edbda",
+          "expected": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程\n2.02|2025-12-05|股东会已通过",
+          "actual": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程\n2.02|2025-12-05|股东会已通过",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "cc98def5906b6cb62c5861a63b37102d259293d120763fea9f13f88e59287a19"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "training",
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "a379ed0cf57ef5107feb8a5ee5b90730f455f20421d7949ed3a7f3599a1d43df",
+          "expected": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程",
+          "actual": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "51b42fd832a36a7daf285a44fb11a2da87f1348239ba7b7d8a35b987007d5729"
+        },
+        {
+          "inputSHA256": "4fa463244849269605f89d5885d7215291e7f2e51a39b40e96e8aea41d858ef4",
+          "expected": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程\n1.00|2025-12-05|股东会已通过",
+          "actual": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程\n1.00|2025-12-05|股东会已通过",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "bee586724342f46247ebf56f9e8b40ad0bf91d3e2990a5933b6b6d104963677e"
+        },
+        {
+          "inputSHA256": "b571564bd7decfa08b30662dcff2fb22eede2fe6f117a0b2d4a9e3b754c1959c",
+          "expected": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程",
+          "actual": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "bf8498203f47ad2a07ef6b90dd05352f9522954d32a3621cf9190c1e312e5923"
+        },
+        {
+          "inputSHA256": "a900286510189fbbd6eb6cc198ba81c3c83c7199ba471c9659dcc45533040aad",
+          "expected": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程\n2.01|2025-12-05|股东会已通过",
+          "actual": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程\n2.01|2025-12-05|股东会已通过",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "42a65c961236cd349847d1487c1be75e6a7c4cbf3efc30e88758f3b1f4d0f3e0"
+        },
+        {
+          "inputSHA256": "c5d4f4ee63a4fad6d03cb2627d6276f926cd384cc6c7d7a68d6931c28a098633",
+          "expected": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程",
+          "actual": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "e912650f750161344efd4a68fa4a514fadd58e0592eced3c73bc0eb7186f8475"
+        },
+        {
+          "inputSHA256": "38efdd66b86e59219f5da7d3fcb36ec335ad231df4c26177b41ee9b4004edbda",
+          "expected": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程\n2.02|2025-12-05|股东会已通过",
+          "actual": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程\n2.02|2025-12-05|股东会已通过",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "0fb479c230356394532e4aa996208bca389cefab370e64a0fdf7faebf2da4367"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "split": "training",
+      "score": 0.0,
+      "steps": 1,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "a379ed0cf57ef5107feb8a5ee5b90730f455f20421d7949ed3a7f3599a1d43df",
+          "expected": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程",
+          "actual": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程\n1.00|2025-11-13|已列入议程",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "adc3406431130f5388338aa842aa652823a06c321e74de42b334db2895730b99"
+        },
+        {
+          "inputSHA256": "4fa463244849269605f89d5885d7215291e7f2e51a39b40e96e8aea41d858ef4",
+          "expected": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程\n1.00|2025-12-05|股东会已通过",
+          "actual": "1.00|2025-10-30|待股东会\n1.00|2025-11-13|已列入议程\n1.00|2025-12-05|股东会已通过\n1.00|2025-12-05|股东会已通过",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "53f9d75231060aa2c82e0365f96b2c427da84952aa78a8c28dd91db80b6dda01"
+        },
+        {
+          "inputSHA256": "b571564bd7decfa08b30662dcff2fb22eede2fe6f117a0b2d4a9e3b754c1959c",
+          "expected": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程",
+          "actual": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程\n2.01|2025-11-13|已列入议程",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "33862d53013edb49b5cd390dc3f10abe3d04d741d1871daa777a5479dad44ef5"
+        },
+        {
+          "inputSHA256": "a900286510189fbbd6eb6cc198ba81c3c83c7199ba471c9659dcc45533040aad",
+          "expected": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程\n2.01|2025-12-05|股东会已通过",
+          "actual": "2.01|2025-10-30|待股东会\n2.01|2025-11-13|已列入议程\n2.01|2025-12-05|股东会已通过\n2.01|2025-12-05|股东会已通过",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "ffcc3fe49151deb79e1db38f1ea6b5042211109b11f47e3a9b8e008207f810c7"
+        },
+        {
+          "inputSHA256": "c5d4f4ee63a4fad6d03cb2627d6276f926cd384cc6c7d7a68d6931c28a098633",
+          "expected": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程",
+          "actual": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程\n2.02|2025-11-13|已列入议程",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "3ea1d22fbfbc875024f972ea36b3f261a991d40ce43ae60f35720ae073142f95"
+        },
+        {
+          "inputSHA256": "38efdd66b86e59219f5da7d3fcb36ec335ad231df4c26177b41ee9b4004edbda",
+          "expected": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程\n2.02|2025-12-05|股东会已通过",
+          "actual": "2.02|2025-10-30|待股东会\n2.02|2025-11-13|已列入议程\n2.02|2025-12-05|股东会已通过\n2.02|2025-12-05|股东会已通过",
+          "passed": false,
+          "reason": "冗余内容",
+          "tokens": 0,
+          "trace": "4a6cb98552d17d24f6cdcfe76cd15c68ba4e924cbe00521c3931bdcbee17ff2d"
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "split": "holdout",
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "73d4ce4e1eceda3acbe88ca7d2398a747fcfc91490ecbfa742d67df3ce0e2f69",
+          "expected": "2.03|2025-10-30|待股东会\n2.03|2025-11-13|已列入议程",
+          "actual": "2.03|2025-10-30|待股东会\n2.03|2025-11-13|已列入议程",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "942e8598c48929192766dcc9a6ade5eaeb93b516899cf418efafac9dbfd94227"
+        },
+        {
+          "inputSHA256": "9983be9f1a0d73da3fcc4616c6dd87f7772af8d9e6c4d166ba7b5d4bb2202a3e",
+          "expected": "2.03|2025-10-30|待股东会\n2.03|2025-11-13|已列入议程\n2.03|2025-12-05|股东会已通过",
+          "actual": "2.03|2025-10-30|待股东会\n2.03|2025-11-13|已列入议程\n2.03|2025-12-05|股东会已通过",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "f8a20c3c9c6cb0fb3a520082209b96c89bf9a335d96e0eac013a269c9b800bdd"
+        },
+        {
+          "inputSHA256": "f0ad11aef571bf6817e8bbb6ced9451004397ac98edf8d69d3a95cd38c6b844d",
+          "expected": "2.04|2025-10-30|待股东会\n2.04|2025-11-13|已列入议程",
+          "actual": "2.04|2025-10-30|待股东会\n2.04|2025-11-13|已列入议程",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "dedb85d78fc60f4b5ff8758d9c8446afca90aea2d082489b6251bfd9b51dbb1f"
+        },
+        {
+          "inputSHA256": "c58003dd7797b2c5888f9325eb90c0a74245aac67858570062f52c89a04fb2ec",
+          "expected": "2.04|2025-10-30|待股东会\n2.04|2025-11-13|已列入议程\n2.04|2025-12-05|股东会已通过",
+          "actual": "2.04|2025-10-30|待股东会\n2.04|2025-11-13|已列入议程\n2.04|2025-12-05|股东会已通过",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "544036511c4dfae67d6c36ec48076fd71db0cc14b314652507ddda5dd8504e88"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "holdout",
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "rows": [
+        {
+          "inputSHA256": "73d4ce4e1eceda3acbe88ca7d2398a747fcfc91490ecbfa742d67df3ce0e2f69",
+          "expected": "2.03|2025-10-30|待股东会\n2.03|2025-11-13|已列入议程",
+          "actual": "2.03|2025-10-30|待股东会\n2.03|2025-11-13|已列入议程",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "84853b8a4917f47684a1aac459bfecd5068166c6710ffedf0c836da898337da4"
+        },
+        {
+          "inputSHA256": "9983be9f1a0d73da3fcc4616c6dd87f7772af8d9e6c4d166ba7b5d4bb2202a3e",
+          "expected": "2.03|2025-10-30|待股东会\n2.03|2025-11-13|已列入议程\n2.03|2025-12-05|股东会已通过",
+          "actual": "2.03|2025-10-30|待股东会\n2.03|2025-11-13|已列入议程\n2.03|2025-12-05|股东会已通过",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "d15119210a14f0b3686b3c32dd81b31800a9a117cb7b2e905202e33c03dbd548"
+        },
+        {
+          "inputSHA256": "f0ad11aef571bf6817e8bbb6ced9451004397ac98edf8d69d3a95cd38c6b844d",
+          "expected": "2.04|2025-10-30|待股东会\n2.04|2025-11-13|已列入议程",
+          "actual": "2.04|2025-10-30|待股东会\n2.04|2025-11-13|已列入议程",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "5ddcfd172cfe9bb4d16a0ac2f1de584a76d54a1e8964c5b54fc8d7bb67f7be22"
+        },
+        {
+          "inputSHA256": "c58003dd7797b2c5888f9325eb90c0a74245aac67858570062f52c89a04fb2ec",
+          "expected": "2.04|2025-10-30|待股东会\n2.04|2025-11-13|已列入议程\n2.04|2025-12-05|股东会已通过",
+          "actual": "2.04|2025-10-30|待股东会\n2.04|2025-11-13|已列入议程\n2.04|2025-12-05|股东会已通过",
+          "passed": true,
+          "reason": null,
+          "tokens": 0,
+          "trace": "e7bca66cd2581c22851ff19310f09665375c19b15df8c36aed907a6806e3f2b5"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "asset": {
+        "prompt": "对含有来源或日期的业务记录按完整行去重，排序后交付核对。",
+        "steps": [
+          "trim",
+          "unique",
+          "sort"
+        ]
+      },
+      "parent": null,
+      "source": "baseline",
+      "version": 0
+    },
+    {
+      "asset": {
+        "prompt": "对含有来源或日期的业务记录按完整行去重，排序后交付核对。",
+        "steps": [
+          "unique",
+          "sort"
+        ]
+      },
+      "parent": 0,
+      "source": "rules",
+      "version": 1
+    },
+    {
+      "asset": {
+        "prompt": "对含有来源或日期的业务记录按完整行去重，排序后交付核对。",
+        "steps": [
+          "sort"
+        ]
+      },
+      "parent": 1,
+      "source": "rules",
+      "version": 2
+    }
+  ],
+  "selected": [
+    {
+      "previous": 0,
+      "selected": 1,
+      "trial": 1
+    },
+    {
+      "previous": 1,
+      "selected": 1,
+      "trial": 2
+    }
+  ],
+  "etch": [
+    {
+      "bindings": [
+        {
+          "value": "{{ inputs.value }}"
+        },
+        {
+          "value": "{{ vars.unique.value }}"
+        }
+      ],
+      "mode": "draft",
+      "plan": {
+        "apiVersion": "etchplan/v1alpha1",
+        "budget": {
+          "max_cost_usd": 0.015,
+          "max_latency_ms": 2000,
+          "max_tool_calls": 3
+        },
+        "fallbacks": {
+          "fallback_original_agent": {
+            "agent": "support_agent_baseline",
+            "reason": "{{ runtime.last_guard_failure }}",
+            "type": "agent.invoke"
+          }
+        },
+        "inputs": {
+          "schema": {
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "type": "object"
+          }
+        },
+        "kind": "ExecutionPlan",
+        "metadata": {
+          "approval_status": "draft",
+          "baseline_cost_usd": 0.0,
+          "baseline_latency_ms": 0.0,
+          "baseline_provenance": "recorded",
+          "created_at": "2026-12-27T13:55:54.292541+00:00",
+          "description": "Synthesized from pattern pattern_669042e96fde1892 (support 6, success rate 1.000) with learned guards and original-agent fallback.",
+          "name": "managed_text_fast_path",
+          "owner": "support_automation",
+          "plan_id": "plan_f22f6f8875da2f1b",
+          "plan_version_id": "planver_74c35a287a31fbc6",
+          "source_patterns": [
+            "pattern_669042e96fde1892"
+          ]
+        },
+        "nodes": [
+          {
+            "args": {
+              "value": "{{ inputs.value }}"
+            },
+            "body": [],
+            "function": null,
+            "guards": [],
+            "id": "unique",
+            "input": {},
+            "mode": null,
+            "mutability": "read_only",
+            "on_fail": null,
+            "output": {
+              "var": "unique"
+            },
+            "policy": null,
+            "template": null,
+            "tool": "unique",
+            "type": "tool.call"
+          },
+          {
+            "args": {
+              "value": "{{ vars.unique.value }}"
+            },
+            "body": [],
+            "function": null,
+            "guards": [],
+            "id": "sort",
+            "input": {},
+            "mode": null,
+            "mutability": "read_only",
+            "on_fail": null,
+            "output": {
+              "var": "sort"
+            },
+            "policy": null,
+            "template": null,
+            "tool": "sort",
+            "type": "tool.call"
+          }
+        ],
+        "outputs": {
+          "response": null,
+          "structured": {}
+        },
+        "runtime_policies": {
+          "allow_live_writes": true,
+          "canary_percentage": 5,
+          "max_fallback_rate": 0.15,
+          "require_idempotency_for_mutations": true,
+          "write_mode": "guarded"
+        },
+        "selector": {
+          "confidence_threshold": 0.8,
+          "input_predicates": [],
+          "workflow": "managed_text"
+        },
+        "state_requirements": {
+          "required_resources": [
+            "sort",
+            "unique"
+          ]
+        }
+      },
+      "replayed": 4,
+      "status": "verified",
+      "support": 6,
+      "tools": [
+        "unique",
+        "sort"
+      ]
+    }
+  ],
+  "usage": [],
+  "batch": [],
+  "events": {
+    "candidate": 3,
+    "sample": 26,
+    "measurement": 5,
+    "selection": 2,
+    "etch": 1
+  }
+}

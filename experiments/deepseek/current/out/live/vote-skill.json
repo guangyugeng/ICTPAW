@@ -1,0 +1,49 @@
+{
+  "selfApprovalDenied": true,
+  "independentTestAccount": true,
+  "exported": true,
+  "runs": [
+    {
+      "id": "4d9f32493333411bbdff38c74f7ae47b",
+      "source": "070a7b65b5304c18bb33b759090782ff",
+      "sha": "adef0123a1f5f7b79c96fb1fbd6cbdd02f5b81824665a7c2c56052a4ffd39802",
+      "expected": "[{\"code\":\"2.05\",\"item\":\"会计师事务所选聘制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+      "actual": "[{\"code\":\"2.05\",\"item\":\"会计师事务所选聘制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "c4be99bd6d2c4362b5adf682542c3fc2",
+      "source": "070a7b65b5304c18bb33b759090782ff",
+      "sha": "773d9d020c0a6d6117bedb5fb7d3eefa1fb0e79988da03d7055baf6ca6a24bae",
+      "expected": "[{\"code\":\"2.05\",\"item\":\"会计师事务所选聘制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4335\",\"page\":4}]",
+      "actual": "[{\"code\":\"2.05\",\"item\":\"会计师事务所选聘制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4335\",\"page\":4}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "81f41401ad70468eb112cdb3587d37ff",
+      "source": "070a7b65b5304c18bb33b759090782ff",
+      "sha": "9575d711e466e5fae4267b322b7b42b11ee6274034d27cea1369f315a3a5f604",
+      "expected": "[{\"code\":\"2.06\",\"item\":\"对外担保制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+      "actual": "[{\"code\":\"2.06\",\"item\":\"对外担保制度\",\"stage\":\"列入议程\",\"src\":\"2025-061\",\"page\":2}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "86f07cda0bc64832876509529e44eb34",
+      "source": "070a7b65b5304c18bb33b759090782ff",
+      "sha": "c80f6ebe5c34f525971df8df09e65c1ef2500a6ddca25f3d05e49bcba3f7d339",
+      "expected": "[{\"code\":\"2.06\",\"item\":\"对外担保制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4296\",\"page\":4}]",
+      "actual": "[{\"code\":\"2.06\",\"item\":\"对外担保制度\",\"stage\":\"通过\",\"src\":\"2025-064\",\"pct\":\"80.4296\",\"page\":4}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    }
+  ],
+  "rollback": true,
+  "withdrawnBlocked": true
+}

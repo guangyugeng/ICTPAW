@@ -1,0 +1,29 @@
+{
+  "selfApprovalDenied": true,
+  "independentTestAccount": true,
+  "exported": true,
+  "runs": [
+    {
+      "id": "e07485780e484d948b861747e15ff8b0",
+      "source": "dc7d8ce9789d46ccb119f757f9ca8ad6",
+      "sha": "ebb3b2599aadf7e742f1aa9eac0c4274e30b815a21aefc3c046fb6073eebe7a7",
+      "expected": "A",
+      "actual": "A",
+      "ok": true,
+      "tokens": 96,
+      "replayed": false
+    },
+    {
+      "id": "65211c5032df41f98f6396e4382dfd9f",
+      "source": "dc7d8ce9789d46ccb119f757f9ca8ad6",
+      "sha": "0e3f644763579e269a6d503f37bafd2f742248520a6883c7cd6e497abc15294d",
+      "expected": "D",
+      "actual": "D",
+      "ok": true,
+      "tokens": 96,
+      "replayed": false
+    }
+  ],
+  "rollback": true,
+  "withdrawnBlocked": true
+}

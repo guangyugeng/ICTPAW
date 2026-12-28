@@ -1,0 +1,49 @@
+{
+  "selfApprovalDenied": true,
+  "independentTestAccount": true,
+  "exported": true,
+  "runs": [
+    {
+      "id": "95896c057bda4e44a95d3504b818789f",
+      "source": "56285510cd4a4ec6afa8a94e0930c803",
+      "sha": "53464f779b2f0033db50bb90dbf45d69e5e2838ae8bc7824365b12e2dbed6a80",
+      "expected": "SWE-159|APP-C|068\nSWE-159|ISWE|134\nSWE-159|NPR|030",
+      "actual": "SWE-159|APP-C|068\nSWE-159|ISWE|134\nSWE-159|NPR|030",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "92b4839003064ca3b34bace295aeee76",
+      "source": "56285510cd4a4ec6afa8a94e0930c803",
+      "sha": "36a646fc6f7ba770be1c65e22aed1d64f4de7cfb1dec6769361592ad868a0e95",
+      "expected": "SWE-207|APP-C|068\nSWE-207|ISWE|134\nSWE-207|ISWE|195\nSWE-207|NPR|031",
+      "actual": "SWE-207|APP-C|068\nSWE-207|ISWE|134\nSWE-207|ISWE|195\nSWE-207|NPR|031",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "170f82696fe449f28390b38f3ecb5a2b",
+      "source": "56285510cd4a4ec6afa8a94e0930c803",
+      "sha": "0dccda87d0eca3863626721577dfb4ea313dafbd2580bb9ee553bcff8099f541",
+      "expected": "SWE-185|APP-C|068\nSWE-185|ISWE|134\nSWE-185|ISWE|195\nSWE-185|NPR|031",
+      "actual": "SWE-185|APP-C|068\nSWE-185|ISWE|134\nSWE-185|ISWE|195\nSWE-185|NPR|031",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "be32495ac8ee4bfeb1d10b1d6bdf1a25",
+      "source": "56285510cd4a4ec6afa8a94e0930c803",
+      "sha": "2b4fc5cd8b9a1e1b8513e6aa99e66875b86297b61fb420329302829e804637e6",
+      "expected": "SWE-210|APP-C|069\nSWE-210|ISWE|134\nSWE-210|NPR|031",
+      "actual": "SWE-210|APP-C|069\nSWE-210|ISWE|134\nSWE-210|NPR|031",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    }
+  ],
+  "rollback": true,
+  "withdrawnBlocked": true
+}

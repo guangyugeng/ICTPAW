@@ -1,0 +1,5 @@
+!field/log/*.log
+**/input/
+**/work.json
+.runs/
+.test-cache/

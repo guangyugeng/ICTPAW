@@ -1,0 +1,5 @@
+# Preserve the original checksums of historical experiment bundles, including the CSV.
+bid/** -text
+field/** -text
+short/** -text
+short/DeepSeek-365.csv whitespace=-trailing-space

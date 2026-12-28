@@ -1,0 +1,384 @@
+{
+  "label": "policy-v2",
+  "name": "policy-v2",
+  "kind": "prompt",
+  "id": "c702f87a8e734c4fb108cc30d207fb7c",
+  "state": "blocked",
+  "message": "",
+  "tokens": 1754,
+  "pins": {
+    "arsi": {
+      "digest": "aedb5b05960332d5f10281bdc4e7a30b8ae972e6a2fa15c4cec95f141916fc94",
+      "slot": "a1"
+    },
+    "etch": {
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095",
+      "slot": "e2"
+    },
+    "judge": {
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf",
+      "slot": "j2"
+    },
+    "paw": {
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772",
+      "slot": "q2"
+    },
+    "sop": {
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af",
+      "slot": "s2"
+    }
+  },
+  "model": {
+    "endpoint": "3d51ff9b42fd7aa706ca043854474088405a07ce10d6ebe4cc6a444d47c2a77e",
+    "name": "qwen3-1.7b",
+    "revision": "Q8_0-b13731-no-thinking"
+  },
+  "result": {
+    "after": {
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 747,
+      "version": 0
+    },
+    "asset": {
+      "prompt": "公司管理制度正在换版。下列旧文和新文均为条款首段的短摘录。请仔细检查两侧内容，旧文为空则是新增，返回 A。新文为空则是删除，返回 D。两侧均有内容，不论编号是否变化，一律按修订返回 M。请不要给出说明，不要引用文档，不要解释推理过程，只能输出一个大写字母。",
+      "steps": [
+        "model"
+      ]
+    },
+    "before": {
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 747,
+      "version": 0
+    },
+    "eligible": false,
+    "operations": 6,
+    "payback": null,
+    "percent": 0.0,
+    "reasons": [
+      "训练集未选出改进版本",
+      "留出集质量、Token 或步数未改善"
+    ],
+    "saved": 0,
+    "tokens": 1754,
+    "version": 0
+  },
+  "measurements": [
+    {
+      "version": 0,
+      "split": "training",
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 616,
+      "rows": [
+        {
+          "inputSHA256": "90569ad261f00c2239c10930a5b059eff6aa38f0a3bfdb410eb2d20d47886461",
+          "expected": "A",
+          "actual": "A",
+          "passed": true,
+          "reason": null,
+          "tokens": 121,
+          "trace": "d2d884d67cd12c90dbf7002799029aa96130849f4517c44431e2d9bafbe80623"
+        },
+        {
+          "inputSHA256": "c30732bea100651b13060ec7cee092428bcea5d889b645aa5a8b0cadd4ed0547",
+          "expected": "D",
+          "actual": "D",
+          "passed": true,
+          "reason": null,
+          "tokens": 121,
+          "trace": "7fe4ecd2110e2579705f2305c22f26b1babd2ac07afba23393c00f9251ab58ee"
+        },
+        {
+          "inputSHA256": "05eddeeee8cddc9182e7a2bd017c7291e5bd7cdd6884e2b90ed5cd7d447cde61",
+          "expected": "M",
+          "actual": "M",
+          "passed": true,
+          "reason": null,
+          "tokens": 129,
+          "trace": "56b8cc0949aaf09cbf32f10af58fac144e9dde47252cb5b73928fa4647e21155"
+        },
+        {
+          "inputSHA256": "dddee8d272510dfcd1d758aa64a215a2d6d2773bb2eb822e5bf76d5ffb5169b7",
+          "expected": "A",
+          "actual": "A",
+          "passed": true,
+          "reason": null,
+          "tokens": 123,
+          "trace": "e068129502f778ecc7c6aef87f88db90f3bb2b60c6308f25322e180baab62cbb"
+        },
+        {
+          "inputSHA256": "f5b3b9e8c068f2cbd9e32cf3a46465389362b2e8a11ba1284b0a9bc4a0e1913b",
+          "expected": "D",
+          "actual": "D",
+          "passed": true,
+          "reason": null,
+          "tokens": 122,
+          "trace": "3b08bfe5934cd5d1751164057d9ee0a75c1913109cf49a82e999acdcc0236d7d"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "split": "training",
+      "score": 0.8,
+      "steps": 1,
+      "tokens": 391,
+      "rows": [
+        {
+          "inputSHA256": "90569ad261f00c2239c10930a5b059eff6aa38f0a3bfdb410eb2d20d47886461",
+          "expected": "A",
+          "actual": "A",
+          "passed": true,
+          "reason": null,
+          "tokens": 76,
+          "trace": "d2d884d67cd12c90dbf7002799029aa96130849f4517c44431e2d9bafbe80623"
+        },
+        {
+          "inputSHA256": "c30732bea100651b13060ec7cee092428bcea5d889b645aa5a8b0cadd4ed0547",
+          "expected": "D",
+          "actual": "D",
+          "passed": true,
+          "reason": null,
+          "tokens": 76,
+          "trace": "7fe4ecd2110e2579705f2305c22f26b1babd2ac07afba23393c00f9251ab58ee"
+        },
+        {
+          "inputSHA256": "05eddeeee8cddc9182e7a2bd017c7291e5bd7cdd6884e2b90ed5cd7d447cde61",
+          "expected": "M",
+          "actual": "D",
+          "passed": false,
+          "reason": "内容不匹配",
+          "tokens": 84,
+          "trace": "3b5a38532e14c8e671eb495fc945e1ad6157cce439fa986de59438041cf5fd43"
+        },
+        {
+          "inputSHA256": "dddee8d272510dfcd1d758aa64a215a2d6d2773bb2eb822e5bf76d5ffb5169b7",
+          "expected": "A",
+          "actual": "A",
+          "passed": true,
+          "reason": null,
+          "tokens": 78,
+          "trace": "e068129502f778ecc7c6aef87f88db90f3bb2b60c6308f25322e180baab62cbb"
+        },
+        {
+          "inputSHA256": "f5b3b9e8c068f2cbd9e32cf3a46465389362b2e8a11ba1284b0a9bc4a0e1913b",
+          "expected": "D",
+          "actual": "D",
+          "passed": true,
+          "reason": null,
+          "tokens": 77,
+          "trace": "3b08bfe5934cd5d1751164057d9ee0a75c1913109cf49a82e999acdcc0236d7d"
+        }
+      ]
+    },
+    {
+      "version": 0,
+      "split": "holdout",
+      "score": 1.0,
+      "steps": 1,
+      "tokens": 747,
+      "rows": [
+        {
+          "inputSHA256": "c1db4a2104b19fbff1ad2837cce700f279881a708e196511fe684a609257abf4",
+          "expected": "A",
+          "actual": "A",
+          "passed": true,
+          "reason": null,
+          "tokens": 121,
+          "trace": "d22ef4b306e24dae6e4662c0c80d1dde34671be2f8b7f59d8a8b66b485edf945"
+        },
+        {
+          "inputSHA256": "375a94f02d924dd0ecd231ab6c01caf0a37418341d41d287f250bd42dcc944da",
+          "expected": "D",
+          "actual": "D",
+          "passed": true,
+          "reason": null,
+          "tokens": 122,
+          "trace": "476387ce2cfc2e7d541729a22647236bb09706a3e4cf2ca06faa17a446828d15"
+        },
+        {
+          "inputSHA256": "4a7aa21ed3f2297e0a20a39178f8a14ee51b43b93484252f92e45f47f4331d6e",
+          "expected": "M",
+          "actual": "M",
+          "passed": true,
+          "reason": null,
+          "tokens": 133,
+          "trace": "62187155e5eb668537dc9c5128b9a2b72dedbe7a739b54f7187899b38b54677e"
+        },
+        {
+          "inputSHA256": "1e46cbb732edc111b65f1d93cd6a2342c853bf26067d94b41bdb1101744cffc1",
+          "expected": "A",
+          "actual": "A",
+          "passed": true,
+          "reason": null,
+          "tokens": 118,
+          "trace": "69a0176e56b6b0f762b1bebc32a81bdf190b920bc3434efd86658ad6eb918393"
+        },
+        {
+          "inputSHA256": "1a7152f5d4c21e907a7dbc538aee6b0c18dd0758f8f354822b189dfcd3e8a229",
+          "expected": "D",
+          "actual": "D",
+          "passed": true,
+          "reason": null,
+          "tokens": 119,
+          "trace": "cd7ad1c76c82bc8c4259b850d1c7480d7bf74876e91ceec957f7c5f67f639850"
+        },
+        {
+          "inputSHA256": "20ef3eb7c4a98a590fa1d6dd7c5e08402ad5fba2c74647c23b10ff831f37df03",
+          "expected": "M",
+          "actual": "M",
+          "passed": true,
+          "reason": null,
+          "tokens": 134,
+          "trace": "11e6de16ec479f838c0a6a20eb1184093becee69559e83d3d6856d12374f5f8e"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "asset": {
+        "prompt": "公司管理制度正在换版。下列旧文和新文均为条款首段的短摘录。请仔细检查两侧内容，旧文为空则是新增，返回 A。新文为空则是删除，返回 D。两侧均有内容，不论编号是否变化，一律按修订返回 M。请不要给出说明，不要引用文档，不要解释推理过程，只能输出一个大写字母。",
+        "steps": [
+          "model"
+        ]
+      },
+      "parent": null,
+      "source": "baseline",
+      "version": 0
+    },
+    {
+      "asset": {
+        "prompt": "判断两个条款片段。如果旧文为空，输出 A；如果新文为空，输出 D；如果均非空，输出 M。只返回一个大写字母。",
+        "steps": [
+          "model"
+        ]
+      },
+      "parent": 0,
+      "source": "provided",
+      "version": 1
+    }
+  ],
+  "selected": [
+    {
+      "previous": 0,
+      "selected": 0,
+      "trial": 1
+    }
+  ],
+  "etch": [
+    {
+      "reason": "至少需 5 条训练成功记录及 2 个动作",
+      "status": "insufficient"
+    }
+  ],
+  "usage": [
+    {
+      "input": 119,
+      "output": 2,
+      "phase": "execute",
+      "total": 121
+    },
+    {
+      "input": 119,
+      "output": 2,
+      "phase": "execute",
+      "total": 121
+    },
+    {
+      "input": 127,
+      "output": 2,
+      "phase": "execute",
+      "total": 129
+    },
+    {
+      "input": 121,
+      "output": 2,
+      "phase": "execute",
+      "total": 123
+    },
+    {
+      "input": 120,
+      "output": 2,
+      "phase": "execute",
+      "total": 122
+    },
+    {
+      "input": 74,
+      "output": 2,
+      "phase": "execute",
+      "total": 76
+    },
+    {
+      "input": 74,
+      "output": 2,
+      "phase": "execute",
+      "total": 76
+    },
+    {
+      "input": 82,
+      "output": 2,
+      "phase": "execute",
+      "total": 84
+    },
+    {
+      "input": 76,
+      "output": 2,
+      "phase": "execute",
+      "total": 78
+    },
+    {
+      "input": 75,
+      "output": 2,
+      "phase": "execute",
+      "total": 77
+    },
+    {
+      "input": 119,
+      "output": 2,
+      "phase": "execute",
+      "total": 121
+    },
+    {
+      "input": 120,
+      "output": 2,
+      "phase": "execute",
+      "total": 122
+    },
+    {
+      "input": 131,
+      "output": 2,
+      "phase": "execute",
+      "total": 133
+    },
+    {
+      "input": 116,
+      "output": 2,
+      "phase": "execute",
+      "total": 118
+    },
+    {
+      "input": 117,
+      "output": 2,
+      "phase": "execute",
+      "total": 119
+    },
+    {
+      "input": 132,
+      "output": 2,
+      "phase": "execute",
+      "total": 134
+    }
+  ],
+  "batch": [],
+  "events": {
+    "candidate": 2,
+    "usage": 16,
+    "sample": 16,
+    "measurement": 3,
+    "selection": 1,
+    "etch": 1
+  }
+}

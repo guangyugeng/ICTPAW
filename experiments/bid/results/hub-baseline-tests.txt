@@ -1,0 +1,6 @@
+PASS discovery, authorization, approval, deduplication, checkpoint
+PASS restart, native state, no repeated completed steps
+PASS concurrent resume blocked
+PASS rejection, interrupted step recovery, source changes void approval
+PASS tool allowlist, self approval denial, attachment, cancellation, revocation, audit isolation
+Offline PASS. Blocked network operations: 0

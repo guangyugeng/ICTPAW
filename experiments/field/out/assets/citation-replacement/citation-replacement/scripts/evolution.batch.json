@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "tool_name": "hub_unique",
+      "arguments": {
+        "value": "${args.value}"
+      }
+    },
+    {
+      "tool_name": "hub_label",
+      "arguments": {
+        "value": "${steps.0.value}"
+      }
+    }
+  ]
+}

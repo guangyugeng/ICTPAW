@@ -1,0 +1,43 @@
+START req-sop
+req-sop review  0 {'score': 1.0, 'steps': 3, 'tokens': 0, 'version': 0} {'score': 1.0, 'steps': 2, 'tokens': 0, 'version': 1} []
+TRIAL req-sop 0 True 0
+TRIAL req-sop 1 True 0
+TRIAL req-sop 2 True 0
+TRIAL req-sop 3 True 0
+START req-skill
+req-skill review  0 {'score': 1.0, 'steps': 3, 'tokens': 0, 'version': 0} {'score': 1.0, 'steps': 2, 'tokens': 0, 'version': 1} []
+TRIAL req-skill 0 True 0
+TRIAL req-skill 1 True 0
+TRIAL req-skill 2 True 0
+TRIAL req-skill 3 True 0
+START policy-sop
+policy-sop review  0 {'score': 1.0, 'steps': 3, 'tokens': 0, 'version': 0} {'score': 1.0, 'steps': 2, 'tokens': 0, 'version': 1} []
+TRIAL policy-sop 0 True 0
+TRIAL policy-sop 1 True 0
+TRIAL policy-sop 2 True 0
+TRIAL policy-sop 3 True 0
+START policy-skill
+policy-skill review  0 {'score': 1.0, 'steps': 3, 'tokens': 0, 'version': 0} {'score': 1.0, 'steps': 2, 'tokens': 0, 'version': 1} []
+TRIAL policy-skill 0 True 0
+TRIAL policy-skill 1 True 0
+TRIAL policy-skill 2 True 0
+TRIAL policy-skill 3 True 0
+START vote-sop
+vote-sop review  0 {'score': 1.0, 'steps': 3, 'tokens': 0, 'version': 0} {'score': 1.0, 'steps': 2, 'tokens': 0, 'version': 1} []
+TRIAL vote-sop 0 True 0
+TRIAL vote-sop 1 True 0
+TRIAL vote-sop 2 True 0
+TRIAL vote-sop 3 True 0
+START vote-skill
+vote-skill review  0 {'score': 1.0, 'steps': 3, 'tokens': 0, 'version': 0} {'score': 1.0, 'steps': 2, 'tokens': 0, 'version': 1} []
+TRIAL vote-skill 0 True 0
+TRIAL vote-skill 1 True 0
+TRIAL vote-skill 2 True 0
+TRIAL vote-skill 3 True 0
+START ordering-regression
+ordering-regression blocked  0 {'score': 1.0, 'steps': 3, 'tokens': 0, 'version': 0} {'score': 0.0, 'steps': 2, 'tokens': 0, 'version': 1} ['留出集低于验收线', '已通过的留出样本发生回退', '留出集质量、Token 或步数未改善']
+PASS rejected unsafe order and blocked export
+START reject-test
+reject-test review  0 {'score': 1.0, 'steps': 3, 'tokens': 0, 'version': 0} {'score': 1.0, 'steps': 2, 'tokens': 0, 'version': 1} []
+reconsidered review  0 {'score': 1.0, 'steps': 3, 'tokens': 0, 'version': 0} {'score': 1.0, 'steps': 2, 'tokens': 0, 'version': 1} []
+PASS reviewer rejection and retry without automatic promotion

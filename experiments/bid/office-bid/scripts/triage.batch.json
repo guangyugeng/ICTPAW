@@ -1,0 +1,62 @@
+{
+  "actions": [
+    {
+      "tool_name": "read_file",
+      "arguments": {
+        "file_path": "复核说明.txt"
+      }
+    },
+    {
+      "tool_name": "sop_filter",
+      "arguments": {
+        "rows": "${args.rows}",
+        "field": "状态",
+        "equals": "偏离"
+      }
+    },
+    {
+      "tool_name": "sop_filter",
+      "arguments": {
+        "rows": "${args.rows}",
+        "field": "状态",
+        "equals": "待补证"
+      }
+    },
+    {
+      "tool_name": "sop_filter",
+      "arguments": {
+        "rows": "${args.rows}",
+        "field": "状态",
+        "equals": "金额差异"
+      }
+    },
+    {
+      "tool_name": "write_file",
+      "arguments": {
+        "file_path": "技术偏离.json",
+        "content": "${steps.1.rows}"
+      }
+    },
+    {
+      "tool_name": "write_file",
+      "arguments": {
+        "file_path": "待补证.json",
+        "content": "${steps.2.rows}"
+      }
+    },
+    {
+      "tool_name": "write_file",
+      "arguments": {
+        "file_path": "金额差异.json",
+        "content": "${steps.3.rows}"
+      }
+    },
+    {
+      "tool_name": "write_file",
+      "arguments": {
+        "file_path": "复核摘要.txt",
+        "content": "${steps.0.text}"
+      }
+    }
+  ]
+}

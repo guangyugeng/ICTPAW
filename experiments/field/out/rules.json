@@ -1,0 +1,238 @@
+[
+  {
+    "num": 1,
+    "name": "审核委员会实施细则",
+    "old": null,
+    "via": "董事会",
+    "page": 1,
+    "boardPage": 2,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 2,
+    "name": "提名委员会实施细则",
+    "old": null,
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 2,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 3,
+    "name": "薪酬委员会实施细则",
+    "old": null,
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 2,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 4,
+    "name": "战略及可持续发展委员会实施细则",
+    "old": null,
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 2,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 5,
+    "name": "独立董事制度",
+    "old": null,
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 2,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 6,
+    "name": "信息披露事务管理制度",
+    "old": null,
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 2,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 7,
+    "name": "投资者关系管理制度",
+    "old": null,
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 2,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 8,
+    "name": "投资者来访接待工作管理制度",
+    "old": "特定对象来访接待工作管理制度",
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 2,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 9,
+    "name": "内幕信息知情人管理制度",
+    "old": null,
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 2,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 10,
+    "name": "防范控股股东、实际控制人及其他关联方资金占用管理制度",
+    "old": null,
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 2,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 11,
+    "name": "董事和高级管理人员所持本公司股份变动管理制度",
+    "old": "董事、监事和高级管理人员所持本公司股份变动管理制度",
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 2,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 12,
+    "name": "财务负责人管理制度",
+    "old": null,
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 3,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 13,
+    "name": "内部审计制度",
+    "old": null,
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 3,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 14,
+    "name": "年报信息披露重大差错责任追究制度",
+    "old": null,
+    "via": "董事会",
+    "page": 2,
+    "boardPage": 3,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 15,
+    "name": "证券投资管理制度",
+    "old": null,
+    "via": "董事会",
+    "page": 3,
+    "boardPage": 3,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 16,
+    "name": "委托理财管理制度",
+    "old": null,
+    "via": "董事会",
+    "page": 3,
+    "boardPage": 3,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 17,
+    "name": "外汇衍生品交易业务管理制度",
+    "old": null,
+    "via": "董事会",
+    "page": 3,
+    "boardPage": 3,
+    "state1": "董事会通过生效",
+    "date": "2025-10-30"
+  },
+  {
+    "num": 18,
+    "name": "股东会议事规则",
+    "old": null,
+    "via": "股东会",
+    "page": 3,
+    "boardPage": 3,
+    "state1": "待股东会",
+    "code": "2.01",
+    "date": "2025-12-05"
+  },
+  {
+    "num": 19,
+    "name": "董事会议事规则",
+    "old": null,
+    "via": "股东会",
+    "page": 3,
+    "boardPage": 3,
+    "state1": "待股东会",
+    "code": "2.02",
+    "date": "2025-12-05"
+  },
+  {
+    "num": 20,
+    "name": "募集资金管理制度",
+    "old": null,
+    "via": "股东会",
+    "page": 3,
+    "boardPage": 3,
+    "state1": "待股东会",
+    "code": "2.03",
+    "date": "2025-12-05"
+  },
+  {
+    "num": 21,
+    "name": "关联交易决策制度",
+    "old": null,
+    "via": "股东会",
+    "page": 3,
+    "boardPage": 3,
+    "state1": "待股东会",
+    "code": "2.04",
+    "date": "2025-12-05"
+  },
+  {
+    "num": 22,
+    "name": "会计师事务所选聘制度",
+    "old": null,
+    "via": "股东会",
+    "page": 3,
+    "boardPage": 3,
+    "state1": "待股东会",
+    "code": "2.05",
+    "date": "2025-12-05"
+  },
+  {
+    "num": 23,
+    "name": "对外担保制度",
+    "old": null,
+    "via": "股东会",
+    "page": 3,
+    "boardPage": 4,
+    "state1": "待股东会",
+    "code": "2.06",
+    "date": "2025-12-05"
+  }
+]

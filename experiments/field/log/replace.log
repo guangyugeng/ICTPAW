@@ -1,0 +1,7 @@
+START citation-replacement
+citation-replacement review  1067 {'score': 0.0, 'steps': 1, 'tokens': 485, 'version': 0} {'score': 1.0, 'steps': 2, 'tokens': 0, 'version': 1} []
+TRIAL citation-replacement 0 True 0
+TRIAL citation-replacement 1 True 0
+TRIAL citation-replacement 2 True 0
+TRIAL citation-replacement 3 True 0
+TRIAL citation-replacement 4 True 0

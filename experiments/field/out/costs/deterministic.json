@@ -1,0 +1,89 @@
+{
+  "series": [],
+  "assets": [
+    {
+      "id": "3018dbebf776409b9eede02b54d55bf7",
+      "name": "vote-skill",
+      "generation": 0,
+      "title": "决议追踪 · 台账封装",
+      "cost": 0,
+      "saved": 0,
+      "payback": null,
+      "cases": 4,
+      "baseline": 0,
+      "candidate": 0,
+      "executions": 4,
+      "actual": 0
+    },
+    {
+      "id": "74a50af0dfc44e6a9afc0c1ef725de2f",
+      "name": "vote-sop",
+      "generation": 0,
+      "title": "决议追踪 · 证据去重排序",
+      "cost": 0,
+      "saved": 0,
+      "payback": null,
+      "cases": 4,
+      "baseline": 0,
+      "candidate": 0,
+      "executions": 4,
+      "actual": 0
+    },
+    {
+      "id": "5cfe54fa3c8c4970a42580b23c5465d4",
+      "name": "policy-skill",
+      "generation": 0,
+      "title": "制度版本 · 台账封装",
+      "cost": 0,
+      "saved": 0,
+      "payback": null,
+      "cases": 4,
+      "baseline": 0,
+      "candidate": 0,
+      "executions": 4,
+      "actual": 0
+    },
+    {
+      "id": "e79aab439d814f0ca47e566db2af40bc",
+      "name": "policy-sop",
+      "generation": 0,
+      "title": "制度版本 · 证据去重排序",
+      "cost": 0,
+      "saved": 0,
+      "payback": null,
+      "cases": 4,
+      "baseline": 0,
+      "candidate": 0,
+      "executions": 4,
+      "actual": 0
+    },
+    {
+      "id": "a11129e7d2a1402abe2cfd1960ea4479",
+      "name": "req-skill",
+      "generation": 0,
+      "title": "需求追踪 · 台账封装",
+      "cost": 0,
+      "saved": 0,
+      "payback": null,
+      "cases": 4,
+      "baseline": 0,
+      "candidate": 0,
+      "executions": 4,
+      "actual": 0
+    },
+    {
+      "id": "56285510cd4a4ec6afa8a94e0930c803",
+      "name": "req-sop",
+      "generation": 0,
+      "title": "需求追踪 · 证据去重排序",
+      "cost": 0,
+      "saved": 0,
+      "payback": null,
+      "cases": 4,
+      "baseline": 0,
+      "candidate": 0,
+      "executions": 4,
+      "actual": 0
+    }
+  ]
+}

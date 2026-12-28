@@ -1,0 +1,49 @@
+{
+  "selfApprovalDenied": true,
+  "independentTestAccount": true,
+  "exported": true,
+  "runs": [
+    {
+      "id": "75c69e7f4b3b448d9f03c966f77f495a",
+      "source": "a11129e7d2a1402abe2cfd1960ea4479",
+      "sha": "7544718f4f669ac0fc3d5d5e9daa097eba4c68d7576238e6f3cdfc559704a2d5",
+      "expected": "[{\"id\":\"SWE-159\",\"section\":\"3.11.5\",\"source\":30,\"matrix\":68,\"guide\":[134]}]",
+      "actual": "[{\"id\":\"SWE-159\",\"section\":\"3.11.5\",\"source\":30,\"matrix\":68,\"guide\":[134]}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "1be52d05e2114bf7bee84a218d3cead7",
+      "source": "a11129e7d2a1402abe2cfd1960ea4479",
+      "sha": "21f11362b48e50fb0a9808602cad422b7c22f9fcd6ce4707898569c81d27ac19",
+      "expected": "[{\"id\":\"SWE-207\",\"section\":\"3.11.6\",\"source\":31,\"matrix\":68,\"guide\":[134,195]}]",
+      "actual": "[{\"id\":\"SWE-207\",\"section\":\"3.11.6\",\"source\":31,\"matrix\":68,\"guide\":[134,195]}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "fa4149e33f74472fa0140045a7bb16b8",
+      "source": "a11129e7d2a1402abe2cfd1960ea4479",
+      "sha": "5e4f686dbcfa5a93651d8d48321ddf48e35f9f2ddda7d1968467affea645f59a",
+      "expected": "[{\"id\":\"SWE-185\",\"section\":\"3.11.7\",\"source\":31,\"matrix\":68,\"guide\":[134,195]}]",
+      "actual": "[{\"id\":\"SWE-185\",\"section\":\"3.11.7\",\"source\":31,\"matrix\":68,\"guide\":[134,195]}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    },
+    {
+      "id": "133e4aa648224b5ba3b0c1147694be03",
+      "source": "a11129e7d2a1402abe2cfd1960ea4479",
+      "sha": "4726e00fd3f7f1d296cdae2175ab3c367a65b38fdef1aa90bb4b4ee11efc8a43",
+      "expected": "[{\"id\":\"SWE-210\",\"section\":\"3.11.8\",\"source\":31,\"matrix\":69,\"guide\":[134]}]",
+      "actual": "[{\"id\":\"SWE-210\",\"section\":\"3.11.8\",\"source\":31,\"matrix\":69,\"guide\":[134]}]",
+      "ok": true,
+      "tokens": 0,
+      "replayed": true
+    }
+  ],
+  "rollback": true,
+  "withdrawnBlocked": true
+}
