@@ -4,6 +4,7 @@
 
 适用于可重放的文本处理、明确参考答案的内网模型任务，以及已注册的线性工具序列。支持 Prompt、受管 Skill 和 SOP。模型可以改写提示词，规则可合并等价步骤、删除冗余步骤、尝试补充规范化动作。模型无权修改 Python、Node、工具白名单或运行环境。当前不训练模型权重，不执行任意用户脚本，不自动覆盖成员技能目录。
 
+- [Docker 全组件离线部署与恢复](../deploy/docker/README.md)
 - [openEuler 安装、升级与回退](../deploy/README.md)
 - [接口、状态与样例](API.md)
 - [测试记录与复现](VERIFICATION.md)

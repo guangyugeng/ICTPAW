@@ -1,0 +1,10 @@
+# High-trust Hub only. Access to a rootful Engine grants host-level control.
+services:
+  hub:
+    group_add: ["${DOCKER_GID:?Set the host Docker socket GID}"]
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        bind:
+          create_host_path: false

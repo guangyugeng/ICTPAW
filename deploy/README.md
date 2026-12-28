@@ -1,5 +1,7 @@
 # openEuler 内网部署
 
+使用容器部署时请按 [Docker 全组件离线部署手册](docker/README.md) 制作、转运和验收 Hub 与个人 Runtime 镜像。下文适用于宿主机直接安装，两套方式共用组件锁和制品准备流程。同一数据目录只运行一个 Hub。
+
 目标平台为 openEuler 24.03 LTS SP3、Linux 6.6、x86_64、RPM/dnf。基础环境使用 Python 3.11.6，默认组合不依赖 Python 3.12。ARSI 使用预构建的 Node 运行目录。浏览器运行在客户端。源码仓库不包含 wheel、Node 依赖、系统包、模型、虚拟机、密钥或业务数据库。
 
 ## 1. 在制品构建区准备离线介质

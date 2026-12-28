@@ -5,6 +5,7 @@
 管理员入口为 `/hub/evolution`。保留 QwenPaw Make Skill 与 Batch，接入独立版本的 AgentScope SOP、OpenJudge、Etchplan 和 ARSI。使用 `python -m evolution` 启动带组件的 Hub。管理端支持训练与留出验收、版本比较、失败分析、双人审批、受管试运行、回滚、Token 分析、组件切换与夜间计划。
 
 - [功能和技术架构](evolution/README.md)
+- [Docker 全组件离线部署手册（含 Hub、个人 Runtime、五个执行组件与 R1 SOP）](deploy/docker/README.md)
 - [openEuler 24.03 LTS SP3 · RPM/dnf 离线安装](deploy/README.md)
 - [接口与任务格式](evolution/API.md)
 - [实际测试和限制](evolution/VERIFICATION.md)
