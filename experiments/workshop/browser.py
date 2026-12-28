@@ -1,5 +1,6 @@
 """Walk all three native approvals in a disposable loopback Hub. No model requests."""
 
+import csv
 import json
 import os
 import subprocess
@@ -65,6 +66,21 @@ def test(ctx):
                 op(author, "case-" + group)
                 op(author, "go-1")
                 op(author, "chip-0")
+                with author.expect_download() as ledger:
+                    op(author, "csv")
+                with ledger.value.path().open(encoding="utf-8-sig", newline="") as stream:
+                    rows = list(csv.reader(stream))
+                source_rows = source["ledgers"][group]
+                assert len(rows) == len(source_rows)
+                assert (
+                    rows[0][-9]
+                    == {"req": "正文差异", "policy": "受影响的表单或链接", "vote": "办理进展"}[group]
+                )
+                assert rows[0][-1] == "复核状态"
+                for i, row in enumerate(rows):
+                    assert row[:-9] == [str(v) for v in source_rows[i]]
+                    if i:
+                        assert row[-9:] == [""] * 9
                 screen(author, "source-" + group)
                 if group == "req":
                     author.locator("#okey").select_option("SWE-150")
@@ -93,8 +109,7 @@ def test(ctx):
                 op(author, "fill")
                 expect(author.locator("#name")).to_have_value(info["sop"]["task"]["name"])
                 assert (
-                    json.loads(author.locator("#holdout").input_value())
-                    == info["sop"]["task"]["holdout"]
+                    json.loads(author.locator("#holdout").input_value()) == info["sop"]["task"]["holdout"]
                 )
                 if group == "policy":
                     click(author, "取消")

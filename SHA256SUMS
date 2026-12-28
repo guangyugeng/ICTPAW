@@ -75,7 +75,7 @@ c962a5e6ab9e436725c16fcb5e057d7057d7bf852c75764c942dad804a80a7eb  ./evolution/we
 9487693a8ded8c7002ecf0e61320f82dc04d346b2a8b494ad12b879ef59d220c  ./evolution/web/index.html
 8410704e5361ce1758d4ab3aa041e195a55fca8a3c36c3c81d321b03b1871f23  ./evolution/web/office-data.js
 392c553c8df472f2e237f4d208705abefb18bb4df1109579aa17e450622ac636  ./evolution/web/office.css
-6db94e2a438e0c9c448743c4e616b9f0d0024aceeaa7ab913fe2a43244c96f53  ./evolution/web/office.js
+bc04eae63f495bb5bde3d27c14b10e9d3d91f3322ff7e9b0e76f89511a449e4d  ./evolution/web/office.js
 66440e462a68d036cf70a5e4570495f396bec36d4de5de8688d29d216e20b38d  ./evolution/web/style.css
 631a5bd17de89885d797b7fd5887e0b0255eb6c63ac1828d00e9fa686917ccc1  ./examples/release-check/SKILL.md
 d6c88b72344440f81820c5b1667b8fc33a09992c28c6a6b7e65691bd6833cdc5  ./examples/release-check/scripts/release.batch.json
