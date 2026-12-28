@@ -2,6 +2,17 @@
 
 ## 智能体自进化中心
 
+**先从[每日轨迹操作手册](evolution/DAILY.md)开始。** 在 Hub 首页用管理员账号打开「自进化中心 · 每日轨迹」。选定正在运行的个人工作区和智能体，处理成员真实的会话回合。用内网模型做两题对照，第二位管理员批准后在原工作区启用可回滚的文本技能。让成员另开会话复验，再从新回合继续改进。
+
+已有 ICTPAW 安装、OpenJudge j2 和可用 Hub Local 隔离环境时，可在源码根目录用 Hub 解释器启动独立演练。它会创建临时账号，并在真实个人 Runtime 写入一条合成会议决议会话。本机固定回复模型用于检查指令传递。按终端提示操作，退出后清理临时环境。
+
+```bash
+export BRIDGE_SLOTS=/opt/ictpaw/slots
+/opt/ictpaw/hub/bin/python -m evolution.tests.runtime_trace --demo
+```
+
+[接入自己的 Hub](evolution/DAILY.md) · [上游源码、验证证据和限制](evolution/DAILY_TESTS.md)
+
 管理员入口为 `/hub/evolution`。保留 QwenPaw Make Skill 与 Batch，接入独立版本的 AgentScope SOP、OpenJudge、Etchplan 和 ARSI。使用 `python -m evolution` 启动带组件的 Hub。管理端支持训练与留出验收、版本比较、失败分析、双人审批、受管试运行、回滚、Token 分析、组件切换与夜间计划。
 
 - [功能和技术架构](evolution/README.md)

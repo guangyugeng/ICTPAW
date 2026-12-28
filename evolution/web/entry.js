@@ -1,8 +1,8 @@
 ;(() => {
   const link = document.createElement('a')
-  link.href = '/hub/evolution'
+  link.href = '/hub/evolution#daily'
   link.id = 'hub-evolution-link'
-  link.textContent = '自进化中心 ↗'
+  link.textContent = '自进化中心 · 每日轨迹 ↗'
   link.style.cssText =
     'position:fixed;right:18px;bottom:56px;z-index:90;background:#fff;color:#245851;border:1px solid #c9dcd8;border-radius:18px;padding:6px 12px;font:500 13px system-ui;text-decoration:none;box-shadow:0 2px 8px #24144a12'
   let last,
@@ -25,6 +25,9 @@
         redirect: 'error',
       })
       if (r.ok && token === localStorage.getItem('qwenpaw_auth_token')) {
+        const { trace_pending } = await r.json()
+        if (token !== localStorage.getItem('qwenpaw_auth_token')) return
+        link.textContent = '自进化中心 · 每日轨迹' + (trace_pending ? ' 待处理 ' + trace_pending : '') + ' ↗'
         if (!link.isConnected) document.body.append(link)
       } else link.remove()
       last = token

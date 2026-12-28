@@ -57,6 +57,10 @@ def main():
         try:
             assert "/hub/evolution/entry.js" in client.get("/").text
             for path in (
+                "/daily",
+                "/daily/runtimes",
+                "/daily/agents/unknown",
+                "/daily/turn/unknown",
                 "/me",
                 "/overview",
                 "/components",
@@ -67,6 +71,12 @@ def main():
                 request(path, user=None, code=401)
                 request(path, user=member, code=403)
             for path in (
+                "/daily/watch",
+                "/daily/sync",
+                "/daily/turn/x/label",
+                "/daily/turn/x/suggest",
+                "/daily/turn/x/evaluate",
+                "/daily/revision/x",
                 "/jobs",
                 "/qualify",
                 "/jobs/x/cancel",

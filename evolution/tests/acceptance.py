@@ -77,6 +77,7 @@ def main():
     os.umask(0o077)
     checks = [
         ("transactions", ["unittest", "evolution.tests.test_store"]),
+        ("daily", ["unittest", "evolution.tests.test_daily"]),
         ("hub", ["evolution.tests.integration"]),
     ]
     if args.extended:

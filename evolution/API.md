@@ -22,6 +22,26 @@
 
 请求标识可使用 12 至 80 位大小写字母、数字、下划线或连字符。网络重发沿用原标识，相同请求返回原任务，不会再次执行。同一标识用于不同输入会冲突。明示重试需使用新标识。
 
+## 每日轨迹
+
+共用上文管理员认证、同源、POST 大小限制及 `/api/hub/evolution` 前缀。浏览器使用 [每日轨迹操作手册](DAILY.md) 的流程。下表中 `{id}` 是回合 ID，`{rev}` 是改进版本 ID。模型对象直接采用列表响应的 `models[]`，不接受浏览器传入端点或密钥。成功返回 200。过期版本或状态冲突返回 409，权限不足返回 403。所有写入在单进程 Hub 管理。
+
+| 方法 | 路径 | 输入或输出 |
+| --- | --- | --- |
+| GET | `/daily/runtimes` | Hub 已注册的个人 Runtime，含成员名、类型、状态 |
+| GET | `/daily/agents/{runtime}` | 运行中、可接入的个人智能体 |
+| POST | `/daily/watch` | 首次传 `runtime, agent`，返回来源 `id`。暂停或恢复传 `id, enabled` |
+| POST | `/daily/sync` | 空对象同步所有已接入来源，指定 `source` 时仅同步该来源。返回 `added, warnings` |
+| GET | `/daily` | `day` 为北京时间日期或 `all`，默认当天。可选 `source, state, flag, offset`，每页 40 条。返回 `items, counts, days, sources, changes, models`。跨日待办按来源统计，不受日期过滤 |
+| GET | `/daily/turn/{id}` | 摘要、模型与工具事件、评语、同会话时间线、同源其他会话问题预览和历史版本。记录查阅审计 |
+| POST | `/daily/turn/{id}/label` | `version, state, note`。状态为 `useful, problem, ignored, pending`。标记问题必须写明原因 |
+| POST | `/daily/turn/{id}/suggest` | `model, note`。调用 Hub 内网模型一次，返回可编辑的 `text` 和用量，不自动提交 |
+| POST | `/daily/turn/{id}/evaluate` | `version, model, title, rule, must, probe, expected, avoid`。后四项为原题必含、新问题、新题必含、共同禁用词。返回更新后的回合和四次实测对照。`review` 可复核，`blocked` 可修改后再测 |
+| POST | `/daily/revision/{rev}` | `action, note`。操作为 `publish, reject, rollback, recover, verify`。发布和驳回必须由其他管理员执行。复验另传 `followup` 回合 ID 与 `ok` 布尔值 |
+
+每日发布对应个人工作区中的原生技能。`/assets` 接口管理另一条独立的实验资产链。审核记录中的 `trace.*` 标识日常接入、标注、版本和复验操作。所有 `/daily` 请求必须经过同一 Hub 管理员权限检查。
+
+
 ## 任务示例
 
 ```json

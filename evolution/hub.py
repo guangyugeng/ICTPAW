@@ -13,6 +13,7 @@ from fastapi.routing import APIRoute
 from starlette.concurrency import run_in_threadpool
 
 from .batch import decode
+from .daily import install as install_daily
 from .bridge import labels
 from .flow import TOOLS
 from .model import identity
@@ -135,9 +136,11 @@ def mount(app):
     async def lifespan(instance):
         async with original_lifespan(instance) as state:
             center.start()
+            app.state.daily.start()
             try:
                 yield state
             finally:
+                await run_in_threadpool(app.state.daily.close)
                 await run_in_threadpool(center.close)
 
     app.router.lifespan_context = lifespan
@@ -153,9 +156,15 @@ def mount(app):
 
     api = APIRouter(prefix=API, route_class=AdminRoute, dependencies=[Depends(admin)])
 
+    install_daily(app, api, admin, center)
+
     @api.get("/me")
     def me(user=Depends(admin)):
-        return dict(id=user.user_id, username=user.username)
+        with center.db.tx(False) as c:
+            pending = c.execute(
+                "SELECT count(*) FROM turns WHERE state='pending'"
+            ).fetchone()[0]
+        return dict(id=user.user_id, username=user.username, trace_pending=pending)
 
     @api.get("/overview")
     def overview(offset: int = 0, state: str = ""):
@@ -268,7 +277,16 @@ def mount(app):
 
     @pages.get(UI + "/{file}")
     def resource(file: str):
-        if file not in {"app.js", "entry.js", "style.css", "office.js", "office-data.js", "office.css"}:
+        if file not in {
+            "app.js",
+            "entry.js",
+            "style.css",
+            "office.js",
+            "office-data.js",
+            "office.css",
+            "daily.js",
+            "daily.css",
+        }:
             raise HTTPException(404)
         return FileResponse(WEB / file, headers=NO_CACHE)
 
