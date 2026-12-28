@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; frame-src blob:; img-src data: blob:; connect-src 'none'">
+<title>QwenPaw Hub · 浏览器实操手册</title>
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.45 system-ui,sans-serif;margin:0;background:#eff7f5;color:#113d3a;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{background:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 20px}
+strong{margin-right:auto}
+a{border-radius:6px;text-decoration:none;color:#006353;background:#e5f5f1;padding:6px 12px;font-weight:600}
+#pdf{color:white;background:#006353}
+#status{margin:auto;padding:20px;max-width:40em}
+iframe{border:0;flex:1;width:100%;background:#fff}
+@media(max-width:680px){header{padding:6px;gap:6px;font-size:13px}strong{display:none}}
+</style>
+</head>
+<body>
+<header><strong>QwenPaw Hub　·　浏览器实操手册</strong>
+<a id="html" download="QwenPaw-Hub-Browser-Guide.html" hidden>保存单文件 HTML</a>
+<a id="pdf" download="QwenPaw-Hub-Browser-Guide.pdf" hidden>保存完整 PDF</a>
+</header>
+<p id="status" role="status">正在从同目录的 assets 载入手册。若无法显示，请保留整个目录并启用 JavaScript，或使用随附的 Python 脚本还原原件。</p>
+<iframe title="从成员对话到智能体自进化中心" hidden></iframe>
+<script>const guide = {html: [], pdf: []}</script>
+<script src="assets/html-1.js"></script>
+<script src="assets/html-2.js"></script>
+<script src="assets/html-3.js"></script>
+<script src="assets/pdf-1.js"></script>
+<script src="assets/pdf-2.js"></script>
+<script src="assets/pdf-3.js"></script>
+<script>
+(async function openGuide(){
+  const message=document.querySelector('#status')
+  const sha={
+  "html": {
+    "sha256": "ee72e9e41f64614688671713f13467d196561904b10d47e64a79638c0b16a93f",
+    "bytes": 26716092
+  },
+  "pdf": {
+    "sha256": "6baacedb2cd7f43e672bb77d166e8c45194daf56fdbc9aeb0d604f5f17f1b6df",
+    "bytes": 18659491
+  }
+}
+  try {
+    for (const ext of ['html','pdf']) {
+      if(guide[ext].length!==3) throw Error('缺少文件')
+      const parts=guide[ext]
+      const blob=ext==='html'?new Blob(parts,{type:'text/html;charset=utf-8'}):
+        new Blob([Uint8Array.from(atob(parts.join('')),c=>c.charCodeAt(0))],{type:'application/pdf'})
+      if (blob.size!==sha[ext].bytes) throw Error('长度不符')
+      if (window.crypto && crypto.subtle) {
+        const hash=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())
+        const digest=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')
+        if (digest!==sha[ext].sha256) throw Error('校验不通过')
+      }
+      const a=document.getElementById(ext)
+      a.href=URL.createObjectURL(blob)
+      a.hidden=false
+      parts.length=0
+      if(ext==='html'){
+        const frame=document.querySelector('iframe')
+        frame.src=a.href
+        frame.hidden=false
+        message.hidden=true
+      }
+    }
+  } catch (error) {
+    message.hidden=false
+    message.textContent='载入失败。请确认已完整下载 docs/browser 及 assets 文件夹，再打开本页。'+error.message
+  }
+})()
+</script>
+</body>
+</html>

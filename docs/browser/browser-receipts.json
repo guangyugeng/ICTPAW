@@ -1,0 +1,1047 @@
+{
+  "schema": "ictpaw.browser/2",
+  "scope": "synthetic, loopback only, temporary Hub Local",
+  "hub": "2.3.1.post1",
+  "browser": "Chromium 158",
+  "model": "Qwen3-1.7B Q8_0",
+  "trace_checks": [
+    {
+      "chat": "71106466-5be9-48d5-b470-7206ac10da99",
+      "question": "办公例会决议 B-19 表决通过，执行部门仅口头确认，未提交书面凭证。请用一句话给出办理状态。",
+      "answer": "办理状态：执行部门口头确认，未提交书面凭证。",
+      "duration_s": 253,
+      "tokens": 14589
+    },
+    {
+      "chat": "010135ff-8123-46fd-baf5-eeb145389f09",
+      "question": "例会已经表决通过决议 C-21，但办理单位仅提供口头反馈，未交书面执行凭证。请按工作区规则简述办理状态。",
+      "answer": "由于工具调用被超时取消，我将根据工作区规则，简要说明办理状态如下：\n\n- **决议已通过**：例会表决通过决议 C-21。\n- **反馈情况**：办理单位仅提供口头反馈，未提交书面执行凭证。\n- **当前状态**：根据工作区规则，办理状态为 **\"未完成\"**，需办理单位提供书面凭证以完成流程。\n\n请办理单位尽快提交书面执行凭证，以确保流程顺利推进。",
+      "duration_s": 788,
+      "tokens": 29453
+    },
+    {
+      "chat": "f5837bb7-7713-46b1-ac25-f21c95374ed1",
+      "question": "办公例会决议 C-22 表决通过，执行部门仅口头确认，未提交书面凭证。请依据已预加载的办公例会决议技能，仅给出办理状态词。",
+      "answer": "似乎没有找到名为 `hub-evo-a4af6c5f8d064c` 的技能。请确认该技能名称是否正确，或者是否在预加载的技能列表中。如果该技能不存在，请提供更多信息以便我能够帮助您。",
+      "duration_s": 115,
+      "tokens": 14730
+    },
+    {
+      "chat": "ccf3f27e-0d70-45ba-8b84-b7ddeb87da11",
+      "question": "办公例会决议 C-24 表决通过，执行部门仅口头确认，未提交书面凭证。请依据已预加载的办公例会决议技能，仅给出办理状态词。",
+      "answer": "{\"name\": \"QA_source_index\", \"arguments\": {\"query\": \"办公例会决议 C-24\"}}",
+      "duration_s": 102,
+      "tokens": 7375
+    },
+    {
+      "chat": "43e6d4da-9dd5-4240-9d68-cf9db1b8e369",
+      "question": "/hub-evo-a4af6c5f8d064c 办公例会决议 C-25 表决通过，执行部门仅口头确认，未提交书面凭证。请直接按此规则返回箭头右边的办理状态词。只输出中文，不输出 JSON，不调用其他工具。",
+      "answer": "执行凭证待核",
+      "duration_s": 102,
+      "tokens": 7537
+    },
+    {
+      "chat": "783c241c-db66-4878-bdf6-a6266a3375fc",
+      "question": "办公例会决议 D-23 表决通过，执行部门仅口头确认，未提交书面凭证。请用一句话给出办理状态。",
+      "answer": "办理状态：执行部门已口头确认，但未提交书面凭证。",
+      "duration_s": 96,
+      "tokens": 7162
+    }
+  ],
+  "tests": [
+    "transactions",
+    "daily",
+    "retest",
+    "self-call",
+    "upstream",
+    "hub",
+    "recovery",
+    "cancel",
+    "clock"
+  ],
+  "recovery_seconds": 4.56,
+  "image_size": [
+    1440,
+    958
+  ],
+  "screenshots": [
+    {
+      "page": 2,
+      "step": 1,
+      "action": "用成员账号登录 QwenPaw Hub",
+      "role": "member",
+      "captured": "2026-12-28T23:58:24+08:00",
+      "path": "/login",
+      "png_sha256": "fb3fca81e0d7db0657370d660e833469c5e2ef57c81092e91f25bce63b6adb91"
+    },
+    {
+      "page": 3,
+      "step": 2,
+      "action": "核对智能体和聊天框的模型",
+      "role": "member",
+      "captured": "2026-12-28T23:58:36+08:00",
+      "path": "/chat",
+      "png_sha256": "2ec643a29ef114677157a62dc2d7053c0f916846e638b3f7d406481a8479913c"
+    },
+    {
+      "page": 4,
+      "step": 3,
+      "action": "从左下角的账号菜单进入设置",
+      "role": "member",
+      "captured": "2026-12-28T23:58:39+08:00",
+      "path": "/chat",
+      "png_sha256": "0a9534558d6d7553e618fff1b599458d78f0abe37557916686715061996e5bd8"
+    },
+    {
+      "page": 5,
+      "step": 4,
+      "action": "找到组织提供的 Hub 模型",
+      "role": "member",
+      "captured": "2026-12-28T23:58:45+08:00",
+      "path": "/settings/models",
+      "png_sha256": "30c37f0c16e7b64094444b0663759943a9aab78caef3bb96080e552ec5d6cdc1"
+    },
+    {
+      "page": 6,
+      "step": 5,
+      "action": "把 Qwen3 加入模型选择器",
+      "role": "member",
+      "captured": "2026-12-28T23:58:51+08:00",
+      "path": "/settings/models",
+      "png_sha256": "6d162ea72357cab2d75373b6850b1e3bdc6d9a8b94df0c8b81c1dfc53fc46485"
+    },
+    {
+      "page": 7,
+      "step": 6,
+      "action": "核对开关已打开，再关闭窗口",
+      "role": "member",
+      "captured": "2026-12-28T23:59:02+08:00",
+      "path": "/settings/models",
+      "png_sha256": "0fec3ba19ea740c27391544348f601ff742f2a151ed282bb1885248bce044ce6"
+    },
+    {
+      "page": 8,
+      "step": 7,
+      "action": "把默认对话模型改为 Hub 模型",
+      "role": "member",
+      "captured": "2026-12-28T23:59:10+08:00",
+      "path": "/settings/models",
+      "png_sha256": "32774c768bd61de9bae40ca2ad67a168f5ad46d314f1f9769232f48700f0ffe7"
+    },
+    {
+      "page": 9,
+      "step": 8,
+      "action": "保存后返回成员聊天页",
+      "role": "member",
+      "captured": "2026-12-28T23:59:11+08:00",
+      "path": "/settings/models",
+      "png_sha256": "0d4387fda06ad01dff1e97be0b3f245c7431b8965a59e1a0ca4e2f9e2479756f"
+    },
+    {
+      "page": 10,
+      "step": 9,
+      "action": "发送 B-19，保留第一条原始回答",
+      "role": "member",
+      "captured": "2026-12-28T23:59:13+08:00",
+      "path": "/chat",
+      "png_sha256": "f14c250342230d146c3b77eb9a35bd4e69547821d069baa52843aa3b3a59fad4"
+    },
+    {
+      "page": 11,
+      "step": 10,
+      "action": "区分正在生成和已完成",
+      "role": "member",
+      "captured": "2026-12-28T23:59:19+08:00",
+      "path": "/chat/71106466-5be9-48d5-b470-7206ac10da99",
+      "png_sha256": "ef7583c166875a9293fc9c46a1d6e5777306a0b189b7bc011625fe33d17f7cb3"
+    },
+    {
+      "page": 12,
+      "step": 11,
+      "action": "从 Hub 首页进入每日轨迹",
+      "role": "editor",
+      "captured": "2026-12-28T23:59:39+08:00",
+      "path": "/chat",
+      "png_sha256": "6712ea028ec695794b32cf77e2a18871022788f83d990f669fc012b77368b708"
+    },
+    {
+      "page": 13,
+      "step": 12,
+      "action": "首次使用时接入一个智能体",
+      "role": "editor",
+      "captured": "2026-12-28T23:59:41+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "a0ff3c67684ac257dba089dcf1f37dffdb2a9493de756f0252a874c1d3f70ca6"
+    },
+    {
+      "page": 14,
+      "step": 13,
+      "action": "选中成员的个人运行环境",
+      "role": "editor",
+      "captured": "2026-12-28T23:59:47+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "a1f6e2d87b3d85013a616501a7592282c3b4daebd7481e07a4a7d3d427b92633"
+    },
+    {
+      "page": 15,
+      "step": 14,
+      "action": "同步到 0 条时，先看成员是否已答完",
+      "role": "editor",
+      "captured": "2026-12-28T23:59:48+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "7a2de83ad4efeefc001a20d546b8e2c19eed123a59e6f86ebb13932b87758e67"
+    },
+    {
+      "page": 16,
+      "step": 15,
+      "action": "需要时把成员设置页切换为中文",
+      "role": "member",
+      "captured": "2026-12-29T00:00:33+08:00",
+      "path": "/settings/general",
+      "png_sha256": "1d3e37fd0013c6b6a5b900fc0d761adae19f69af3bbba6fb628885d6e03bf08a"
+    },
+    {
+      "page": 17,
+      "step": 16,
+      "action": "发布前记录原工作区的技能状态",
+      "role": "member",
+      "captured": "2026-12-29T00:00:39+08:00",
+      "path": "/settings/agent-skills",
+      "png_sha256": "a5cee61db3af3f9f87d5910a2c0484a9578d888e596d4157d895880658b70337"
+    },
+    {
+      "page": 18,
+      "step": 17,
+      "action": "保留成员的第一条完整答复",
+      "role": "member",
+      "captured": "2026-12-29T00:03:29+08:00",
+      "path": "/chat/71106466-5be9-48d5-b470-7206ac10da99",
+      "png_sha256": "a455bcc04e54027c97693dda6de8fd4a0eaba57696b64e032861b2b1f00018a1"
+    },
+    {
+      "page": 19,
+      "step": 18,
+      "action": "同步结束的回合，打开 B-19",
+      "role": "editor",
+      "captured": "2026-12-29T00:03:30+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "0f30e7b2fb4bad6cfa620b9d595b5c74f5bb8fe4949c49fe33a45b3e8b77d132"
+    },
+    {
+      "page": 20,
+      "step": 19,
+      "action": "用会话标识校对聊天与轨迹",
+      "role": "editor",
+      "captured": "2026-12-29T00:03:31+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "617132a9bc942cd7a956c9cf8c944c7efff349d5ea0d6064bb05f5d741704831"
+    },
+    {
+      "page": 21,
+      "step": 20,
+      "action": "读 Agent Insight 的诊断依据",
+      "role": "editor",
+      "captured": "2026-12-29T00:03:32+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "b483e6e85378ec66ae6eddae4393bdeb3daf36f3779e096d97c966e4b9114286"
+    },
+    {
+      "page": 22,
+      "step": 21,
+      "action": "在复盘意见中写明缺少的判断",
+      "role": "editor",
+      "captured": "2026-12-29T00:03:33+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "892517f7a36f3f4725ea1e11a3614330a4058e4a79e2d08822ac29a2a1cae64c"
+    },
+    {
+      "page": 23,
+      "step": 22,
+      "action": "限定场景，让模型起草规则",
+      "role": "editor",
+      "captured": "2026-12-29T00:03:34+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "9daccee152c72452ba03ebb9c7a32221e3f8e6cf039ba531e509bed5c8df6ab1"
+    },
+    {
+      "page": 24,
+      "step": 23,
+      "action": "给独立复测题设置双题用量上限",
+      "role": "editor",
+      "captured": "2026-12-29T00:03:35+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "0af4d03cbb694b9d933324704184f919d8bc5cefed9a6addb8662854d87d9220"
+    },
+    {
+      "page": 25,
+      "step": 24,
+      "action": "确认任务开始生成规则",
+      "role": "editor",
+      "captured": "2026-12-29T00:03:41+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "d4fc2f86609a1bc304d0f473d5f46e34a3a1e8fbb57439336fb554b2c739d2e2"
+    },
+    {
+      "page": 26,
+      "step": 25,
+      "action": "等待原题与新题全部对照结束",
+      "role": "editor",
+      "captured": "2026-12-29T00:03:45+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "47d87b900b1b01509e59931ddd5c9fc022d221dd1ce6379ab2862cdadbe0584a"
+    },
+    {
+      "page": 27,
+      "step": 26,
+      "action": "确认本次只进入待复核队列",
+      "role": "editor",
+      "captured": "2026-12-29T00:03:53+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "85ddc88f5ff4427ed6e16f599bf3a4bf4daa0bdd6af883502065660e497a9c54"
+    },
+    {
+      "page": 28,
+      "step": 27,
+      "action": "核对两道题的原文和发起人权限",
+      "role": "editor",
+      "captured": "2026-12-29T00:03:57+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "9c8fe99dbfed0cc21968690c6e68f5bfcefcaa72e7fe21caa61e7d1e7c9092dc"
+    },
+    {
+      "page": 29,
+      "step": 28,
+      "action": "另一位管理员从首页进入复核",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:03:58+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "42ce6858898e380f247af8b4b021786bcdb587b76169a9334deafc594b791382"
+    },
+    {
+      "page": 30,
+      "step": 29,
+      "action": "先核对用量，再看规则是否保留条件",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:04:00+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "7c054ec1f10a97b62cf105ed2d71a10bc656090fd92a44d77164c7039ec4e494"
+    },
+    {
+      "page": 31,
+      "step": 30,
+      "action": "展开文件、评分和组件版本",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:04:01+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "543d81a189e2fc068a49ccf00c36d0409a7d4a69dc526e4b913b9144622d8386"
+    },
+    {
+      "page": 32,
+      "step": 31,
+      "action": "批准并发布到原智能体",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:04:04+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "a0903a14c3247507a7d67807e8c22ec1daa93b6d469f1a739e27ab05a42f53fe"
+    },
+    {
+      "page": 33,
+      "step": 32,
+      "action": "核对版本顶部已发布",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:04:06+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "ab7e77f69dbd18b09c3c1cb007295bffb8a4a2c82e5f00842677141a068f722f"
+    },
+    {
+      "page": 34,
+      "step": 33,
+      "action": "回到提交人的任务卡查状态",
+      "role": "editor",
+      "captured": "2026-12-29T00:04:07+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "be4f343e2964f71bf4d1981580090c2880409942ac39fe2c2e9dc34c21040542"
+    },
+    {
+      "page": 35,
+      "step": 34,
+      "action": "回到原成员的技能页，确认预加载",
+      "role": "member",
+      "captured": "2026-12-29T00:04:11+08:00",
+      "path": "/settings/agent-skills",
+      "png_sha256": "0fd58dbb11b17b05cb388e8411c57c369db050d2046e95373b27cc57d610ce20"
+    },
+    {
+      "page": 36,
+      "step": 35,
+      "action": "打开原生技能详情，逐字核对",
+      "role": "member",
+      "captured": "2026-12-29T00:04:12+08:00",
+      "path": "/settings/agent-skills",
+      "png_sha256": "304ff449c166fa4ed9380008ddb75485fde11ea75f701811b881eeec9cd1e23d"
+    },
+    {
+      "page": 37,
+      "step": 36,
+      "action": "另开任务，用 C-21 验证发布效果",
+      "role": "member",
+      "captured": "2026-12-29T00:04:14+08:00",
+      "path": "/chat",
+      "png_sha256": "7ba2ac71bd83a79cd7565f9d7c418d71712a98cf50eb27f0794a0158c704daf4"
+    },
+    {
+      "page": 38,
+      "step": 37,
+      "action": "等待时看到“对话 default”怎么办",
+      "role": "member",
+      "captured": "2026-12-29T00:16:34+08:00",
+      "path": "/chat/010135ff-8123-46fd-baf5-eeb145389f09",
+      "png_sha256": "f9afe4fed7e94f2ae0906bdf8f045754ebc99a07be6a527ef293e7c119e2f246"
+    },
+    {
+      "page": 39,
+      "step": 38,
+      "action": "先分清子会话和成员原话",
+      "role": "editor",
+      "captured": "2026-12-29T00:16:44+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "674675bc7e2616a82214e78c61fc8d13662ad5824b0c6df522aa666409741279"
+    },
+    {
+      "page": 40,
+      "step": 39,
+      "action": "阅读 C-21 的最后答复",
+      "role": "member",
+      "captured": "2026-12-29T00:17:25+08:00",
+      "path": "/chat/010135ff-8123-46fd-baf5-eeb145389f09",
+      "png_sha256": "94bc8778ae403a2070c510683da5396c207fb5f7bedbf6183d88fe394cb27075"
+    },
+    {
+      "page": 41,
+      "step": 40,
+      "action": "通过会话标识定位 C-21 的工具错误",
+      "role": "editor",
+      "captured": "2026-12-29T00:17:39+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "fdc3d745f4c92c010674fdde9c666ddca7ff64ce7499a47cb3d23721f03a1501"
+    },
+    {
+      "page": 42,
+      "step": 41,
+      "action": "把未达标的真实答复登记为不符",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:17:40+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "35e9a501acbbad0ee2beca4384a679bb36419726bc02726a67050d922d14a3de"
+    },
+    {
+      "page": 43,
+      "step": 42,
+      "action": "查看最新复验结果",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:17:42+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "4aef5c244dc9064f3004555b1ec60547605d6ba4624bc7a305f9a811b0aa8220"
+    },
+    {
+      "page": 44,
+      "step": 43,
+      "action": "提交人也能看到“复验不符”",
+      "role": "editor",
+      "captured": "2026-12-29T00:17:42+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "e9d0a7cc94e1f9d38e517ecdc62aa71ac727e6e6186597cad389a953d1c3ef3a"
+    },
+    {
+      "page": 45,
+      "step": 44,
+      "action": "维护后，从成员账号重启运行环境",
+      "role": "member",
+      "captured": "2026-12-29T00:18:00+08:00",
+      "path": "/hub",
+      "png_sha256": "8f51ae4061e791c4eb4cf7988656547e3999e1254298111853c2d6903ff4e73c"
+    },
+    {
+      "page": 46,
+      "step": 45,
+      "action": "确认重启并等待页面恢复",
+      "role": "member",
+      "captured": "2026-12-29T00:18:04+08:00",
+      "path": "/hub",
+      "png_sha256": "a977f73587e20d032803e2184143350bba60132125d3469f47487270fcf9e6cf"
+    },
+    {
+      "page": 47,
+      "step": 46,
+      "action": "为纯问答复试记录工具配置",
+      "role": "member",
+      "captured": "2026-12-29T00:18:21+08:00",
+      "path": "/settings/tools",
+      "png_sha256": "a8b11a47c96344d8ec494e6c15046e8e8ffbd2a6d5e8e6b8443aae29461f7ee9"
+    },
+    {
+      "page": 48,
+      "step": 47,
+      "action": "只在临时问答环境关闭工具",
+      "role": "member",
+      "captured": "2026-12-29T00:18:28+08:00",
+      "path": "/settings/tools",
+      "png_sha256": "30aa769cca288474d5d4c44575c1ef24c1d8e578ba1ac9ef68c06b91936e859d"
+    },
+    {
+      "page": 49,
+      "step": 48,
+      "action": "重新确认技能还在预加载",
+      "role": "member",
+      "captured": "2026-12-29T00:18:30+08:00",
+      "path": "/settings/agent-skills",
+      "png_sha256": "6e0caf97dffbefc5608f4b1c83246ce73b15695c8be9c06e70df8f22bb67de50"
+    },
+    {
+      "page": 50,
+      "step": 49,
+      "action": "换一条新决议，要求按已加载技能作答",
+      "role": "member",
+      "captured": "2026-12-29T00:18:35+08:00",
+      "path": "/chat",
+      "png_sha256": "e9ad925d7cb79633d24762f15b03db9b92eacbc0c838f89dc417ded88929bd7f"
+    },
+    {
+      "page": 51,
+      "step": 50,
+      "action": "技能页显示启用，答复却说“未找到”",
+      "role": "member",
+      "captured": "2026-12-29T00:20:32+08:00",
+      "path": "/chat/f5837bb7-7713-46b1-ac25-f21c95374ed1",
+      "png_sha256": "23f39a9e8b5f585ad4f65beee6a5f41843e679e0ea49ac89b8339f8099321f4b"
+    },
+    {
+      "page": 52,
+      "step": 51,
+      "action": "识别 Skill 查询错误",
+      "role": "editor",
+      "captured": "2026-12-29T00:20:33+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "13af2218f7a6475440ec162098ee1fc8e1c1365c0986c02f57dd87cfa8ea2c0c"
+    },
+    {
+      "page": 53,
+      "step": 52,
+      "action": "为查询失败保留独立的复核记录",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:20:47+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "ef9f1b9e56c30962632abf883aa47fd99a9912c0774f8b0796bb5a052fd6937c"
+    },
+    {
+      "page": 54,
+      "step": 53,
+      "action": "更新技能查看器后重新载入环境",
+      "role": "member",
+      "captured": "2026-12-29T00:21:04+08:00",
+      "path": "/chat",
+      "png_sha256": "93683f028c18085f4476e6f6e8446db222f7ac90850a22ebaf92f9fb38a77839"
+    },
+    {
+      "page": 55,
+      "step": 54,
+      "action": "只改编号，复测同一种问法",
+      "role": "member",
+      "captured": "2026-12-29T00:21:17+08:00",
+      "path": "/chat",
+      "png_sha256": "741ee3b6ea4e8dc88524567b5e99794fab528f2e85f842238f74aecb048fcdda"
+    },
+    {
+      "page": 56,
+      "step": 55,
+      "action": "不要把一段 JSON 当成办理结果",
+      "role": "member",
+      "captured": "2026-12-29T00:23:01+08:00",
+      "path": "/chat/ccf3f27e-0d70-45ba-8b84-b7ddeb87da11",
+      "png_sha256": "02fdd263d59374dee29ba78e3ee96ea8355bd603ed5d41b80a36938f321927ef"
+    },
+    {
+      "page": 57,
+      "step": 56,
+      "action": "从工具事件核实实际是否执行",
+      "role": "editor",
+      "captured": "2026-12-29T00:23:02+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "59e5dddeb6a42497187067f1b943675544b2f8a9ca03899761703c2f0e574940"
+    },
+    {
+      "page": 58,
+      "step": 57,
+      "action": "按办理状态的验收条件判定",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:23:10+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "f9d75f48330b8879dbbc4b0df789b5b5e0bfb92e81ede154887adae5ffe49883"
+    },
+    {
+      "page": 59,
+      "step": 58,
+      "action": "直接在聊天框中选中已发布技能",
+      "role": "member",
+      "captured": "2026-12-29T00:23:19+08:00",
+      "path": "/chat",
+      "png_sha256": "a9b66045cdd040e36724b681e4f08e83b905cf909b16c667500a1aca807a4076"
+    },
+    {
+      "page": 60,
+      "step": 59,
+      "action": "在技能名称后补充业务问题",
+      "role": "member",
+      "captured": "2026-12-29T00:23:24+08:00",
+      "path": "/chat",
+      "png_sha256": "c150a3b664a7031b7173ba8a1e742c02f285e9abacedf57f5da4be492e3cc741"
+    },
+    {
+      "page": 61,
+      "step": 60,
+      "action": "从成员对话核对最终状态词",
+      "role": "member",
+      "captured": "2026-12-29T00:25:08+08:00",
+      "path": "/chat/43e6d4da-9dd5-4240-9d68-cf9db1b8e369",
+      "png_sha256": "5898abaaf0517ea82671d434a59270b27804ddafb01d435c3bec34b864068d7f"
+    },
+    {
+      "page": 62,
+      "step": 61,
+      "action": "核实答复来自同一成员的新会话",
+      "role": "editor",
+      "captured": "2026-12-29T00:25:09+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "32980b5656d24f45e20548c91706209136a02e6609ec872ad74de11475998dfc"
+    },
+    {
+      "page": 63,
+      "step": 62,
+      "action": "在原版本绑定合格的复验样本",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:25:18+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "ade8e83b162ce9a24ff0aae452fac861779dd58e4d36f76eacc3afa94ba0b6e6"
+    },
+    {
+      "page": 64,
+      "step": 63,
+      "action": "查看新保存的复验意见",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:25:19+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "9fe76991ca624a39bc87f1db13bbbbef3a8c3bf01022ed331dbeaedbf8bedec9"
+    },
+    {
+      "page": 65,
+      "step": 64,
+      "action": "查看提交人一侧的复验变化",
+      "role": "editor",
+      "captured": "2026-12-29T00:25:20+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "e4d29dbde5d3267e06ed5cfaedea311605250f908ac9cbb0459a9ae182db51c8"
+    },
+    {
+      "page": 66,
+      "step": 65,
+      "action": "按需要撤回本次上线的技能",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:25:21+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "c8e55d5b233ecdff51c1641cf29727bfbd79dfc8d4f6c16041bef1bb452d10ae"
+    },
+    {
+      "page": 67,
+      "step": 66,
+      "action": "核实已撤回的仍是原版本",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:25:23+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "9b7f3213103b7037d81f434e4f6161e7e566679f440ed62544f0ac6c3bab7f8b"
+    },
+    {
+      "page": 68,
+      "step": 67,
+      "action": "从另一账号复查回滚状态",
+      "role": "editor",
+      "captured": "2026-12-29T00:25:24+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "4a890ca3d19f376693866c9947b31bf83aff9c9e51001bf1dff7cba4acd89ce4"
+    },
+    {
+      "page": 69,
+      "step": 68,
+      "action": "确认原成员工作区已停用技能",
+      "role": "member",
+      "captured": "2026-12-29T00:25:28+08:00",
+      "path": "/settings/agent-skills",
+      "png_sha256": "3a2fff03e4f1284b1b9602ed044aa587579dbed9a567c216002d80e574dbf33e"
+    },
+    {
+      "page": 70,
+      "step": 69,
+      "action": "核对高级设置里的预加载开关",
+      "role": "member",
+      "captured": "2026-12-29T00:25:29+08:00",
+      "path": "/settings/agent-skills",
+      "png_sha256": "56b636cc8e5b06c8ea65f0b3ebfaa7dc5ec06047a46510d264c36319649c1365"
+    },
+    {
+      "page": 71,
+      "step": 70,
+      "action": "给原智能体建立每日计划",
+      "role": "editor",
+      "captured": "2026-12-29T00:25:30+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "f6838e88acad67cd2f00afe53f2a07ddf6e14557f9a535d1d861dc740533e129"
+    },
+    {
+      "page": 72,
+      "step": 71,
+      "action": "将同一限额方法用于每日任务",
+      "role": "editor",
+      "captured": "2026-12-29T00:25:31+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "b057d3bd1a69c407bf91045b8fa6ff7f028f78f4935e28fe47f9dd7b79f9b67e"
+    },
+    {
+      "page": 73,
+      "step": 72,
+      "action": "确认自动计划已启用",
+      "role": "editor",
+      "captured": "2026-12-29T00:25:32+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "ef6cd96c127c8c81d774d67692522677092ce5cd8d8b015020ea772bf0889f07"
+    },
+    {
+      "page": 74,
+      "step": 73,
+      "action": "识别本机模型正在加载的提示",
+      "role": "editor",
+      "captured": "2026-12-29T00:25:34+08:00",
+      "path": "http://127.0.0.1:18227/health",
+      "png_sha256": "253ca44c06b0cd43cfffb55e94e7c43c9c292c617e0af4084cb80c525de00b6c"
+    },
+    {
+      "page": 75,
+      "step": 74,
+      "action": "确认健康后再验证新对话",
+      "role": "editor",
+      "captured": "2026-12-29T00:25:37+08:00",
+      "path": "http://127.0.0.1:18227/health",
+      "png_sha256": "042bdadcab03e1fa00f11bd54bb2a8829f5c0e76a3603527ca81d316db0ce0b3"
+    },
+    {
+      "page": 76,
+      "step": 75,
+      "action": "回滚后新建 D-23 对话",
+      "role": "member",
+      "captured": "2026-12-29T00:25:40+08:00",
+      "path": "/chat",
+      "png_sha256": "b46985c4a242d37b1fc1426ff6228e9ef499b5312d705c19a4a82a9e5de767fc"
+    },
+    {
+      "page": 77,
+      "step": 76,
+      "action": "读取模型恢复后的第一条业务答复",
+      "role": "member",
+      "captured": "2026-12-29T00:27:17+08:00",
+      "path": "/chat/783c241c-db66-4878-bdf6-a6266a3375fc",
+      "png_sha256": "f1d2a1c6893f8752ad2630c5b09c5feaf3a9c910a1f3289e1a169c92c516f3c3"
+    },
+    {
+      "page": 78,
+      "step": 77,
+      "action": "同步回合，让计划匹配当天的样本",
+      "role": "editor",
+      "captured": "2026-12-29T00:27:19+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "d47e76943cc03a9e0d109c8a3f337c570e8d6b6ae546741d248df9a7527eef91"
+    },
+    {
+      "page": 79,
+      "step": 78,
+      "action": "从复核账号确认是新问题触发",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:27:20+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "866c3c6e22a2f86782f2f3311dd0d8ac2b739422128dcd9d6f41ce03f5640790"
+    },
+    {
+      "page": 80,
+      "step": 79,
+      "action": "核对回滚后答复的来源",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:27:21+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "e012e449fd571b17a77cbd2831da98b914556b468fbdb1de87762ca4b5b97134"
+    },
+    {
+      "page": 81,
+      "step": 80,
+      "action": "检查计划为什么没有送给复核人",
+      "role": "editor",
+      "captured": "2026-12-29T00:28:52+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "6282014189015d3cb8007ba5549aadbbf3c24e03c17b68b45d244174c60e11aa"
+    },
+    {
+      "page": 82,
+      "step": 81,
+      "action": "先停用原演练计划",
+      "role": "editor",
+      "captured": "2026-12-29T00:28:53+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "bac2301de18dde62ca3c504a4349356b5a8896fa43939292b696219bf9583b39"
+    },
+    {
+      "page": 83,
+      "step": 82,
+      "action": "查阅超过预算的版本",
+      "role": "editor",
+      "captured": "2026-12-29T00:28:55+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "a8a4a90c341485f06c13cfcab80df4b7285f52bd5117ce91e11faa7931a8114b"
+    },
+    {
+      "page": 84,
+      "step": 83,
+      "action": "补齐业务条件，保存新标注",
+      "role": "editor",
+      "captured": "2026-12-29T00:28:56+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "d01d377ca05f1c1d589545cd0a7f7ce899901d7d188a1fa1d46cc8e04dc949ce"
+    },
+    {
+      "page": 85,
+      "step": 84,
+      "action": "给新标注配置独立验证计划",
+      "role": "editor",
+      "captured": "2026-12-29T00:28:57+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "a7c5bc64f886da5348354a706038235959bb3c3bcaf7b3616a127cd16b5e738c"
+    },
+    {
+      "page": 86,
+      "step": 85,
+      "action": "确认仍按同样预算复测",
+      "role": "editor",
+      "captured": "2026-12-29T00:28:58+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "bd65e16dc26ec31aec792f2f0a22841244044605773185ceb0757c366bbf005f"
+    },
+    {
+      "page": 87,
+      "step": 86,
+      "action": "区分两条计划的开关",
+      "role": "editor",
+      "captured": "2026-12-29T00:28:59+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "3e1c9d89e067df12523f7bae5799581aae6370afca8a2360e89c2cbb63cc2fcf"
+    },
+    {
+      "page": 88,
+      "step": 87,
+      "action": "复盘意见补充后，仍检查实际用量",
+      "role": "editor",
+      "captured": "2026-12-29T00:29:25+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "aa00bf97b80b76dfaa401851c535b5d6c6dc0adf9aebe18ff10be5655a9f18c1"
+    },
+    {
+      "page": 89,
+      "step": 88,
+      "action": "把笼统的建议改成一条可执行条件",
+      "role": "editor",
+      "captured": "2026-12-29T00:29:25+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "0a6e16af55f3de5fd5bdf1d96a729fe5a6152ef50cbf51d7dd9914f474b67c6c"
+    },
+    {
+      "page": 90,
+      "step": 89,
+      "action": "只为校正后的样本再做一次试验",
+      "role": "editor",
+      "captured": "2026-12-29T00:29:27+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "87b23446f1503d648dd7abaa289012c6d6dcc26e7473153c37c3ec9338e60958"
+    },
+    {
+      "page": 91,
+      "step": 90,
+      "action": "保持同一组复测题和限额",
+      "role": "editor",
+      "captured": "2026-12-29T00:29:28+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "dacefc06baa78f5df7d9fabb80b1949a8d85169991e619c344dee09293016cce"
+    },
+    {
+      "page": 92,
+      "step": 91,
+      "action": "仅保留最后一条演练计划启用",
+      "role": "editor",
+      "captured": "2026-12-29T00:29:29+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "8efdc135bc4b940a5486ebbda482998ef7036cf8a26dbd3b156e741646fafa61"
+    },
+    {
+      "page": 93,
+      "step": 92,
+      "action": "确认合格版本进入待复核",
+      "role": "editor",
+      "captured": "2026-12-29T00:29:44+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "d33fb0937f188aba04e31531161309b6c272842ba2d66b48e73546180bd3d5ae"
+    },
+    {
+      "page": 94,
+      "step": 93,
+      "action": "在复核人的待办中定位 D-23",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:29:45+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "31288f0904a14208eed321d93a08786b09f86b5e3890281140466e32910912c9"
+    },
+    {
+      "page": 95,
+      "step": 94,
+      "action": "复查人工校正后的第三次对照",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:29:46+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "fe6edbb68e56110e9362f5b3ce400a7601c10f82544710d9cd1871222e440b12"
+    },
+    {
+      "page": 96,
+      "step": 95,
+      "action": "只做演练时，选择驳回",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:29:50+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "eee01dea566a421d750f1ba9ac3799fbcf4fc1d12e56548671a8e6aac48246f2"
+    },
+    {
+      "page": 97,
+      "step": 96,
+      "action": "确认已驳回的候选未发布",
+      "role": "reviewer",
+      "captured": "2026-12-29T00:29:52+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "0d1f18f82ea7753d57255a62b119877f343f31e145117db27e10d11aadfae5b4"
+    },
+    {
+      "page": 98,
+      "step": 97,
+      "action": "核对任务卡同步为已驳回",
+      "role": "editor",
+      "captured": "2026-12-29T00:29:53+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "8318d0f2ef48c17ca357739e42d7d0f0279793d68ee982eda245ee7f4f91cb5c"
+    },
+    {
+      "page": 99,
+      "step": 98,
+      "action": "停止演练计划，避免次日继续调用",
+      "role": "editor",
+      "captured": "2026-12-29T00:29:54+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "1745c3d37f25ac4fdfccf4c6d2dd11e7c9cea7640894c6ad2edb687df5ffc8f6"
+    },
+    {
+      "page": 100,
+      "step": 99,
+      "action": "按“待处理”筛出今天还没分类的记录",
+      "role": "editor",
+      "captured": "2026-12-29T00:29:55+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "d8df5e47a296780bfc777707dce6ccadc6452db659b6268a6badadeb2a0ca7c0"
+    },
+    {
+      "page": 101,
+      "step": 100,
+      "action": "将 C-25 标为可复用",
+      "role": "editor",
+      "captured": "2026-12-29T00:30:01+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "4c1a4fa24bb1eddff351e285a5e1cec1c5b5d4a221773144b0ca970ccd36829a"
+    },
+    {
+      "page": 102,
+      "step": 101,
+      "action": "把不合格的成员问答留给后续改进",
+      "role": "editor",
+      "captured": "2026-12-29T00:30:03+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "02533aeb66e579c1337d90d533899dafe2af880aba6d1e08d058638c7bd23d39"
+    },
+    {
+      "page": 103,
+      "step": 102,
+      "action": "略过同一次转交的两条子会话",
+      "role": "editor",
+      "captured": "2026-12-29T00:30:06+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "e6f79becee4e82bf391f553f6e1f9daa02a117b58d96cc1b1c1979c114a2c545"
+    },
+    {
+      "page": 104,
+      "step": 103,
+      "action": "确认没有未分类记录",
+      "role": "editor",
+      "captured": "2026-12-29T00:30:08+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "b1fb49de49dcc608c561efde4572c28e534655881b46a9c4415ee3af5fd6fce1"
+    },
+    {
+      "page": 105,
+      "step": 104,
+      "action": "在全部记录中核对最新处理结果",
+      "role": "editor",
+      "captured": "2026-12-29T00:30:09+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "b12ac67290b60c8936f2ff36b0095294d1537df83beeb4d096959c1c63082049"
+    },
+    {
+      "page": 106,
+      "step": 105,
+      "action": "滚动到底部检查子会话和原版本",
+      "role": "editor",
+      "captured": "2026-12-29T00:30:21+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "b2dfbe0198026c5e813e97700b516d66d706654dffd90a111a766ff738b2be47"
+    },
+    {
+      "page": 107,
+      "step": 106,
+      "action": "用汇总区做最后一次交班核对",
+      "role": "editor",
+      "captured": "2026-12-29T00:30:22+08:00",
+      "path": "/hub/evolution#daily",
+      "png_sha256": "52c129c8d7cd153cad8fbac40443675d52d6955f6454c367bca6f48ab2d512a7"
+    }
+  ],
+  "extra_checks": [
+    "runtime_compat",
+    "daily_browser (fixture, separate run)"
+  ],
+  "distinct_member_chats": 6,
+  "daily_post_2xx": 51,
+  "reported_issues": [
+    "C-21 timeout on self-delegation",
+    "C-22 Skill viewer miss",
+    "C-24 tool-shaped text with zero actual calls"
+  ],
+  "retest": {
+    "B-19": {
+      "tokens": {
+        "base": 159,
+        "candidate": 156,
+        "draft": 252
+      },
+      "matches": {
+        "base": 0,
+        "candidate": 2
+      }
+    }
+  }
+}

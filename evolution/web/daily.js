@@ -192,6 +192,28 @@
         act('newplan', '新建计划', '', 'primary'),
     )
   }
+  function profilePicker(config) {
+    const mode = config.profile || 'standard'
+    return '<label>复测策略<select id="tr-profile">' +
+      option('standard', '标准 · 保留完整说明', mode === 'standard') +
+      option('concise', '精简 · 条件明确时压缩状态规则', mode === 'concise') +
+      option('budget', '限额 · 精简且双题总量不得高于基线', mode === 'budget') +
+      '</select></label>' +
+      note('精简模式只合并范围已写入条件的单条状态规则，保留已有规则。限额模式缺用量回执也会停止送审。')
+  }
+  function costView(rev) {
+    const cost = rev.result.tokens
+    if (!cost) return ''
+    const delta = cost.delta
+    const label = delta == null ? '用量未报全' : delta === 0 ? '持平' :
+      (delta > 0 ? '多用 ' : '少用 ') + fmt(Math.abs(delta)) + ' Token'
+    return '<div class="tr-cost">' +
+      strip(tag(rev.spec.compact ? '条件已精简' : '完整说明'), rev.spec.profile === 'budget' ? tag('双题限额') : '',
+            tag(label, delta === null || delta > 0 ? 'warn' : '')) +
+      note('双题基线 ' + (cost.base ?? '未知') + ' · 候选 ' + (cost.candidate ?? '未知') +
+        ' Token' + (rev.result.automatic ? ' · 起草另计 ' + (cost.draft ?? '未知') + ' Token' : '') +
+        ' · 不含成员会话') + '</div>'
+  }
   function planEdit(id) {
     const p = inbox.auto.policies.find((p) => p.id === id)
     const cfg = p?.config || {}
@@ -225,7 +247,7 @@
         field('must', '原问题的回答必须包含', '统一状态词', cfg.must) +
         field('avoid', '两题均不得出现（可选）', '', cfg.avoid) +
         field('probe', '独立复测题', '请使用不同事实，避免把答案写进问题。', cfg.probe, 3) +
-        field('expected', '新题回答必须包含', '', cfg.expected) +
+        field('expected', '新题回答必须包含', '', cfg.expected) + profilePicker(cfg) +
         note(
           '一轮最多请求内网模型 5 次。外部工具异常、空答案和已满足条件的回合不会生成技能。请使用有权处理的工作区。',
         ) +
@@ -233,7 +255,7 @@
     )
   }
   function collect() {
-    const data = { model: model() }
+    const data = { model: model(), profile: value('profile') }
     for (const key of ['title', 'must', 'probe', 'expected', 'avoid']) {
       data[key] = value(key)
       if (!data[key] && key !== 'avoid') {
@@ -539,7 +561,7 @@
       ' · ' +
       esc(date(rev.created)) +
       '</summary>' +
-      line(s.title, s.rule) +
+      line(s.title, s.compact ? '原始规则　' + s.rule : s.rule) + costView(rev) +
       evidenceView(rev) +
       (rev.result.reason ? note(rev.result.reason) : '') +
       note(
@@ -672,9 +694,9 @@
               : '') +
             field('probe', '另给一道同类新题', '使用不同事实，不要把答案写进问题。', spec.probe, 2) +
             field('expected', '新题回答必须包含', '填写可以逐字检查的结果', spec.expected) +
-            field('avoid', '两题均不得出现（可选）', '例如 已办结', spec.avoid) +
+            field('avoid', '两题均不得出现（可选）', '例如 已办结', spec.avoid) + profilePicker(spec) +
             note(
-              '基线使用通用说明和本中心已发布规则。候选再加本条规则。共调用模型 4 次，不执行用户工具。候选两题通过且基线至少漏一题，交另一位管理员批准。',
+              '基线使用通用说明和本中心已发布规则。首个精简候选用完整条件替换通用说明，其余候选叠加新规则。共调用模型 4 次，不执行用户工具。候选两题通过且基线至少漏一题，交另一位管理员批准。',
             ) +
             note('自动优化会根据已保存的复盘意见另行生成规则，无需填写规则。已有手写规则请选人工送审。') +
             strip(act('auto', '自动优化并复测', '', 'primary'), act('evaluate', '评测并送审')))
@@ -854,7 +876,7 @@
       return message('已生成草案，请核对后再评测。' + (r.tokens == null ? '' : r.tokens + ' Token'))
     }
     if (op === 'evaluate') {
-      const data = { model: model(), version: selected.version }
+      const data = { model: model(), version: selected.version, profile: value('profile') }
       for (const key of ['title', 'rule', 'must', 'probe', 'expected', 'avoid']) {
         data[key] = value(key)
         if (!data[key] && key !== 'avoid') {
@@ -938,7 +960,7 @@
     selected = null
   })
   window.traceDesk = {
-    running: () => inbox?.auto.jobs.some((j) => progress.includes(j.state)),
+    running: () => inbox?.auto.jobs.some((j) => progress.includes(j.state) || ['review','publishing','reverting'].includes(j.state)),
     load: () => request('?' + new URLSearchParams(filter)),
     view,
   }

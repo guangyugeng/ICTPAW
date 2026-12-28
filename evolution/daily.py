@@ -2,6 +2,7 @@
 
 import json
 import logging
+import re
 import threading
 from datetime import datetime
 from uuid import uuid4
@@ -10,7 +11,7 @@ from fastapi import Depends
 from starlette.concurrency import run_in_threadpool
 
 from . import partners
-from .autopilot import Pilot, cross_case, install_routes, run_row
+from .autopilot import Pilot, cross_case, install_routes, run_row, profile
 from .bridge import Pool
 from .native import LOCAL, Runtime, clean, segment, stamp, turns, uid
 from .qdata.scores import tracer_score_from_feedback
@@ -113,7 +114,31 @@ def skill_text(name, spec):
     )
 
 
+def compact_rule(spec):
+    """Only fold one explicit conditional, with an exact scope prefix and literal status."""
+    match = re.fullmatch(r"当([^。！？；\n→]+)时，必须回复([^。！？；\n→]+)。?", spec["rule"])
+    if not match or not match[1].startswith(spec["title"]):
+        return None
+    if match[2] != spec["must"] or spec["must"] != spec["expected"]:
+        return None
+    if not re.fullmatch(r"[\w -]{1,32}", match[2]) or match[2] in match[1]:
+        return None
+    return match[1] + "→" + match[2]
+
+
+def token_cost(rows, draft=None):
+    def total(key):
+        numbers = [line[key].get("tokens") for line in rows]
+        return sum(numbers) if all(type(t) is int and t > 0 for t in numbers) else None
+
+    base, candidate = total("base"), total("candidate")
+    delta = None if base is None or candidate is None else candidate - base
+    return dict(base=base, candidate=candidate, delta=delta, draft=draft)
+
+
 def instruction(spec):
+    if spec.get("compact"):
+        return compact_rule(spec)
     return "适用范围：" + spec["title"] + "。仅在该范围内执行以下规则。\n" + spec["rule"]
 
 
@@ -380,7 +405,7 @@ class Daily:
         with self.db.tx(False) as c:
             row = read_turn(c, key)
             row["auto"] = [
-                run_row(r)
+                run_row(r, c)
                 for r in c.execute(
                     "SELECT * FROM auto_runs WHERE tid=? ORDER BY created DESC,rowid DESC LIMIT 10",
                     (key,),
@@ -523,6 +548,8 @@ class Daily:
             "必含和禁用内容冲突",
         )
         check("\n" not in spec["title"] and "\r" not in spec["title"], "范围需写在一行")
+        spec["profile"] = profile(b)
+        spec["compact"] = spec["profile"] != "standard" and compact_rule(spec) is not None
         spec["model"] = b["model"]
         check(spec["model"] in self.native.models(user), "请选择可用的 Hub 内网模型")
         ident = uuid4().hex
@@ -550,6 +577,11 @@ class Daily:
         base = "你是办公助手。根据用户材料给出准确简洁的回答。" + "".join(
             "\n" + instruction(json.loads(x[1])) for x in live
         )
+        # A self-contained conditional replaces only the generic fallback prompt.
+        # Never drop previously deployed rules, change a question or share its response.
+        candidate = (
+            instruction(spec) if spec["compact"] and not live else base + "\n" + instruction(spec)
+        )
         rows = []
         for question, must in (
             (row["question"], spec["must"]),
@@ -558,7 +590,7 @@ class Daily:
             line = dict(question=question, must=must, avoid=spec["avoid"])
             for version, prompt in (
                 ("base", base),
-                ("candidate", base + "\n" + instruction(spec)),
+                ("candidate", candidate),
             ):
                 if job:
                     with self.db.tx(False) as c:
@@ -584,7 +616,16 @@ class Daily:
         elif passed and not comparison["passed"]:
             reason = "TeamEvolver 未确认候选优于基线，请核对两道题的质量和用量"
             passed = False
+        cost = token_cost(rows, job["report"].get("draft_tokens") if job else None)
+        if (
+            passed
+            and spec["profile"] == "budget"
+            and (cost["delta"] is None or cost["delta"] > 0)
+        ):
+            passed = False
+            reason = "候选双题用量超过基线或回执不完整，按预算限制停止送审"
         result = dict(
+            tokens=cost,
             rows=rows,
             judge=judge,
             reason=reason,
@@ -654,6 +695,9 @@ class Daily:
                     and result.get("versions") == partners.versions(),
                     "旧版本或评测证据变更，请驳回并复测",
                 )
+                if pre["spec"].get("profile") == "budget":
+                    delta = token_cost(result["rows"])["delta"]
+                    check(delta is not None and delta <= 0, "超过复测预算或缺少用量回执")
                 partners.verify("agent-insight")
                 check(
                     not cross_case(result["rows"], pre["spec"]),

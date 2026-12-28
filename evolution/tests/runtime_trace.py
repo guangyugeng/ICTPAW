@@ -92,7 +92,7 @@ class Endpoint(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
-def run(tmp, ui=False, demo=False, local_model=None):
+def run(tmp, ui=False, demo=False, local_model=None, fresh=False):
     for key in list(os.environ):
         if key.startswith("EVO_MODEL"):
             os.environ.pop(key)
@@ -190,7 +190,11 @@ def run(tmp, ui=False, demo=False, local_model=None):
             dict(
                 connection_id=con["id"],
                 upstream_model=local_model[1] if local_model else "fixture",
-                name="LoopbackModel" if local_model else "TraceFixture",
+                name=(
+                    "Qwen3-1.7B" if fresh and local_model[1] == "qwen3-1.7b" else "LoopbackModel"
+                )
+                if local_model
+                else "TraceFixture",
                 input_token_limit=32000 if local_model else 64000,
                 output_token_limit=260 if local_model else 400,
                 supports_tool_calling=True,
@@ -204,6 +208,16 @@ def run(tmp, ui=False, demo=False, local_model=None):
             ),
             method="PUT",
         )
+        if fresh:
+            if not local_model or not (sys.stdout.isatty() and sys.stdin.isatty()):
+                raise RuntimeError("Use a private terminal and a real loopback model")
+            print("空白工作区。所有对话均需从浏览器发送。", url + "/")
+            print("请勿共享此终端，临时口令仅用于当前测试。")
+            for name, secret in passwords.items():
+                print(name, secret)
+            while input("输入 q 停止测试并清理临时数据 > ").strip() != "q":
+                pass
+            return
         daily(actor=2, code=403)
         print("Starting native user Runtime", flush=True)
         deadline = time.monotonic() + 190
@@ -391,21 +405,33 @@ if __name__ == "__main__":
     flags.add_argument(
         "--demo", action="store_true", help="Keep isolated Hub open for interactive practice"
     )
+    flags.add_argument(
+        "--fresh",
+        action="store_true",
+        help="Start with no chats and no active member model. Private interactive terminal only.",
+    )
     parser.add_argument(
         "--local-model",
         nargs=2,
         metavar=("PORT", "NAME"),
-        help="With --demo only, use an already running, keyless loopback chat provider on the specified port",
+        help="With --demo or --fresh, use an already running, keyless loopback chat provider on the specified port",
     )
     args = parser.parse_args()
     if args.local_model:
         port, name = args.local_model
-        if not args.demo or not port.isdecimal() or not 0 < int(port) < 65536 or not name.strip():
-            parser.error("Use --demo --local-model PORT NAME")
+        if (
+            not (args.demo or args.fresh)
+            or not port.isdecimal()
+            or not 0 < int(port) < 65536
+            or not name.strip()
+        ):
+            parser.error("Use --fresh or --demo with --local-model PORT NAME")
         args.local_model = (f"http://127.0.0.1:{int(port)}/v1", name)
-    if args.demo and not (sys.stdout.isatty() and sys.stdin.isatty()):
-        raise SystemExit("Use --demo only in a private interactive terminal")
+    if args.fresh and not args.local_model:
+        parser.error("--fresh requires --local-model PORT NAME")
+    if (args.fresh or args.demo) and not (sys.stdout.isatty() and sys.stdin.isatty()):
+        raise SystemExit("Use --demo or --fresh only in a private interactive terminal")
     if args.ui and sys.stdout.isatty():
         raise SystemExit("Use the daily_browser runner")
     with tempfile.TemporaryDirectory() as tmp:
-        run(tmp, ui=args.ui, demo=args.demo, local_model=args.local_model)
+        run(tmp, ui=args.ui, demo=args.demo, local_model=args.local_model, fresh=args.fresh)

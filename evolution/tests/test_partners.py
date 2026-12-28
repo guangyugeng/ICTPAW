@@ -3,7 +3,7 @@
 import asyncio
 import tempfile
 import unittest
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -85,8 +85,46 @@ class Automation(unittest.IsolatedAsyncioTestCase):
             self.d.decide("editor", candidate["id"], req)
         self.d.decide("reviewer", candidate["id"], req)
         self.assertTrue(self.feed.deployed[candidate["name"]]["preload"])
+        self.assertEqual(self.status()["state"], "live")
+        self.assertEqual(self.d.inbox("editor", day="all")["auto"]["jobs"][0]["state"], "live")
         self.d.decide("reviewer", candidate["id"], dict(action="rollback", note="验收完毕"))
         self.assertFalse(self.feed.deployed[candidate["name"]]["enabled"])
+        self.assertEqual(self.status()["state"], "withdrawn")
+        self.assertEqual(self.status()["run_state"], "review")
+        item = self.d.inbox("editor", day="all")["auto"]["jobs"][0]
+        self.assertEqual(item["state"], "withdrawn")
+        self.assertNotIn("等待", item["message"])
+
+    async def test_rejected_card_and_independent_resubmission(self):
+        self.p.submit("editor", self.key, self.cfg)
+        await self.p.once()
+        rid = self.status()["report"]["revision"]
+        self.d.decide("reviewer", rid, dict(action="reject", note="须更正"))
+        self.assertEqual(self.status()["state"], "rejected")
+        cfg = dict(self.cfg, version=self.d.detail(self.key)["version"])
+        self.p.submit("editor", self.key, cfg)
+        await self.p.once()
+        jobs = self.d.inbox("editor", day="all")["auto"]["jobs"]
+        self.assertEqual([j["state"] for j in jobs], ["review", "rejected"])
+        self.assertEqual(jobs[1]["revision"], rid)
+
+    async def test_budget_blocks_even_if_quality_wins(self):
+        self.p.submit("editor", self.key, dict(self.cfg, profile="budget"))
+        original = self.feed.infer
+
+        async def expensive(*args):
+            result = await original(*args)
+            if "适用范围" in args[2]:
+                result["tokens"] = 30
+            return result
+
+        with patch.object(self.feed, "infer", expensive):
+            await self.p.once()
+        rev = self.d.detail(self.key)["changes"][0]
+        self.assertEqual(rev["state"], "blocked")
+        self.assertIn("预算", rev["result"]["reason"])
+        self.assertEqual(rev["result"]["tokens"]["delta"], 42)
+        self.assertFalse(self.feed.deployed)
 
     async def test_no_auto_fix_for_infra_failure(self):
         self.feed.chats["failed"] = messages(self.feed.when, status="failed")
@@ -121,9 +159,16 @@ class Automation(unittest.IsolatedAsyncioTestCase):
     async def test_paused_schedule_and_late_label(self):
         cfg = dict(self.cfg, minute=510)
         plan = self.p.configure("editor", cfg)
-        t = datetime.now(LOCAL)
-        self.assertEqual(self.p.schedule(t.replace(hour=8, minute=29)), 0)
-        self.assertEqual(self.p.schedule(t.replace(hour=23, minute=59, second=59)), 1)
+        # A turn completed just before midnight is still eligible the next morning.
+        t = datetime(2026, 12, 29, 8, 30, tzinfo=LOCAL)
+        previous = t - timedelta(hours=8, minutes=31)
+        with self.d.db.tx() as c:
+            c.execute(
+                "UPDATE turns SET at=?, day=? WHERE id=?",
+                (int(previous.timestamp()), previous.date().isoformat(), self.key),
+            )
+        self.assertEqual(self.p.schedule(t - timedelta(seconds=1)), 0)
+        self.assertEqual(self.p.schedule(t), 1)
         self.p.pause("other", plan["id"], dict(version=1))
         self.assertFalse(await self.p.once())
         self.assertEqual(self.status()["state"], "cancelled")

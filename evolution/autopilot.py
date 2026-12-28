@@ -58,8 +58,65 @@ def policy_row(row):
     return dict(row) | {"config": json.loads(row["config"])}
 
 
-def run_row(row):
-    return policy_row(row) | {"report": json.loads(row["report"])}
+# Bind to the specific revision, never to the newest revision for a turn.
+# Do not rewrite the immutable end-of-evaluation record during approval.
+STATUS = {
+    "live": "已发布到原智能体，等待新会话复验",
+    "rejected": "复核人已驳回，未发布",
+    "withdrawn": "已撤回，技能及预加载已停用",
+    "attention": "运行端状态未确认，请检查并恢复",
+    "publishing": "正在核对发布结果",
+    "reverting": "正在核对撤回结果",
+}
+JOB_VIEW = """
+ FROM auto_runs a LEFT JOIN improvements i
+ ON i.id=json_extract(a.report,'$.revision') AND a.tid=i.tid AND a.source=i.source
+ LEFT JOIN trace_verifications v ON v.id=(
+     SELECT id FROM trace_verifications WHERE revision=i.id ORDER BY id DESC LIMIT 1)
+"""
+JOB_FIELDS = """a.id,a.tid,a.source,a.state,a.updated,a.policy,
+ json_extract(a.config,'$.title') title,json_extract(a.report,'$.message') message,
+ i.id revision,i.state disposition,i.updated changed,
+ json_extract(v.feedback,'$.value') verified,v.at checked_at"""
+
+
+def present(row):
+    value = dict(row)
+    stage = value["state"]
+    value["run_state"] = stage
+    if stage == "review":
+        state = value.get("disposition")
+        if state != "review":
+            message = STATUS.get(state, "未找到对应版本，请核对版本记录")
+            if state == "live" and value.get("verified"):
+                message = (
+                    "已发布，复验通过" if value["verified"] == "like" else "已发布，复验不符"
+                )
+            value.update(
+                state=state or "error",
+                message=message,
+                updated=max(value.get(k) or 0 for k in ("updated", "changed", "checked_at")),
+            )
+    return value
+
+
+def run_row(row, c=None):
+    value = policy_row(row) | {"report": json.loads(row["report"])}
+    if c is not None:
+        shown = present(
+            c.execute(
+                "SELECT " + JOB_FIELDS + JOB_VIEW + " WHERE a.id=?", (row["id"],)
+            ).fetchone()
+        )
+        value.update(shown)
+        value["report"]["message"] = shown["message"]
+    return value
+
+
+def profile(body):
+    value = body.get("profile", "standard")
+    require(value in ("standard", "concise", "budget"), "未知复测模式")
+    return value
 
 
 def check_body(body):
@@ -81,6 +138,7 @@ def check_body(body):
         "必含和禁用内容冲突",
     )
     data["model"] = body["model"]
+    data["profile"] = profile(body)
     return data
 
 
@@ -133,11 +191,14 @@ class Pilot:
             )
         ]
         jobs = [
-            dict(v)
+            present(v)
             for v in c.execute(
-                """SELECT id,tid,source,state,updated,policy,json_extract(config,'$.title') title,
-         json_extract(report,'$.message') message FROM auto_runs WHERE (?='' OR source=?)
-         ORDER BY CASE WHEN state IN ('queued','diagnosing','drafting','retesting') THEN 0 ELSE 1 END,updated DESC,rowid DESC LIMIT 50""",
+                "SELECT "
+                + JOB_FIELDS
+                + JOB_VIEW
+                + """ WHERE (?='' OR a.source=?)
+                ORDER BY CASE WHEN a.state IN ('queued','diagnosing','drafting','retesting')
+                THEN 0 ELSE 1 END,a.updated DESC,a.rowid DESC LIMIT 50""",
                 (source, source),
             )
         ]
@@ -431,7 +492,7 @@ def install_routes(api, admin, pilot):
         from .daily import one
 
         with pilot.db.tx(False) as c:
-            return run_row(one(c, "SELECT * FROM auto_runs WHERE id=?", key))
+            return run_row(one(c, "SELECT * FROM auto_runs WHERE id=?", key), c)
 
     @api.post("/daily/auto/{key}/cancel")
     def cancel(key: str, user=Depends(admin)):

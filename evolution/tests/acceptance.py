@@ -78,6 +78,8 @@ def main():
     checks = [
         ("transactions", ["unittest", "evolution.tests.test_store"]),
         ("daily", ["unittest", "evolution.tests.test_daily"]),
+        ("retest", ["unittest", "evolution.tests.test_retest"]),
+        ("self-call", ["unittest", "evolution.tests.test_guard"]),
         ("upstream", ["unittest", "evolution.tests.test_partners"]),
         ("hub", ["evolution.tests.integration"]),
     ]
