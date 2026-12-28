@@ -27,4 +27,5 @@ uv pip install --offline --no-python-downloads --python "$py" --no-index --only-
 uv pip check --offline --python "$py"
 "$py" -m evolution.slots --python "$PYTHON311" --wheels "$WHEELHOUSE" q2 s2 j2 e2
 "$py" -m evolution.registry a1 --source "$ARSI_HOME" --revision "$ARSI_COMMIT" --node "$NODE_BIN"
+EVO_SLOTS=q2,s2,j2,e2,a1 "$py" -B -m evolution.partners
 EVO_SLOTS=q2,s2,j2,e2,a1 "$py" -u -m evolution.flow

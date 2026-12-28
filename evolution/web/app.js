@@ -1198,7 +1198,7 @@ async function start() {
     if (!me || busy || m.open || document.hidden || polling) return
     polling = true
     try {
-      if (route() === 'daily' && Date.now() - lastDaily >= 60000 &&
+      if (route() === 'daily' && Date.now() - lastDaily >= (window.traceDesk.running() ? 3000 : 60000) &&
           !document.querySelector('dialog[open],body.tr-wait,#content select:focus,#content input:focus')) {
         lastDaily = Date.now()
         await refresh()

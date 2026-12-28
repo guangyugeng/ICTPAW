@@ -114,6 +114,7 @@ def turns(source, chat, messages):
                     dict(
                         type=kind,
                         name=clean(name, 80),
+                        at=stamp(meta.get("timestamp")),
                         status=clean(raw.get("state") or m.get("status"), 32),
                     )
                 )

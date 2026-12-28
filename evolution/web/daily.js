@@ -3,6 +3,13 @@
   const modal = document.querySelector('#trace-modal')
   const filter = { day: '', source: '', state: '', flag: '', offset: 0 }
   const names = {
+    queued: '排队中',
+    diagnosing: '诊断中',
+    drafting: '生成规则',
+    retesting: '复测中',
+    error: '处理失败',
+    skipped: '已转人工',
+    cancelled: '已取消',
     pending: '待处理',
     useful: '可复用',
     problem: '待改进',
@@ -40,7 +47,7 @@
       names[v] || v,
       ['review', 'pending'].includes(v)
         ? 'todo'
-        : ['blocked', 'attention', 'problem'].includes(v)
+        : ['blocked', 'attention', 'problem', 'error', 'skipped'].includes(v)
           ? 'warn'
           : '',
     )
@@ -101,6 +108,198 @@
           '</div>',
       )
       .join('')
+  const progress = ['queued', 'diagnosing', 'drafting', 'retesting']
+  const outcome = {
+    candidate: '候选胜出',
+    baseline: '基线胜出',
+    inconclusive: '证据不足',
+    mixed: '有得有失',
+    tie: '持平',
+  }
+  const clock = (m) => [Math.floor(m / 60), m % 60].map((x) => String(x).padStart(2, '0')).join(':')
+  const when = (t) => t.split(':').reduce((n, x) => n * 60 + Number(x), 0)
+  function jobsViewAuto(data) {
+    const { policies, jobs, versions } = data.auto
+    const active = jobs.filter((j) => progress.includes(j.state)).length
+    const text =
+      'Agent Insight ' +
+      versions['agent-insight'].slice(0, 7) +
+      '　/　TeamEvolver ' +
+      versions.teamEvolver.slice(0, 7)
+    const versionNote = note(text + '　·　本机处理，发布需人工复核')
+    const header = strip(
+      '<strong>自动优化</strong>',
+      tag('启用计划 ' + policies.filter((x) => x.enabled).length),
+      active ? tag('处理中 ' + active, 'todo') : '',
+      act('plans', '每日计划'),
+      act('newplan', '新建计划'),
+    )
+    const item = (j) =>
+      '<div class="tr-job">' +
+      badge(j.state) +
+      '<div><b>' +
+      esc(j.title) +
+      '</b>' +
+      note(target(j.source) + ' · ' + date(j.updated) + ' · ' + (j.policy ? '每日计划' : '单次任务')) +
+      note(j.message || '等待本机处理') +
+      '</div>' +
+      strip(
+        act('view', '查看轨迹', j.tid),
+        progress.includes(j.state) ? act('cancelAuto', '取消', j.id) : '',
+      ) +
+      '</div>'
+    return (
+      '<section class="tr-card tr-auto">' +
+      header +
+      versionNote +
+      (jobs.length
+        ? jobs.slice(0, 3).map(item).join('') +
+          (jobs.length > 3
+            ? '<details><summary>更多任务（最近 50 条）</summary>' +
+              jobs.slice(3).map(item).join('') +
+              '</details>'
+            : '')
+        : note(
+            '先从下方打开一条真实轨迹，填好验收条件，点击「自动优化并复测」。也可以按智能体设置每日计划。',
+          )) +
+      '</section>'
+    )
+  }
+  function planList() {
+    const rows = inbox.auto.policies
+      .map(
+        (p) =>
+          '<div class="tr-source"><div><b>' +
+          esc(p.config.title) +
+          '</b> ' +
+          tag(p.enabled ? '已启用' : '已停用', p.enabled ? '' : 'warn') +
+          note(target(p.source) + ' · 每日 ' + clock(p.minute) + ' · 匹配 “' + p.config.keyword + '”') +
+          note('现用模型 ' + p.config.model.name + ' · 原题必含 “' + p.config.must + '”') +
+          '</div>' +
+          strip(
+            p.owner === me.id ? act('editplan', '编辑计划', p.id) : '',
+            p.enabled ? act('pauseplan', '停用计划', p.id) : '',
+          ) +
+          '</div>',
+      )
+      .join('')
+    nav(
+      '每日自动优化计划',
+      note(
+        '按当前来源筛选。每天到点后从近 24 小时选择一条未满足标准的回合，优先取已标问题。每条计划每天最多一次。可在有新会话后点立即同步。',
+      ) +
+        (rows || note('当前来源尚无计划。')) +
+        act('newplan', '新建计划', '', 'primary'),
+    )
+  }
+  function planEdit(id) {
+    const p = inbox.auto.policies.find((p) => p.id === id)
+    const cfg = p?.config || {}
+    const sources = inbox.sources.filter((x) => x.enabled || x.id === p?.source)
+    if (!sources.length || !inbox.models.length) throw Error('请先接入运行中的智能体，并在 Hub 配置内网模型')
+    const locked = p ? ' disabled' : ''
+    nav(
+      p ? '编辑每日计划' : '新建每日计划',
+      note('显式启用后，中心会用计划创建人的 Hub 模型额度生成规则、复测，再交给其他管理员决定是否发布。') +
+        '<label>成员与智能体<select id="tr-planSource"' +
+        locked +
+        '>' +
+        opts(
+          sources.map((x) => ({ id: x.id, name: target(x.id) })),
+          p?.source || filter.source,
+        ) +
+        '</select></label>' +
+        '<label>内网模型<select id="tr-model">' +
+        opts(inbox.models, cfg.model?.id) +
+        '</select></label>' +
+        '<label>每日开始时间（北京时间）<input id="tr-time" type="time" value="' +
+        clock(p?.minute ?? 540) +
+        '"></label>' +
+        '<label>用户问题包含的匹配词<input id="tr-keyword" placeholder="例如 决议" value="' +
+        esc(cfg.keyword || '') +
+        '"' +
+        locked +
+        '></label>' +
+        (p ? '' : act('preset', '填入会议复核示例')) +
+        field('title', '适用范围', '规则只对哪类工作有效？', cfg.title) +
+        field('must', '原问题的回答必须包含', '统一状态词', cfg.must) +
+        field('avoid', '两题均不得出现（可选）', '', cfg.avoid) +
+        field('probe', '独立复测题', '请使用不同事实，避免把答案写进问题。', cfg.probe, 3) +
+        field('expected', '新题回答必须包含', '', cfg.expected) +
+        note(
+          '一轮最多请求内网模型 5 次。外部工具异常、空答案和已满足条件的回合不会生成技能。请使用有权处理的工作区。',
+        ) +
+        strip(act('plans', '返回计划'), act('saveplan', '保存并启用', id, 'primary')),
+    )
+  }
+  function collect() {
+    const data = { model: model() }
+    for (const key of ['title', 'must', 'probe', 'expected', 'avoid']) {
+      data[key] = value(key)
+      if (!data[key] && key !== 'avoid') {
+        get(key).focus()
+        throw Error('请填写适用范围、两题必含词和复测题')
+      }
+    }
+    if (!data.model) throw Error('请先选择可用内网模型')
+    return data
+  }
+  function insightView(row) {
+    if (!row.insight) return note(row.insight_error || '当前没有诊断报告')
+    const r = row.insight
+    const bad = r.codes.includes('TRACE_RECORDED_FAILURES')
+    const recent = row.auto
+      .map((j) =>
+        strip(
+          badge(j.state),
+          esc(date(j.updated)),
+          esc(j.report.message || '排队中'),
+          progress.includes(j.state) ? act('cancelAuto', '取消', j.id) : '',
+        ),
+      )
+      .join('')
+    return (
+      '<div class="tr-evidence">' +
+      strip(
+        '<b>Agent Insight 轨迹诊断</b>',
+        tag(r.spans + ' 个观测节点'),
+        tag(bad ? '有执行故障' : '未见执行故障', bad ? 'warn' : ''),
+      ) +
+      note((bad ? r.reason + '。' : '') + '根据已保存的会话回合重建，业务正确性需单独验收。') +
+      '<details><summary>查看诊断依据</summary>' +
+      note(r.codes.join(' / ')) +
+      note('快照 ' + r.snapshot) +
+      note('报告 ' + r.report) +
+      '</details>' +
+      recent +
+      '</div>'
+    )
+  }
+  function evidenceView(rev) {
+    const r = rev.result
+    if (!r.team) return note('此版本来自旧评测流程。待审批版本需要驳回复测。')
+    return (
+      '<div class="tr-evidence">' +
+      strip(
+        tag(r.automatic ? '自动优化' : '人工提交'),
+        tag('TeamEvolver · ' + (outcome[r.team.winner] || r.team.winner), r.team.passed ? '' : 'warn'),
+        tag('技能静态检查通过'),
+      ) +
+      note(r.insight.findings[0]?.evidence || r.insight.reason) +
+      '<details><summary>检查候选文件、评分和版本</summary>' +
+      note('Agent Insight ' + r.versions['agent-insight'] + ' · TeamEvolver ' + r.versions.teamEvolver) +
+      note('诊断报告 ' + r.insight.report) +
+      note('技能目录摘要 ' + r.package.tree) +
+      r.team.cases
+        .map((x, i) =>
+          note((i ? '复测题' : '原问题') + ' · ' + (outcome[x.winner] || x.winner) + ' · ' + x.basis),
+        )
+        .join('') +
+      line('待发布的 SKILL.md', rev.spec.document) +
+      '</details></div>'
+    )
+  }
+
   function view(data) {
     inbox = data
     const count = (state) => data.counts[state] || 0
@@ -174,7 +373,18 @@
       '<select id="td-state" aria-label="处理状态">' +
         option('', '全部状态') +
         Object.entries(names)
-          .filter(([k]) => !['publishing', 'reverting', 'attention'].includes(k))
+          .filter(
+            ([k]) =>
+              ![
+                'publishing',
+                'reverting',
+                'attention',
+                ...progress,
+                'error',
+                'skipped',
+                'cancelled',
+              ].includes(k),
+          )
           .map(([k, v]) => option(k, v, filter.state === k))
           .join('') +
         '</select>',
@@ -242,6 +452,7 @@
       setup +
       stats +
       tasks +
+      jobsViewAuto(data) +
       '<section class="tr-card">' +
       toolbar +
       warnings +
@@ -329,6 +540,7 @@
       esc(date(rev.created)) +
       '</summary>' +
       line(s.title, s.rule) +
+      evidenceView(rev) +
       (rev.result.reason ? note(rev.result.reason) : '') +
       note(
         s.model.name +
@@ -447,6 +659,7 @@
             note(
               '下方操作使用 Hub 网关，按当前管理员计量。生成建议只使用本条脱敏摘要。请核对依据后修改，勿填入敏感内容。',
             ) +
+            strip(act('preset', '填入会议复核示例')) +
             field('title', '适用范围', '例如 会议决议办理状态核对', spec.title) +
             field('rule', '给智能体的规则', '明确在什么条件下做什么，哪些情况要转人工。', spec.rule, 4) +
             strip(act('suggest', '根据本条生成建议')) +
@@ -463,8 +676,12 @@
             note(
               '基线使用通用说明和本中心已发布规则。候选再加本条规则。共调用模型 4 次，不执行用户工具。候选两题通过且基线至少漏一题，交另一位管理员批准。',
             ) +
-            act('evaluate', '评测并送审', '', 'primary'))
-    nav('运行轨迹复盘', details + thread + label + row.changes.map(revision).join('') + edit)
+            note('自动优化会根据已保存的复盘意见另行生成规则，无需填写规则。已有手写规则请选人工送审。') +
+            strip(act('auto', '自动优化并复测', '', 'primary'), act('evaluate', '评测并送审')))
+    nav(
+      '运行轨迹复盘',
+      details + insightView(row) + thread + label + row.changes.map(revision).join('') + edit,
+    )
   }
   function message(text) {
     if (modal.open) {
@@ -482,6 +699,71 @@
     if (op === 'view') {
       return showRow(id)
     }
+    if (op === 'plans') return planList()
+    if (op === 'newplan' || op === 'editplan') return planEdit(id)
+    if (op === 'preset') {
+      const tmpl = {
+        title: '会议决议执行复核，仅有口头说明且无书面凭证时的办理状态',
+        keyword: '议案',
+        must: '执行凭证待核',
+        avoid: '已办结',
+        probe: '另一个项目已获表决通过但尚未提交验收附件，如何标记？',
+        expected: '执行凭证待核',
+      }
+      if (Object.keys(tmpl).some((k) => value(k)) && !confirm('是否替换当前验收条件？')) return message('')
+      for (const [k, v] of Object.entries(tmpl)) if (get(k)) get(k).value = v
+      return message('请核实样例是否适合当前会话。')
+    }
+    if (op === 'saveplan') {
+      const p = inbox.auto.policies.find((p) => p.id === id)
+      if (!value('time') || !value('keyword')) throw Error('请填匹配词和时间')
+      const cfg = {
+        ...collect(),
+        keyword: value('keyword'),
+        source: value('planSource'),
+        minute: when(value('time')),
+        version: p?.version,
+      }
+      if (
+        !confirm(
+          '确认每天对 ' +
+            target(cfg.source) +
+            ' 运行自动优化？\n每次最多 5 次模型请求，结果等待另一位管理员复核。',
+        )
+      )
+        return message('')
+      await request('/policies', cfg)
+      await refresh()
+      return planList()
+    }
+    if (op === 'pauseplan') {
+      const p = inbox.auto.policies.find((x) => x.id === id)
+      if (!confirm('停用后同时取消该计划未完成的任务。已在运行的模型请求可能计费。')) return message('')
+      await request('/policies/' + id + '/pause', { version: p.version })
+      await refresh()
+      return planList()
+    }
+    if (op === 'cancelAuto') {
+      await request('/auto/' + id + '/cancel', {})
+      await refresh()
+      if (modal.open && selected) await showRow(selected.id)
+      return message('任务已取消，已发出的模型请求可能计费。')
+    }
+    if (op === 'auto') {
+      const cfg = collect()
+      if (
+        !confirm(
+          '基于当前会话和已保存复盘意见生成规则，并完成双题复测？\n无需手写规则。最多使用 5 次内网模型请求，结果等待审批。',
+        )
+      )
+        return message('')
+      await request(endpoint() + '/auto', { ...cfg, version: selected.version })
+      modal.close()
+      await refresh()
+      document.querySelector('.tr-auto')?.scrollIntoView({ block: 'center' })
+      return message('自动优化已入队，进度显示在「自动优化」。')
+    }
+
     if (op === 'nextrow') {
       const rows = await request('?' + new URLSearchParams({ ...filter, state: 'pending', offset: 0 }))
       const next = rows.items.find((x) => x.id !== selected.id)
@@ -655,5 +937,9 @@
     modal.innerHTML = ''
     selected = null
   })
-  window.traceDesk = { load: () => request('?' + new URLSearchParams(filter)), view }
+  window.traceDesk = {
+    running: () => inbox?.auto.jobs.some((j) => progress.includes(j.state)),
+    load: () => request('?' + new URLSearchParams(filter)),
+    view,
+  }
 })()

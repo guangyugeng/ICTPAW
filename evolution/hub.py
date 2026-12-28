@@ -137,9 +137,11 @@ def mount(app):
         async with original_lifespan(instance) as state:
             center.start()
             app.state.daily.start()
+            app.state.daily.pilot.start()
             try:
                 yield state
             finally:
+                await app.state.daily.pilot.close()
                 await run_in_threadpool(app.state.daily.close)
                 await run_in_threadpool(center.close)
 

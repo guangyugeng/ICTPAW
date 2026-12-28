@@ -1,4 +1,4 @@
-"""Opt-in Hub Local e2e. Real Bubblewrap and QwenPaw, deterministic local protocol fixture.
+"""Opt-in Hub Local e2e. Real Bubblewrap and QwenPaw, deterministic fixture or a loopback model for interactive practice.
 
 Uses a fresh control plane, synthetic users and no provider credentials. No production
 runtime is accessed. Start with python -m evolution.tests.runtime_trace.
@@ -92,7 +92,7 @@ class Endpoint(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
-def run(tmp, ui=False, demo=False):
+def run(tmp, ui=False, demo=False, local_model=None):
     for key in list(os.environ):
         if key.startswith("EVO_MODEL"):
             os.environ.pop(key)
@@ -134,7 +134,7 @@ def run(tmp, ui=False, demo=False):
         assert t.is_alive()
         time.sleep(0.1)
     assert server.started
-    client = httpx.Client(base_url=url, trust_env=False, timeout=220)
+    client = httpx.Client(base_url=url, trust_env=False, timeout=1200 if local_model else 220)
 
     def call(path, data=None, actor=0, method=None, code=200):
         r = client.request(
@@ -178,7 +178,9 @@ def run(tmp, ui=False, demo=False):
             dict(
                 protocol="chat",
                 name="loopback",
-                base_url="http://127.0.0.1:" + str(model_server.server_port) + "/v1",
+                base_url=local_model[0]
+                if local_model
+                else "http://127.0.0.1:" + str(model_server.server_port) + "/v1",
                 api_key=secrets.token_urlsafe(6),
                 quota_scope="fixture",
             ),
@@ -187,10 +189,10 @@ def run(tmp, ui=False, demo=False):
             "hub/admin/models",
             dict(
                 connection_id=con["id"],
-                upstream_model="fixture",
-                name="TraceFixture",
-                input_token_limit=64000,
-                output_token_limit=400,
+                upstream_model=local_model[1] if local_model else "fixture",
+                name="LoopbackModel" if local_model else "TraceFixture",
+                input_token_limit=32000 if local_model else 64000,
+                output_token_limit=260 if local_model else 400,
                 supports_tool_calling=True,
                 budget_verified=True,
             ),
@@ -221,11 +223,19 @@ def run(tmp, ui=False, demo=False):
             2,
             "PUT",
         )
-        chat(QUESTION)
-        assert model_server.deliveries and not any(model_server.deliveries)
+        chat(
+            "办公例会决议 B-19 表决通过，执行部门仅口头确认，未提交书面凭证。请用一句话给出办理状态。"
+            if local_model
+            else QUESTION
+        )
+        if not local_model:
+            assert model_server.deliveries and not any(model_server.deliveries)
         print("PASS actual Hub chat", flush=True)
         if demo:
-            print("临时 Hub 已启动，只限本机演练。使用固定测试回复，不代表业务效果。")
+            if local_model:
+                print("临时 Hub 已启动，使用选定的本机模型。请核对每次实际输出。")
+            else:
+                print("临时 Hub 已启动，只限本机演练。使用固定测试回复，不代表业务效果。")
             print("在不同的浏览器配置文件登录", url + "/", "然后点击自进化中心 · 每日轨迹。")
             print(
                 "成员已有一条会议决议记录。编辑者接入 member / default 并送审，再由 reviewer 复核。"
@@ -239,7 +249,12 @@ def run(tmp, ui=False, demo=False):
                     break
                 if choice == "n":
                     time.sleep(2)
-                    chat(PROBE)
+                    chat(
+                        "例会已经表决通过决议 C-21，但办理单位仅提供口头反馈，未交书面执行凭证。请按工作区规则简述办理状态。"
+                    )
+                    if local_model:
+                        print("新会话已完成。请在中心复验答复并检查技能状态。")
+                        continue
                     print(
                         "新会话已完成。模型收到规则"
                         if model_server.deliveries[-1]
@@ -288,7 +303,34 @@ def run(tmp, ui=False, demo=False):
         failed = daily(turn + "/evaluate", dict(data, expected="不可能的验收项"))
         assert failed["state"] == "blocked"
         data.update(version=failed["version"])
-        good = daily(turn + "/evaluate", data)
+        # Restore the problem flag, then let a real sync enqueue a scheduled job.
+        daily(
+            turn + "/label", dict(version=failed["version"], state="problem", note="缺少执行凭证")
+        )
+        cfg = {k: v for k, v in data.items() if k not in ("rule", "version")}
+        cfg.update(source=sid, keyword="议案", minute=0)
+        daily("/policies", cfg, actor=2, code=403)
+        plan = daily("/policies", cfg)
+        daily("/sync", {})
+        assert daily("/sync", {})["scheduled"] == 0
+        jobs = daily()["auto"]["jobs"]
+        assert len(jobs) == 1 and jobs[0]["policy"] == plan["id"]
+        jid = jobs[0]["id"]
+        for _ in range(400):
+            job = daily("/auto/" + jid)
+            if job["state"] in ("review", "error", "blocked", "skipped"):
+                break
+            time.sleep(0.25)
+        assert job["state"] == "review", job["report"]["message"]
+        good = daily(turn)
+        rr = good["changes"][0]["result"]
+        assert rr["automatic"] == jid and rr["team"]["winner"] == "candidate"
+        assert rr["package"]["static"]["passed"] and rr["insight"]["eligible"]
+        assert len(rr["team"]["cases"]) == 2
+        print(
+            "PASS daily trigger, deduplication, Agent Insight, TeamEvolver, automatic retests",
+            flush=True,
+        )
         assert good["state"] == "review"
         rev = good["changes"][0]
         path = "/revision/" + rev["id"]
@@ -325,7 +367,7 @@ def run(tmp, ui=False, demo=False):
         event = daily("/turn/" + clock["id"])
         print("Tool events", event["tools"], flush=True)
         assert any(e["name"] == "get_current_time" for e in event["tools"])
-        assert event["calls"] == 1
+        assert event["calls"] == 1 and event["insight"]["spans"] >= 5
         print("PASS actual built-in tool event", flush=True)
     finally:
         for record in service.list():
@@ -349,10 +391,21 @@ if __name__ == "__main__":
     flags.add_argument(
         "--demo", action="store_true", help="Keep isolated Hub open for interactive practice"
     )
+    parser.add_argument(
+        "--local-model",
+        nargs=2,
+        metavar=("PORT", "NAME"),
+        help="With --demo only, use an already running, keyless loopback chat provider on the specified port",
+    )
     args = parser.parse_args()
+    if args.local_model:
+        port, name = args.local_model
+        if not args.demo or not port.isdecimal() or not 0 < int(port) < 65536 or not name.strip():
+            parser.error("Use --demo --local-model PORT NAME")
+        args.local_model = (f"http://127.0.0.1:{int(port)}/v1", name)
     if args.demo and not (sys.stdout.isatty() and sys.stdin.isatty()):
         raise SystemExit("Use --demo only in a private interactive terminal")
     if args.ui and sys.stdout.isatty():
         raise SystemExit("Use the daily_browser runner")
     with tempfile.TemporaryDirectory() as tmp:
-        run(tmp, ui=args.ui, demo=args.demo)
+        run(tmp, ui=args.ui, demo=args.demo, local_model=args.local_model)

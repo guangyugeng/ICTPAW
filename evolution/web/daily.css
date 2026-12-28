@@ -297,3 +297,47 @@
 .tr-app .tr-hero button.primary:hover {
   background: #c1f5e3;
 }
+.tr-auto .tr-bar strong {
+  font-size: 18px;
+  margin-right: auto;
+}
+.tr-job {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0 4px;
+  margin-top: 12px;
+  border-top: 1px solid var(--tr-line);
+}
+.tr-evidence {
+  background: #f1f8f6;
+  padding: 12px 16px;
+  border: 1px solid #c9e7df;
+  border-radius: 12px;
+  margin: 8px 0;
+}
+.tr-evidence details,
+.tr-evidence pre {
+  font-size: 13px;
+}
+.tr-evidence summary,
+.tr-job summary {
+  cursor: pointer;
+}
+.tr-evidence .tr-note {
+  overflow-wrap: anywhere;
+}
+.tr-auto > .tr-bar {
+  margin: 0 0 6px;
+}
+@media (max-width: 700px) {
+  .tr-job {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    justify-items: start;
+  }
+  .tr-auto .tr-bar strong {
+    width: 100%;
+  }
+}

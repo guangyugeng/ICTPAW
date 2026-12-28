@@ -59,6 +59,7 @@ def main():
             for path in (
                 "/daily",
                 "/daily/runtimes",
+                "/daily/auto/unknown",
                 "/daily/agents/unknown",
                 "/daily/turn/unknown",
                 "/me",
@@ -72,6 +73,10 @@ def main():
                 request(path, user=member, code=403)
             for path in (
                 "/daily/watch",
+                "/daily/auto/unknown/cancel",
+                "/daily/turn/x/auto",
+                "/daily/policies",
+                "/daily/policies/x/pause",
                 "/daily/sync",
                 "/daily/turn/x/label",
                 "/daily/turn/x/suggest",

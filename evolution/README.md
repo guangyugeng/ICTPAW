@@ -1,5 +1,7 @@
 # QwenPaw Hub 智能体自进化中心
 
+[从一条原生会话跑通自动优化](AUTOMATION.md) · [断网验收及本机实测](AUTOMATION_TESTS.md) · [两个上游的源码和许可](upstream/sources.json)
+
 这是一个管理员组件。浏览器从同一 Hub 的 `/hub/evolution` 访问，API 只接受本机 Hub 签发且仍有效的管理员令牌。入口、权限、调度、回放、审批与版本管理都在同一台服务器运行。前端使用原生 HTML、CSS、JavaScript，所有静态资源来自本站。
 
 **默认入口是[每日轨迹](DAILY.md)**。管理员接入指定的个人 Runtime 后，中心从原生会话读取已结束回合，通过 Hub 模型网关和 OpenJudge 对比规则。另一位管理员复核后，中心向原智能体的 Skills 接口写入唯一命名的文本技能并读回验证。新会话复验与回滚都在原工作区完成。查看[上游代码来源与测试边界](DAILY_TESTS.md)。

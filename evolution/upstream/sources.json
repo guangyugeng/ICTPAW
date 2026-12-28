@@ -1,0 +1,80 @@
+{
+  "agent-insight": {
+    "commit": "c8a4b0bf5312b1752738145b2f23f1389ce1a6e9",
+    "files": {
+      "LICENSE": {
+        "sha256": "c247ac1774f3b24b49ed89add8a2432a7e42baf9e6e40263eac263841a6aaf44"
+      },
+      "LICENSE-MIT-Historical": {
+        "sha256": "247f14e0c3d88cdd8941cb9fab17bd18f72a2333929c7738a7aeb4a5dc4d33a0"
+      },
+      "NOTICE": {
+        "sha256": "1629fdb0ffb27f6b58e224fd4b71d4b1e9ac397275a4480120a2493c58cc2389"
+      },
+      "packages/core/diagnosis/application/analyze-trace.ts": {
+        "sha256": "0ad3cd3e58803ccbaeee9d1473d39c46b4d4bf50fa0c5be773cc43de8b243b33"
+      },
+      "packages/core/diagnosis/application/trace-diagnosis-assets/fault-dimensions.json": {
+        "sha256": "51208d87e7eea3725ca3b34219840f47ce1083eccf9b1a5a0765b18eb8b4ac79"
+      },
+      "packages/core/diagnosis/application/trace-diagnosis-assets/fix-dimensions.json": {
+        "sha256": "f4c229e4be01be57c63473e4d10ca2b932866e01d806fec54e9a608d0e048093"
+      },
+      "packages/core/diagnosis/application/trace-diagnosis-assets/signal-names.json": {
+        "sha256": "9adf8ccf26473b90d092d3ba07c14205b7608fd8f6c60fcf9daa67dc26d59b44"
+      },
+      "packages/core/diagnosis/application/trace-diagnosis-optimization.ts": {
+        "sha256": "4f98ec51aa2c2578e00e922f6f85ad58c19eda0c5dbe5b6a55596c280e52c832"
+      },
+      "packages/core/diagnosis/application/trace-diagnosis-presentation.ts": {
+        "sha256": "ae6b57c4a875a401b092e9e19b5c4cf363806aef478ddb65b99b4c5330922984"
+      },
+      "packages/core/diagnosis/application/trace-diagnosis-source.ts": {
+        "sha256": "fd24e2eb996fafe322b3d504bc63fe6e9c1092cb4d7638571b4775f0500ef3d8"
+      },
+      "packages/core/diagnosis/interfaces/trace-skill-evidence.ts": {
+        "sha256": "aad7a8a5ba1949b9185605ca0ef1f928257ece6a262dd58ed59542ba8f792025"
+      },
+      "packages/core/diagnosis/validation/diagnosis-input.ts": {
+        "sha256": "a93ceb394b583ef0bd6a6ab0c43085834a73ecb139818a55148951717587cb14"
+      },
+      "packages/core/foundation/common/errors/runtime.ts": {
+        "sha256": "fad335563a739a7c9c5d9f9fa05b68e5bb6aafe59993d666209756ba2348d25a"
+      },
+      "packages/core/observation/interfaces/trace-service.ts": {
+        "sha256": "4a6e6acccea646e4b37f458ca36c97bb259f52db1c0cfd4786dbe17a59764149"
+      }
+    },
+    "repository": "openeuler-mirror/agent-insight"
+  },
+  "teamEvolver": {
+    "commit": "54bad3d17795c96f7e57eba10559326fa514d1c6",
+    "files": {
+      "LICENSE": {
+        "sha256": "f8fc69b8ea9e3799eb687d611c1dfbf48bd29e903e8cc36fd476b9007185be76"
+      },
+      "team_replay/comparison.py": {
+        "sha256": "5dec144f404a0593f7957e439defec6025c573126aa0fa9aa6e62ed82c573daf"
+      },
+      "team_replay/metrics.py": {
+        "sha256": "feae816ddd8bc137817979b5d39bbecdf029fc2fc6c694d88a2f3a89bea79ece"
+      },
+      "team_replay/policy.py": {
+        "sha256": "2ef3d5b1d748aef07f2b8f6199b17deb2d64cf4d713dafc6d0eaf8f2f8785e17"
+      },
+      "team_skills/candidates/static_checks.py": {
+        "sha256": "d56036df03865064c2dc43e86fbe344d53d2afe8468532759739322f10fa6bbc"
+      },
+      "team_skills/library/bundle.py": {
+        "sha256": "3eb73f73fd5d773b383a7bbf5054220f14ff213adbfa94733e4614ba048cbc6e"
+      },
+      "team_skills/library/frontmatter.py": {
+        "sha256": "661dd41168c26e15ff7431e1b45f85fb282158aa9c2b05376f8f57b8f85e1b08"
+      },
+      "team_skills/library/render.py": {
+        "sha256": "e624b2a3f28a4ecb98a799f538619b99bb4aa59a9eff6c07658d3cffd5b5549b"
+      }
+    },
+    "repository": "leoriczhang/teamEvolver"
+  }
+}

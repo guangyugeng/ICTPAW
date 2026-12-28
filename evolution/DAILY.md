@@ -1,5 +1,7 @@
 # QwenPaw Hub 每日轨迹操作手册
 
+本页保留人工编写规则的操作。使用 Agent Insight 和 TeamEvolver 的单次自动优化、每日计划和双人审批请先看[自动流程](AUTOMATION.md)。
+
 成员照常在 QwenPaw 里办事。管理员从 Hub 右下角的「自进化中心 · 每日轨迹」查看已结束的会话回合。发现可复用的纠错规则后，由第二位管理员审核，把一份仅含文字说明的技能发布到**同一个人的同一个智能体**。最后到成员的新会话里检查效果。
 
 首次走通的标准是能在成员的技能列表找到新技能，另开会话收到符合要求的答复，撤回后确认该技能已停用。只看到对比评测通过，流程还没结束。
@@ -9,12 +11,12 @@
 在联网取源码的机器执行下面的命令。内网直接使用已审核的同一分支源码。这个分支已包含上一版办公实训。
 
 ```bash
-git clone --depth 1 --branch feat/hub-daily-traces https://github.com/guangyugeng/ICTPAW.git
+git clone --depth 1 --branch feat/insight-teamevolver https://github.com/guangyugeng/ICTPAW.git
 cd ICTPAW
 sha256sum --quiet -c SHA256SUMS
 ```
 
-**已安装 ICTPAW 的 Linux 主机**可以从新源码根目录直接启动演练。前提是 Hub 解释器安装了 QwenPaw 2.3.1.post1、运行账号支持 Hub Local 与 Bubblewrap、默认 j2 评分槽可用。默认路径不同的机器请调整。安装准备见 [openEuler 手册](../deploy/README.md)。使用普通账号和私有交互终端，虚拟环境放在隔离工作区挂载点之外。
+**已安装 ICTPAW 的 Linux 主机**可以从新源码根目录直接启动演练。前提是 Hub 解释器安装了 QwenPaw 2.3.1.post1、运行账号支持 Hub Local 与 Bubblewrap、默认 j2 评分槽及 a1 的 Node 24.24.0 可用。默认路径不同的机器请调整。安装准备见 [openEuler 手册](../deploy/README.md)。使用普通账号和私有交互终端，虚拟环境放在隔离工作区挂载点之外。
 
 ```bash
 export BRIDGE_SLOTS=/opt/ictpaw/slots
@@ -86,10 +88,10 @@ export BRIDGE_SLOTS=/opt/ictpaw/slots
 ## 5　哪些结果能证明生效
 
 - **离线对照**由当前管理员选择 Hub 内网模型。生成建议调用一次。原题和新题各跑基线与候选，共四次，使用 Hub 管理员测试通道和组织、个人预算。基线为通用办公说明加当前中心对该智能体发布的规则。候选新增本条规则。测试不运行个人工具，不读附件，也没有重建完整会话。
-- **评分**由当前 OpenJudge 槽检查必含短语，再校验逐字匹配和共同禁用词。候选必须两题都通过，且基线至少一题未通过。原题与新题不能相同。该门槛不能证明语义正确。审核人须读全文，尤其是“尚未办结”和“已办结”之类有条件的表达。
+- **评分**由当前 OpenJudge 槽检查必含短语，再校验逐字匹配和共同禁用词。候选必须两题都通过，且基线至少一题未通过。还需 Agent Insight 确认可用于技能改进，TeamEvolver 静态检查通过并判定候选获胜，编号检查无跨案例混用。原题与新题不能相同。该门槛不能证明语义正确。审核人须读全文，尤其是“尚未办结”和“已办结”之类有条件的表达。
 - **发布**走同一 Hub 注册的个人 Runtime 技能 API。先创建唯一的 `hub-evo-…` 文本技能，读回核对后开启预加载并启用，再读回内容和两个标志。没有覆盖已有个人技能。规则可能影响该智能体其他新会话，请把适用范围写窄。只允许另一位管理员复核。模型目录变动或原有规则变化时应驳回复测。
 - **复验**只接受发布以后开始的同一工作区、同一智能体、另一会话的第一轮。失败或无答复不能判为通过。人工选择关联保留复验证据，无法仅凭选中的回答推断模型必然遵循了规则。回滚关闭启用和预加载，保留文件与记录。已经打开的会话可能保留旧上下文。
-- **边界**为单 Hub、单调度进程。历史「优化任务」仍然承担独立的 Make Skill、Batch、AgentScope SOP、OpenJudge、Etchplan、ARSI 实验。每日轨迹分支直接使用 Hub、个人 Runtime、内网模型、OpenJudge 与反馈适配器。不会把所有原始会话交给其他组件，也不更新模型权重。
+- **边界**为单 Hub、单调度进程。历史「优化任务」仍然承担独立的 Make Skill、Batch、AgentScope SOP、OpenJudge、Etchplan、ARSI 实验。每日轨迹分支直接使用 Hub、个人 Runtime、内网模型、OpenJudge、Agent Insight、TeamEvolver 与反馈适配器。不会把所有原始会话交给其他组件，也不更新模型权重。
 
 ## 6　常见故障
 

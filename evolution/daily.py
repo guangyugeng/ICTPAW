@@ -9,6 +9,8 @@ from uuid import uuid4
 from fastapi import Depends
 from starlette.concurrency import run_in_threadpool
 
+from . import partners
+from .autopilot import Pilot, cross_case, install_routes, run_row
 from .bridge import Pool
 from .native import LOCAL, Runtime, clean, segment, stamp, turns, uid
 from .qdata.scores import tracer_score_from_feedback
@@ -98,6 +100,8 @@ def scoring(row, kind, note):
 
 
 def skill_text(name, spec):
+    if "document" in spec:
+        return spec["document"]
     return (
         "---\nname: "
         + name
@@ -130,6 +134,7 @@ class Daily:
         self.test_lock = threading.Lock()
         with self.db.tx(False) as conn:
             conn.executescript(DDL)
+        self.pilot = Pilot(self)
 
     def start(self):
         self.stop.clear()
@@ -288,7 +293,9 @@ class Daily:
                         "UPDATE watches SET synced=?,warning=? WHERE id=?",
                         (now(), warning, s["id"]),
                     )
-            return dict(added=count, warnings=issues)
+            return dict(
+                added=count, warnings=issues, scheduled=self.pilot.schedule(source=source)
+            )
         finally:
             self.sync_lock.release()
 
@@ -304,6 +311,7 @@ class Daily:
             where += " AND EXISTS(SELECT 1 FROM json_each(turns.payload,'$.labels') AS label WHERE label.value=?)"
             params += (flag,)
         with self.db.tx(False) as c:
+            auto = self.pilot.list(c, source)
             scopes = [dict(r) for r in c.execute("SELECT * FROM watches ORDER BY title,runtime")]
             by_state = dict(
                 c.execute("SELECT state,count(*)" + where + " GROUP BY state", params)
@@ -356,6 +364,7 @@ class Daily:
         for s in scopes:
             s["user"] = self.native.username(s["owner"])
         return dict(
+            auto=auto,
             today=today,
             day=day,
             items=items,
@@ -370,6 +379,13 @@ class Daily:
     def detail(self, key):
         with self.db.tx(False) as c:
             row = read_turn(c, key)
+            row["auto"] = [
+                run_row(r)
+                for r in c.execute(
+                    "SELECT * FROM auto_runs WHERE tid=? ORDER BY created DESC,rowid DESC LIMIT 10",
+                    (key,),
+                )
+            ]
             row["thread"] = [
                 dict(r)
                 for r in c.execute(
@@ -473,17 +489,17 @@ class Daily:
                     )
         return ref
 
-    async def evaluate(self, user, key, b):
+    async def evaluate(self, user, key, b, job=None):
         with self.test_lock:
             check(key not in self.testing, "该条正在评测")
             self.testing.add(key)
         try:
-            return await self._evaluate(user, key, b)
+            return await self._evaluate(user, key, b, job)
         finally:
             with self.test_lock:
                 self.testing.discard(key)
 
-    async def _evaluate(self, user, key, b):
+    async def _evaluate(self, user, key, b, job):
         row = self.detail(key)
         check_version(row, b)
         check(row["state"] not in ("review", "live"), "当前已有版本在处理中")
@@ -521,6 +537,16 @@ class Daily:
                 )
             )
         spec["existing"] = [v[0] for v in live]
+        insight = (
+            job["report"]["insight"]
+            if job
+            else await run_in_threadpool(partners.insight, row, spec)
+        )
+        package = await run_in_threadpool(partners.bundle, name, spec, instruction(spec))
+        spec["document"] = package.pop("content")
+        if job:
+            job["report"]["tree"] = package["tree"]
+            self.pilot.stage(job, "retesting", "技能静态检查通过，正在执行四次模型对照")
         base = "你是办公助手。根据用户材料给出准确简洁的回答。" + "".join(
             "\n" + instruction(json.loads(x[1])) for x in live
         )
@@ -534,20 +560,48 @@ class Daily:
                 ("base", base),
                 ("candidate", base + "\n" + instruction(spec)),
             ):
+                if job:
+                    with self.db.tx(False) as c:
+                        self.pilot.guard(c, job)
                 line[version] = await self.native.infer(
                     user, spec["model"], prompt, question, ident
                 )
             rows.append(line)
         judge = await run_in_threadpool(self.judge, rows)
+        leaked = cross_case(rows, spec)
         passed = all(r["candidate"]["ok"] for r in rows)
         reason = "候选回复未满足所有条件" if not passed else ""
         if passed and all(r["base"]["ok"] for r in rows):
             passed = False
             reason = "基线已能通过两道题。请选取能复现问题的样本，避免重复发布规则。"
-        result = dict(rows=rows, judge=judge, reason=reason)
+        comparison = await run_in_threadpool(partners.compare, rows, spec, judge)
+        if leaked:
+            passed = False
+            reason = "技能或候选回复混入单个案例的专属编号，请移除后复测"
+        elif not insight["eligible"]:
+            reason = insight["reason"]
+            passed = False
+        elif passed and not comparison["passed"]:
+            reason = "TeamEvolver 未确认候选优于基线，请核对两道题的质量和用量"
+            passed = False
+        result = dict(
+            rows=rows,
+            judge=judge,
+            reason=reason,
+            insight=insight,
+            team=comparison,
+            package=package,
+            versions=partners.versions(),
+            automatic=job["id"] if job else None,
+        )
+        result["binding"] = uid(name, spec, result)
         state = "review" if passed else "blocked"
         with self.db.tx() as c:
             check_version(read_turn(c, key), b)
+            if job:
+                self.pilot.guard(c, job)
+                job["report"].update(revision=ident, winner=comparison["winner"])
+                self.pilot.save(c, job, state, reason or "对照通过，等待另一位管理员复核")
             check(target(c, row["source"])["enabled"], "轨迹源已暂停")
             c.execute(
                 "INSERT INTO improvements VALUES(?,?,?,?,?,?, ?,?,?,?,?,?, NULL,NULL)",
@@ -586,8 +640,42 @@ class Daily:
         require(action in ("publish", "reject", "rollback", "recover", "verify"), "操作无效")
         note = checked_text(b, "note", 400)
         with self.release_lock:
+            if action == "publish":
+                with self.db.tx(False) as c:
+                    pre = read_change(c, key)
+                check(
+                    pre["state"] == "review" and pre["author"] != user,
+                    "待审批版本须由另一位管理员处理",
+                )
+                result = dict(pre["result"])
+                binding = result.pop("binding", None)
+                check(
+                    binding == uid(pre["name"], pre["spec"], result)
+                    and result.get("versions") == partners.versions(),
+                    "旧版本或评测证据变更，请驳回并复测",
+                )
+                partners.verify("agent-insight")
+                check(
+                    not cross_case(result["rows"], pre["spec"]),
+                    "候选包含其他案例的编号，请重新复测",
+                )
+                current = partners.bundle(pre["name"], pre["spec"], instruction(pre["spec"]))
+                check(
+                    current.pop("content") == pre["spec"]["document"]
+                    and current == result["package"],
+                    "候选内容变动，请驳回并复测",
+                )
+                check(
+                    result["insight"]["eligible"]
+                    and result["team"]["passed"]
+                    and partners.compare(result["rows"], pre["spec"], result["judge"])
+                    == result["team"],
+                    "对照证据未通过复核",
+                )
             with self.db.tx() as c:
                 rev = read_change(c, key)
+                if action == "publish":
+                    check(pre == rev, "版本已变化，请重新核对")
                 s = target(c, rev["source"])
                 state = rev["state"]
                 tid = rev["tid"]
@@ -746,6 +834,7 @@ class Daily:
 def install(app, api, admin, center):
     daily = Daily(center, Runtime(app))
     app.state.daily = daily
+    install_routes(api, admin, daily.pilot)
 
     @api.get("/daily")
     def inbox(
@@ -777,6 +866,10 @@ def install(app, api, admin, center):
     @api.get("/daily/turn/{key}")
     def detail(key: str, user=Depends(admin)):
         result = daily.detail(key)
+        try:
+            result["insight"] = partners.insight(result)
+        except Conflict as exc:
+            result["insight_error"] = str(exc)
         with daily.db.tx() as c:
             audit(c, user.user_id, "trace.view", key)
         return result

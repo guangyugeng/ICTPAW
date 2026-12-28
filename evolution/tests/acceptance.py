@@ -78,6 +78,7 @@ def main():
     checks = [
         ("transactions", ["unittest", "evolution.tests.test_store"]),
         ("daily", ["unittest", "evolution.tests.test_daily"]),
+        ("upstream", ["unittest", "evolution.tests.test_partners"]),
         ("hub", ["evolution.tests.integration"]),
     ]
     if args.extended:
