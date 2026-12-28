@@ -1,7 +1,7 @@
 13612b96158fd44df599e257a4415e59e4cf18f3d1314c15312dd82b3cbb05b1  ./.gitattributes
 a1ac014f31bc54d7f630c25d097e4453c71e08d6f05096e8fa97d9188afd4d53  ./.gitignore
 2a7b74980024e9a7176eb320f30d5fbf968507741e0bc4794edf6830d60e611a  ./QwenPaw-Hub-SOP.patch
-5ba76730781d6936327c4342106abf546dddbaeba7ee5b0f3a03ea4522b51d7f  ./README.md
+5b8c7f3e5f4eb87e375b4902c7b1e0c8edf67b1f9fbfe77f414aeafc660a4f16  ./README.md
 843553d159d3157d58897728cc911f64641e8fed6dccdadb6cf5802a3bc0c5a5  ./TESTS.md
 69284ce0d0cd956d426321ab7c41c1fbc6868c38d2941640ee1b196d56159485  ./deploy/README.md
 eedb2fdedb8245b0180a07ef99e067cb3e51724c448cf5b92e8bcf5a9fb3c05d  ./deploy/docker/Dockerfile
@@ -36,7 +36,7 @@ a1f541b77380e2bc24c3ba65814054dc54094a9c0fc2c7f755ac347cd6a766aa  ./evolution/ex
 6bb0bdb00806dcd6adfb2298dbbb5d0207a3588af603bf0a8af4c85000752b99  ./evolution/examples/triage-v4.json
 48036cf0cc42a842507cb66587c0254a9181f4475df85088592b95d5071c873e  ./evolution/examples/triage.json
 f8dc9ceb3ccbf41515d0b1e0217217c177518d699ce081358493f77b281b0107  ./evolution/flow.py
-6b5c57135ea3b949d0bbecb4db4c22700e19d10587cc76f881333d4ba6d6459f  ./evolution/hub.py
+42cb2f219e4bd5ea6bd6f02de56d0355c52f931d679234ac77f1a66316a51713  ./evolution/hub.py
 d8d9069f5ddd56e7c7902ec2a588892eb026293fb741aa5dca0aab4df524a09c  ./evolution/locks/e1.txt
 3a12b4fc3c303df1d8d70352479722ad42aa84ef614bdbdd2cdc386e005001ba  ./evolution/locks/e2.txt
 3b61e9805248f3386bfc621e28e4cb6b028597bbb18b738c276e57a67ef06a4b  ./evolution/locks/j1.txt
@@ -72,7 +72,10 @@ e7fc6e9e5ad19c87767c75d4c1e4389d999c6b21b8865ddaa8ae7fdc80d328c4  ./evolution/tr
 8bbc384ce9ce2a7a00b5afa521f4e66fd5c3a9b6f105952a2629d205beb858c3  ./evolution/validation.json
 c962a5e6ab9e436725c16fcb5e057d7057d7bf852c75764c942dad804a80a7eb  ./evolution/web/app.js
 24b8d673563f654ddf68aaea21c97ba2bbb27abc3946f3a46448f6c77bf0be81  ./evolution/web/entry.js
-5068e4c6967151fd92214cb78e75505ce5ceac04bea0b6cd3e6b4d05727a5c1d  ./evolution/web/index.html
+9487693a8ded8c7002ecf0e61320f82dc04d346b2a8b494ad12b879ef59d220c  ./evolution/web/index.html
+8410704e5361ce1758d4ab3aa041e195a55fca8a3c36c3c81d321b03b1871f23  ./evolution/web/office-data.js
+392c553c8df472f2e237f4d208705abefb18bb4df1109579aa17e450622ac636  ./evolution/web/office.css
+6db94e2a438e0c9c448743c4e616b9f0d0024aceeaa7ab913fe2a43244c96f53  ./evolution/web/office.js
 66440e462a68d036cf70a5e4570495f396bec36d4de5de8688d29d216e20b38d  ./evolution/web/style.css
 631a5bd17de89885d797b7fd5887e0b0255eb6c63ac1828d00e9fa686917ccc1  ./examples/release-check/SKILL.md
 d6c88b72344440f81820c5b1667b8fc33a09992c28c6a6b7e65691bd6833cdc5  ./examples/release-check/scripts/release.batch.json

@@ -1,5 +1,7 @@
 # QwenPaw Hub 办公实验
 
+第一次操作平台建议先看[办公实训 · 三个完整案例](workshop/README.md)。该批本地模型练习与以下 DeepSeek 统计分开计量。
+
 2026 年 12 月 28 日，北京时间。DeepSeek API 实测了长 PDF 需求分析与管理、企业制度换版和会议决议跟踪。**48 组任务净节省 117,842 Token，降幅 74.75%。** 仅计首轮两边都全对的 44 组全文基线，并扣掉全部优化开销，仍节省 **100,619 Token**。
 
 下载 [index.html](index.html) 后可离线打开。顶部可切换三种算法，底部可按业务和错误类型查看每个问题、原始回答和评分参考。可直接查看 [汇总 JSON](deepseek/summary.json) 和 [重跑说明](deepseek/README.md)。

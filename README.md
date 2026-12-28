@@ -9,6 +9,7 @@
 - [openEuler 24.03 LTS SP3 · RPM/dnf 离线安装](deploy/README.md)
 - [接口与任务格式](evolution/API.md)
 - [实际测试和限制](evolution/VERIFICATION.md)
+- [新用户办公实训 · 三个完整案例及 15 份模板](experiments/workshop/README.md)
 - [DeepSeek 办公实测与历次实验归档](experiments/README.md)
 
 下文为可并存的 R1 SOP 工作流及其独立安装说明。新组件可直接挂接原版 Hub，只有保留 R1 的独立工作流页面时才需要安装旧补丁。

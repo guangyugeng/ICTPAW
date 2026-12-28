@@ -18,7 +18,7 @@ def main():
         names.add(path)
     print("PASS", len(names), "file hashes", flush=True)
     for script in ("short/verify.py", "bid/verify-package.py", "field/src/verify.py",
-                   "deepseek/verify.py", "deepseek/test_reconciliation.py"):
+                   "deepseek/verify.py", "deepseek/test_reconciliation.py", "workshop/verify.py"):
         subprocess.run([sys.executable, "-B", str(root / script)], cwd=root, check=True)
 
 

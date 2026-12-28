@@ -268,7 +268,7 @@ def mount(app):
 
     @pages.get(UI + "/{file}")
     def resource(file: str):
-        if file not in {"app.js", "entry.js", "style.css"}:
+        if file not in {"app.js", "entry.js", "style.css", "office.js", "office-data.js", "office.css"}:
             raise HTTPException(404)
         return FileResponse(WEB / file, headers=NO_CACHE)
 

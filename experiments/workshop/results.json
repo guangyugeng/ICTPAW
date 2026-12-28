@@ -1,0 +1,1287 @@
+[
+  {
+    "name": "lab-req-sop",
+    "state": "review",
+    "tokens": 0,
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "after": {
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "reasons": [],
+    "model": null,
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      }
+    ],
+    "replayed": 4,
+    "selfApprovalDenied": true,
+    "export": [
+      "asset.json",
+      "etchplan.draft.json"
+    ],
+    "trial": {
+      "tokens": 0,
+      "matched": true,
+      "actual": "SWE-086|01|C版矩阵|5.2.1\nSWE-086|02|D版正文|p040|5.2\nSWE-086|03|D版矩阵|p075|5.2\nSWE-086|04|培训|p261",
+      "replayed": true
+    },
+    "rollbackVerified": true
+  },
+  {
+    "name": "lab-policy-sop",
+    "state": "review",
+    "tokens": 0,
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "after": {
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "reasons": [],
+    "model": null,
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      }
+    ],
+    "replayed": 4,
+    "selfApprovalDenied": true,
+    "export": [
+      "asset.json",
+      "etchplan.draft.json"
+    ],
+    "trial": {
+      "tokens": 0,
+      "matched": true,
+      "actual": "083|01|旧|无\n083|02|新|第一百三十四条\n083|03|依据|p045",
+      "replayed": true
+    },
+    "rollbackVerified": true
+  },
+  {
+    "name": "lab-vote-sop",
+    "state": "review",
+    "tokens": 0,
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "after": {
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "reasons": [],
+    "model": null,
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      }
+    ],
+    "replayed": 4,
+    "selfApprovalDenied": true,
+    "export": [
+      "asset.json",
+      "etchplan.draft.json"
+    ],
+    "trial": {
+      "tokens": 0,
+      "matched": true,
+      "actual": "2.03|2025-10-30|董事会提请审议\n2.03|2025-11-13|通知列入议程\n2.03|2025-12-05|表决通过|赞成80.4342%",
+      "replayed": true
+    },
+    "rollbackVerified": true
+  },
+  {
+    "name": "lab-req-stop",
+    "state": "blocked",
+    "tokens": 0,
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "after": {
+      "score": 0.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "reasons": [
+      "留出集低于验收线",
+      "已通过的留出样本发生回退",
+      "留出集质量、Token 或步数未改善"
+    ],
+    "model": null,
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 0,
+        "matched": 0,
+        "total": 4,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "SWE-174|01|C版矩阵|3.2.3\nSWE-174|02|D版正文|p024|3.2.3\nSWE-174|03|D版矩阵|p060|3.2.3\nSWE-174|04|培训|p059",
+            "actual": "SWE-174|04|培训|p059\nSWE-174|03|D版矩阵|p060|3.2.3\nSWE-174|02|D版正"
+          },
+          {
+            "index": 2,
+            "expected": "SWE-185|01|C版矩阵|3.11.9\nSWE-185|02|D版正文|p031|3.11.7\nSWE-185|03|D版矩阵|p068|3.11.7\nSWE-185|04|培训|p134\nSWE-185|04|培训|p195",
+            "actual": "SWE-185|04|培训|p195\nSWE-185|04|培训|p134\nSWE-185|03|D版矩阵|p068|3"
+          },
+          {
+            "index": 3,
+            "expected": "SWE-220|01|C版矩阵|无\nSWE-220|02|D版正文|p027|3.7.5\nSWE-220|03|D版矩阵|p065|3.7.5",
+            "actual": "SWE-220|03|D版矩阵|p065|3.7.5\nSWE-220|02|D版正文|p027|3.7.5\nSWE-22"
+          },
+          {
+            "index": 4,
+            "expected": "SWE-207|01|C版矩阵|3.11.8\nSWE-207|02|D版正文|p031|3.11.6\nSWE-207|03|D版矩阵|p068|3.11.6\nSWE-207|04|培训|p134\nSWE-207|04|培训|p195",
+            "actual": "SWE-207|04|培训|p195\nSWE-207|04|培训|p134\nSWE-207|03|D版矩阵|p068|3"
+          }
+        ]
+      }
+    ],
+    "replayed": 4
+  },
+  {
+    "name": "lab-policy-stop",
+    "state": "blocked",
+    "tokens": 0,
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "after": {
+      "score": 0.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "reasons": [
+      "留出集低于验收线",
+      "已通过的留出样本发生回退",
+      "留出集质量、Token 或步数未改善"
+    ],
+    "model": null,
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 0,
+        "matched": 0,
+        "total": 4,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "015|01|旧|无\n015|02|新|第二十九条\n015|03|依据|p009",
+            "actual": "015|03|依据|p009\n015|02|新|第二十九条\n015|01|旧|无"
+          },
+          {
+            "index": 2,
+            "expected": "095|01|旧|第一百三十五条\n095|02|新|无\n095|03|依据|p049",
+            "actual": "095|03|依据|p049\n095|02|新|无\n095|01|旧|第一百三十五条"
+          },
+          {
+            "index": 3,
+            "expected": "016|01|旧|第二十七条\n016|02|新|第三十条\n016|03|依据|p009\n016|03|依据|p010",
+            "actual": "016|03|依据|p010\n016|03|依据|p009\n016|02|新|第三十条\n016|01|旧|第二十七条"
+          },
+          {
+            "index": 4,
+            "expected": "094|01|旧|第一百三十四条\n094|02|新|无\n094|03|依据|p048\n094|03|依据|p049",
+            "actual": "094|03|依据|p049\n094|03|依据|p048\n094|02|新|无\n094|01|旧|第一百三十四条"
+          }
+        ]
+      }
+    ],
+    "replayed": 4
+  },
+  {
+    "name": "lab-vote-stop",
+    "state": "blocked",
+    "tokens": 0,
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "after": {
+      "score": 0.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "reasons": [
+      "留出集低于验收线",
+      "已通过的留出样本发生回退",
+      "留出集质量、Token 或步数未改善"
+    ],
+    "model": null,
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 0,
+        "matched": 0,
+        "total": 4,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "2.04|2025-10-30|董事会提请审议\n2.04|2025-11-13|通知列入议程",
+            "actual": "2.04|2025-11-13|通知列入议程\n2.04|2025-10-30|董事会提请审议"
+          },
+          {
+            "index": 2,
+            "expected": "2.05|2025-10-30|董事会提请审议\n2.05|2025-11-13|通知列入议程\n2.05|2025-12-05|表决通过|赞成80.4335%",
+            "actual": "2.05|2025-12-05|表决通过|赞成80.4335%\n2.05|2025-11-13|通知列入议程\n2.05|"
+          },
+          {
+            "index": 3,
+            "expected": "2.06|2025-10-30|董事会提请审议\n2.06|2025-11-13|通知列入议程",
+            "actual": "2.06|2025-11-13|通知列入议程\n2.06|2025-10-30|董事会提请审议"
+          },
+          {
+            "index": 4,
+            "expected": "2.04|2025-10-30|董事会提请审议\n2.04|2025-11-13|通知列入议程\n2.04|2025-12-05|表决通过|赞成80.4323%",
+            "actual": "2.04|2025-12-05|表决通过|赞成80.4323%\n2.04|2025-11-13|通知列入议程\n2.04|"
+          }
+        ]
+      }
+    ],
+    "replayed": 4
+  },
+  {
+    "name": "lab-req-skill",
+    "state": "review",
+    "tokens": 0,
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "after": {
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "reasons": [],
+    "model": null,
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      }
+    ],
+    "replayed": 4,
+    "batch": {
+      "bytes": 151,
+      "mode": "native-batch",
+      "verified": 4
+    },
+    "selfApprovalDenied": true,
+    "export": [
+      "asset.json",
+      "etchplan.draft.json",
+      "lab-req-skill/SKILL.md",
+      "lab-req-skill/scripts/evolution.batch.json"
+    ],
+    "trial": {
+      "tokens": 0,
+      "matched": true,
+      "actual": "[{\"编号\":\"SWE-086\",\"C版章节\":\"5.2.1\",\"D版章节\":\"5.2\",\"正文页\":40,\"矩阵页\":75,\"培训页\":[261],\"结论\":\"章节迁移\",\"后续\":\"复核受影响的测试与引用\"}]",
+      "replayed": true
+    },
+    "rollbackVerified": true
+  },
+  {
+    "name": "lab-policy-skill",
+    "state": "review",
+    "tokens": 0,
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "after": {
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "reasons": [],
+    "model": null,
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      }
+    ],
+    "replayed": 4,
+    "batch": {
+      "bytes": 151,
+      "mode": "native-batch",
+      "verified": 4
+    },
+    "selfApprovalDenied": true,
+    "export": [
+      "asset.json",
+      "etchplan.draft.json",
+      "lab-policy-skill/SKILL.md",
+      "lab-policy-skill/scripts/evolution.batch.json"
+    ],
+    "trial": {
+      "tokens": 0,
+      "matched": true,
+      "actual": "[{\"修订行\":83,\"旧条\":\"无\",\"新条\":\"第一百三十四条\",\"动作\":\"新增\",\"证据页\":[45],\"后续\":\"新增索引并查重\"}]",
+      "replayed": true
+    },
+    "rollbackVerified": true
+  },
+  {
+    "name": "lab-vote-skill",
+    "state": "review",
+    "tokens": 0,
+    "before": {
+      "score": 1.0,
+      "steps": 3,
+      "tokens": 0,
+      "version": 0
+    },
+    "after": {
+      "score": 1.0,
+      "steps": 2,
+      "tokens": 0,
+      "version": 1
+    },
+    "reasons": [],
+    "model": null,
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 0,
+        "matched": 6,
+        "total": 6,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 0,
+        "matched": 4,
+        "total": 4,
+        "failures": []
+      }
+    ],
+    "replayed": 4,
+    "batch": {
+      "bytes": 151,
+      "mode": "native-batch",
+      "verified": 4
+    },
+    "selfApprovalDenied": true,
+    "export": [
+      "asset.json",
+      "etchplan.draft.json",
+      "lab-vote-skill/SKILL.md",
+      "lab-vote-skill/scripts/evolution.batch.json"
+    ],
+    "trial": {
+      "tokens": 0,
+      "matched": true,
+      "actual": "[{\"议案\":\"2.03\",\"事项\":\"募集资金管理制度\",\"截至\":\"2025-12-05\",\"表决\":\"通过\",\"执行\":\"执行凭证待核\",\"赞成率\":\"80.4342%\"}]",
+      "replayed": true
+    },
+    "rollbackVerified": true
+  },
+  {
+    "name": "lab-req-prompt",
+    "state": "blocked",
+    "tokens": 1880,
+    "before": {
+      "score": 0.75,
+      "steps": 1,
+      "tokens": 476,
+      "version": 0
+    },
+    "after": {
+      "score": 0.75,
+      "steps": 1,
+      "tokens": 280,
+      "version": 1
+    },
+    "reasons": [
+      "留出集低于验收线"
+    ],
+    "model": "qwen3-1.7b",
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 709,
+        "matched": 4,
+        "total": 6,
+        "failures": [
+          {
+            "index": 3,
+            "expected": "N",
+            "actual": "M"
+          },
+          {
+            "index": 6,
+            "expected": "N",
+            "actual": "M"
+          }
+        ]
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 415,
+        "matched": 4,
+        "total": 6,
+        "failures": [
+          {
+            "index": 3,
+            "expected": "N",
+            "actual": "M"
+          },
+          {
+            "index": 6,
+            "expected": "N",
+            "actual": "M"
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 476,
+        "matched": 3,
+        "total": 4,
+        "failures": [
+          {
+            "index": 3,
+            "expected": "N",
+            "actual": "M"
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 280,
+        "matched": 3,
+        "total": 4,
+        "failures": [
+          {
+            "index": 3,
+            "expected": "N",
+            "actual": "M"
+          }
+        ]
+      }
+    ],
+    "replayed": 0
+  },
+  {
+    "name": "lab-policy-prompt",
+    "state": "blocked",
+    "tokens": 1960,
+    "before": {
+      "score": 0.25,
+      "steps": 1,
+      "tokens": 492,
+      "version": 0
+    },
+    "after": {
+      "score": 0.25,
+      "steps": 1,
+      "tokens": 296,
+      "version": 1
+    },
+    "reasons": [
+      "留出集低于验收线"
+    ],
+    "model": "qwen3-1.7b",
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 733,
+        "matched": 2,
+        "total": 6,
+        "failures": [
+          {
+            "index": 2,
+            "expected": "A",
+            "actual": "R"
+          },
+          {
+            "index": 3,
+            "expected": "D",
+            "actual": "R"
+          },
+          {
+            "index": 5,
+            "expected": "A",
+            "actual": "R"
+          },
+          {
+            "index": 6,
+            "expected": "D",
+            "actual": "R"
+          }
+        ]
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 439,
+        "matched": 2,
+        "total": 6,
+        "failures": [
+          {
+            "index": 2,
+            "expected": "A",
+            "actual": "R"
+          },
+          {
+            "index": 3,
+            "expected": "D",
+            "actual": "R"
+          },
+          {
+            "index": 5,
+            "expected": "A",
+            "actual": "R"
+          },
+          {
+            "index": 6,
+            "expected": "D",
+            "actual": "R"
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 492,
+        "matched": 1,
+        "total": 4,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "A",
+            "actual": "R"
+          },
+          {
+            "index": 2,
+            "expected": "D",
+            "actual": "R"
+          },
+          {
+            "index": 4,
+            "expected": "D",
+            "actual": "R"
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 296,
+        "matched": 1,
+        "total": 4,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "A",
+            "actual": "R"
+          },
+          {
+            "index": 2,
+            "expected": "D",
+            "actual": "R"
+          },
+          {
+            "index": 4,
+            "expected": "D",
+            "actual": "R"
+          }
+        ]
+      }
+    ],
+    "replayed": 0
+  },
+  {
+    "name": "lab-vote-prompt",
+    "state": "blocked",
+    "tokens": 1738,
+    "before": {
+      "score": 0.5,
+      "steps": 1,
+      "tokens": 470,
+      "version": 0
+    },
+    "after": {
+      "score": 0.5,
+      "steps": 1,
+      "tokens": 470,
+      "version": 0
+    },
+    "reasons": [
+      "训练集未选出改进版本",
+      "留出集低于验收线",
+      "留出集质量、Token 或步数未改善"
+    ],
+    "model": "qwen3-1.7b",
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 704,
+        "matched": 4,
+        "total": 6,
+        "failures": [
+          {
+            "index": 2,
+            "expected": "P",
+            "actual": "W"
+          },
+          {
+            "index": 4,
+            "expected": "P",
+            "actual": "W"
+          }
+        ]
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 564,
+        "matched": 2,
+        "total": 6,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "W",
+            "actual": "根据规则：\n\n- **未表决** → 选 **W**  \n- **执行凭证=无** → 选 **P**  \n\n因此，答案"
+          },
+          {
+            "index": 2,
+            "expected": "P",
+            "actual": "根据规则：\n\n- 表决=通过  \n- 执行凭证=无  \n\n因此，应选 **P**。"
+          },
+          {
+            "index": 4,
+            "expected": "P",
+            "actual": "根据规则：\n\n- **表决=通过**  \n- **执行凭证=未核验**  \n\n因此，应选 **P**（表示“已通过但无凭"
+          },
+          {
+            "index": 5,
+            "expected": "W",
+            "actual": "根据题目描述：\n\n- 表决 = 未表决  \n- 执行凭证 = 无  \n\n根据规则：  \n**未表决选 W**，**无执行"
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 470,
+        "matched": 2,
+        "total": 4,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "P",
+            "actual": "W"
+          },
+          {
+            "index": 4,
+            "expected": "P",
+            "actual": "W"
+          }
+        ]
+      }
+    ],
+    "replayed": 0
+  },
+  {
+    "name": "lab-req-repair",
+    "state": "blocked",
+    "tokens": 1302,
+    "before": {
+      "score": 0.5,
+      "steps": 1,
+      "tokens": 256,
+      "version": 0
+    },
+    "after": {
+      "score": 0.5,
+      "steps": 1,
+      "tokens": 256,
+      "version": 0
+    },
+    "reasons": [
+      "训练集未选出改进版本",
+      "留出集低于验收线",
+      "留出集质量、Token 或步数未改善"
+    ],
+    "model": "qwen3-1.7b",
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 415,
+        "matched": 4,
+        "total": 6,
+        "failures": [
+          {
+            "index": 3,
+            "expected": "N",
+            "actual": "M"
+          },
+          {
+            "index": 6,
+            "expected": "N",
+            "actual": "M"
+          }
+        ]
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 631,
+        "matched": 3,
+        "total": 6,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "S",
+            "actual": "N"
+          },
+          {
+            "index": 2,
+            "expected": "M",
+            "actual": "N"
+          },
+          {
+            "index": 5,
+            "expected": "M",
+            "actual": "N"
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 256,
+        "matched": 2,
+        "total": 4,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "N",
+            "actual": "M"
+          },
+          {
+            "index": 4,
+            "expected": "N",
+            "actual": "M"
+          }
+        ]
+      }
+    ],
+    "replayed": 0
+  },
+  {
+    "name": "lab-policy-repair",
+    "state": "blocked",
+    "tokens": 1660,
+    "before": {
+      "score": 0.25,
+      "steps": 1,
+      "tokens": 286,
+      "version": 0
+    },
+    "after": {
+      "score": 0.75,
+      "steps": 1,
+      "tokens": 370,
+      "version": 1
+    },
+    "reasons": [
+      "留出集低于验收线"
+    ],
+    "model": "qwen3-1.7b",
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 439,
+        "matched": 2,
+        "total": 6,
+        "failures": [
+          {
+            "index": 2,
+            "expected": "A",
+            "actual": "R"
+          },
+          {
+            "index": 3,
+            "expected": "D",
+            "actual": "R"
+          },
+          {
+            "index": 5,
+            "expected": "A",
+            "actual": "R"
+          },
+          {
+            "index": 6,
+            "expected": "D",
+            "actual": "R"
+          }
+        ]
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 565,
+        "matched": 3,
+        "total": 6,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "R",
+            "actual": "A"
+          },
+          {
+            "index": 3,
+            "expected": "D",
+            "actual": "A"
+          },
+          {
+            "index": 6,
+            "expected": "D",
+            "actual": "A"
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 286,
+        "matched": 1,
+        "total": 4,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "A",
+            "actual": "R"
+          },
+          {
+            "index": 2,
+            "expected": "D",
+            "actual": "R"
+          },
+          {
+            "index": 4,
+            "expected": "A",
+            "actual": "R"
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 370,
+        "matched": 3,
+        "total": 4,
+        "failures": [
+          {
+            "index": 2,
+            "expected": "D",
+            "actual": "R"
+          }
+        ]
+      }
+    ],
+    "replayed": 0
+  },
+  {
+    "name": "lab-vote-repair",
+    "state": "blocked",
+    "tokens": 2078,
+    "before": {
+      "score": 0.25,
+      "steps": 1,
+      "tokens": 471,
+      "version": 0
+    },
+    "after": {
+      "score": 0.75,
+      "steps": 1,
+      "tokens": 401,
+      "version": 1
+    },
+    "reasons": [
+      "留出集低于验收线"
+    ],
+    "model": "qwen3-1.7b",
+    "scores": [
+      {
+        "split": "training",
+        "version": 0,
+        "tokens": 610,
+        "matched": 1,
+        "total": 6,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "W",
+            "actual": "根据规则：\n\n- **未表决** → 选 **W**  \n- **执行凭证=无** → 选 **P**  \n\n因此，答案"
+          },
+          {
+            "index": 2,
+            "expected": "P",
+            "actual": "根据规则：\n\n- 表决=通过  \n- 执行凭证=无  \n\n因此，应选 **P**。"
+          },
+          {
+            "index": 4,
+            "expected": "P",
+            "actual": "根据规则：\n\n- **表决=通过**  \n- **执行凭证=未核验**  \n\n因此，应选 **P**（表示“已通过但无凭"
+          },
+          {
+            "index": 5,
+            "expected": "W",
+            "actual": "根据题目描述：\n\n- 表决 = 未表决  \n- 执行凭证 = 无  \n\n根据规则：  \n**未表决选 W**，**无执行"
+          },
+          {
+            "index": 6,
+            "expected": "P",
+            "actual": "根据规则：\n\n- **表决=通过**  \n- **执行凭证=未核验**  \n\n因此，应选 **P**（表示“已通过但无凭"
+          }
+        ]
+      },
+      {
+        "split": "training",
+        "version": 1,
+        "tokens": 596,
+        "matched": 4,
+        "total": 6,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "W",
+            "actual": "P"
+          },
+          {
+            "index": 5,
+            "expected": "W",
+            "actual": "P"
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "version": 0,
+        "tokens": 471,
+        "matched": 1,
+        "total": 4,
+        "failures": [
+          {
+            "index": 1,
+            "expected": "P",
+            "actual": "根据题目描述：\n\n- 模拟-1：表示模拟状态，不是实际表决；\n- 表决=通过：表示表决结果为通过；\n- 执行凭证=未核验"
+          },
+          {
+            "index": 2,
+            "expected": "W",
+            "actual": "根据题目描述：\n\n- 表决 = 未表决  \n- 执行凭证 = 无  \n\n根据规则：  \n**未表决且执行凭证无** → "
+          },
+          {
+            "index": 4,
+            "expected": "P",
+            "actual": "根据规则：\n\n- **表决=通过**  \n- **执行凭证=无**  \n\n因此，应选择 **P**。\n\n答案：**P**"
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "version": 1,
+        "tokens": 401,
+        "matched": 3,
+        "total": 4,
+        "failures": [
+          {
+            "index": 2,
+            "expected": "W",
+            "actual": "P"
+          }
+        ]
+      }
+    ],
+    "replayed": 0
+  }
+]
