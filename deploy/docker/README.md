@@ -1,5 +1,7 @@
 # QwenPaw Hub 全组件 Docker 离线部署手册
 
+**每日轨迹功能**随本分支源码和发行校验清单进入 Hub 镜像，重用现有 Node 和 PyYAML。构建中的离线安装脚本会做组件自检。更新源码后需重建镜像。现场上线前请另在测试成员的实际 Runtime 验收回环注册、历史读取、技能发布和撤回，详见[管理员操作](../../evolution/AUTOMATION.md)。
+
 适用于 ICTPAW 的单机部署。宿主机基线为 openEuler 24.03 LTS SP3、Linux 6.6、x86_64、RPM/dnf，容器使用 Linux Docker Engine 和 Compose v2。运行区可完全断开公网。使用模型时，另需可达的内网推理服务。本文给出了部署模板和现场验收方法，已有的[宿主机测试记录](../../evolution/VERIFICATION.md)不能代替本次 Docker 验收。
 
 **拿到离线包的运维人员**从[第 4 节](#import)开始。**首次制包**按第 1–3 节操作。**已有 Hub**先读[第 8 节](#recover)，保留原有数据、用户和版本引用，跳过首次初始化。下文命令使用 Bash，每段先确认当前机器和工作目录。

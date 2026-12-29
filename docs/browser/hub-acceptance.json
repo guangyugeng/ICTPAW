@@ -1,0 +1,82 @@
+{
+  "schema": "hub.acceptance/1",
+  "started": "2026-12-29T12:56:03.011670+00:00",
+  "kernel": "6.18.64",
+  "machine": "x86_64",
+  "python": "3.11.18",
+  "checks": [
+    {
+      "name": "transactions",
+      "seconds": 1.262,
+      "exit_code": 0
+    },
+    {
+      "name": "daily",
+      "seconds": 2.956,
+      "exit_code": 0
+    },
+    {
+      "name": "retest",
+      "seconds": 0.757,
+      "exit_code": 0
+    },
+    {
+      "name": "self-call",
+      "seconds": 0.658,
+      "exit_code": 0
+    },
+    {
+      "name": "upstream",
+      "seconds": 25.145,
+      "exit_code": 0
+    },
+    {
+      "name": "hub",
+      "seconds": 73.661,
+      "exit_code": 0
+    },
+    {
+      "name": "recovery",
+      "seconds": 5.906,
+      "exit_code": 0
+    },
+    {
+      "name": "cancel",
+      "seconds": 15.616,
+      "exit_code": 0
+    },
+    {
+      "name": "clock",
+      "seconds": 71.42,
+      "exit_code": 0
+    }
+  ],
+  "passed": true,
+  "source": {
+    "file_count": 162,
+    "sha256": "27618e496624f58615a0f3318047d36012f01c3dd4377de281ad80b5d63703ac"
+  },
+  "hub": "2.3.1.post1",
+  "components": {
+    "paw": {
+      "slot": "q2",
+      "digest": "ea3ef035d03fad88c284f2ef69ff06b76881218fb7f3032bcd56a763dbea2772"
+    },
+    "sop": {
+      "slot": "s2",
+      "digest": "f1997103f902877c8cb101fa12f11f020cbbc525d13347cf8009b76a878698af"
+    },
+    "judge": {
+      "slot": "j2",
+      "digest": "9c14619e1fdfddcfad5f602c472a126cbd14a41d671dd0c832c46043a4e93fbf"
+    },
+    "etch": {
+      "slot": "e2",
+      "digest": "bf1eeaffedb2be05d52050dd64fabc7570b9e94a71bc176cf14ad389800fa095"
+    },
+    "arsi": {
+      "slot": "a1",
+      "digest": "76bac297946896bb6d0f4bdd9a605fc1dd47485e872cc9fd2a46a1ccf82a3b10"
+    }
+  }
+}

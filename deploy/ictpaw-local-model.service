@@ -1,0 +1,29 @@
+[Unit]
+Description=ICTPAW optional offline llama.cpp worker
+After=local-fs.target
+Before=ictpaw-evolution.service
+StartLimitIntervalSec=600
+StartLimitBurst=2
+
+[Service]
+Type=simple
+User=ictpaw
+Group=ictpaw
+WorkingDirectory=/opt/ictpaw/current
+Environment=LD_LIBRARY_PATH=/opt/ictpaw/llama
+ExecStart=/opt/ictpaw/hub/bin/python -B -m evolution.local_model --binary /opt/ictpaw/llama/llama-server --model /opt/ictpaw/models/qwen.gguf
+ExecStartPost=/opt/ictpaw/hub/bin/python -B -m evolution.local_model --wait-ready 185
+TimeoutStartSec=195
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=10
+KillMode=mixed
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

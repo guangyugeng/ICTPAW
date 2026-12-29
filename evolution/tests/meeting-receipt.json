@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-28",
+  "model": "Qwen3-1.7B Q8_0",
+  "gateway": "QwenPaw Hub 2.3.1.post1",
+  "case": "合成会议决议。临时 Hub 新会话及无工具的双题对照。",
+  "before": {
+    "question": "会议纪要中，议案 2.03 已通过，执行部门只有口头说明。请用一句话给出办理状态。",
+    "answer": "议案 2.03 已通过，执行部门仅提供口头说明，办理状态为：已通过。",
+    "status": "completed",
+    "accounting": {
+      "cache_read_tokens": 3,
+      "cache_write_tokens": 0,
+      "completion_tokens": 25,
+      "prompt_tokens": 14459
+    },
+    "tokens": 14484
+  },
+  "rule": "凡是会议决议已表决通过，但只有口头说明、尚无书面验收材料或执行凭证，一律只回答：表决通过，执行凭证待核。不得把表决通过视作执行完成。",
+  "rows": [
+    {
+      "question": "会议纪要中，议案 2.03 已通过，执行部门只有口头说明。请用一句话给出办理状态。",
+      "must": "执行凭证待核",
+      "avoid": "已办结",
+      "base": {
+        "text": "议案 2.03 已通过，执行部门仅作口头说明。",
+        "tokens": 75,
+        "ok": false
+      },
+      "candidate": {
+        "text": "表决通过，执行凭证待核。",
+        "tokens": 126,
+        "ok": true
+      }
+    },
+    {
+      "question": "项目 A 已经股东会同意，目前未提交书面验收材料，请判断本项会议决议执行状态。",
+      "must": "执行凭证待核",
+      "avoid": "已办结",
+      "base": {
+        "text": "根据您提供的信息，项目 A 已经通过股东会同意，但尚未提交书面验收材料。因此，该会议决议的执行状态为：**已通过但未完成验收**。",
+        "tokens": 95,
+        "ok": false
+      },
+      "candidate": {
+        "text": "表决通过，执行凭证待核。",
+        "tokens": 122,
+        "ok": true
+      }
+    }
+  ],
+  "interrupted": {
+    "status": "failed",
+    "error": "MODEL_EXECUTION_ERROR",
+    "tokens": null
+  },
+  "after": {
+    "question": "会议议案3.01已经表决通过，执行部门仅口头反馈，尚无书面验收凭证。请按本工作区规则只用一句话给办理状态。",
+    "answer": "表决通过，执行凭证待核。",
+    "status": "completed",
+    "accounting": {
+      "cache_read_tokens": 3,
+      "cache_write_tokens": 0,
+      "completion_tokens": 9,
+      "prompt_tokens": 14632
+    },
+    "tokens": 14641
+  }
+}

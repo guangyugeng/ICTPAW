@@ -1,6 +1,21 @@
 # ICTPAW · QwenPaw Hub
 
+[统一优化操作手册与实测截图](docs/browser/README.md) · [管理员配置](evolution/AUTOMATION.md) · [本机模型恢复](deploy/LOCAL_RECOVERY.md)
+
+成员对话结束后，已授权的个人智能体可按同步或定时计划生成优化任务。管理员在「优化任务」核对每轮证据，另一名管理员在「审批队列」复核，通过后回到原智能体的新会话验证效果。原有可回放资产与轨迹技能共用调度、用量统计和审批入口。
+
 ## 智能体自进化中心
+
+更多筛选和办公场景见[每日轨迹操作手册](evolution/DAILY.md)。 在 Hub 首页用管理员账号打开「自进化中心 · 每日轨迹」。选定正在运行的个人工作区和智能体，处理成员真实的会话回合。用内网模型做两题对照，第二位管理员批准后在原工作区启用可回滚的文本技能。让成员另开会话复验，再从新回合继续改进。
+
+已有 ICTPAW 安装、OpenJudge j2、Node 24.24.0 和可用 Hub Local 隔离环境时，可在源码根目录用 Hub 解释器启动独立演练。它会创建临时账号，并在真实个人 Runtime 写入一条合成会议决议会话。本机固定回复模型用于检查指令传递。按终端提示操作，退出后清理临时环境。
+
+```bash
+export BRIDGE_SLOTS=/opt/ictpaw/slots
+/opt/ictpaw/hub/bin/python -m evolution.tests.runtime_trace --demo
+```
+
+[接入自己的 Hub](evolution/DAILY.md) · [上游源码、验证证据和限制](evolution/DAILY_TESTS.md)
 
 管理员入口为 `/hub/evolution`。保留 QwenPaw Make Skill 与 Batch，接入独立版本的 AgentScope SOP、OpenJudge、Etchplan 和 ARSI。使用 `python -m evolution` 启动带组件的 Hub。管理端支持训练与留出验收、版本比较、失败分析、双人审批、受管试运行、回滚、Token 分析、组件切换与夜间计划。
 
@@ -9,6 +24,7 @@
 - [openEuler 24.03 LTS SP3 · RPM/dnf 离线安装](deploy/README.md)
 - [接口与任务格式](evolution/API.md)
 - [实际测试和限制](evolution/VERIFICATION.md)
+- [新用户办公实训 · 三个完整案例及 15 份模板](experiments/workshop/README.md)
 - [DeepSeek 办公实测与历次实验归档](experiments/README.md)
 
 下文为可并存的 R1 SOP 工作流及其独立安装说明。新组件可直接挂接原版 Hub，只有保留 R1 的独立工作流页面时才需要安装旧补丁。

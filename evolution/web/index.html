@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>智能体自进化中心 · QwenPaw Hub</title>
     <link rel="stylesheet" href="/hub/evolution/style.css" />
+    <link rel="stylesheet" href="/hub/evolution/office.css" />
+    <link rel="stylesheet" href="/hub/evolution/daily.css" />
+    <script defer src="/hub/evolution/daily.js"></script>
     <script defer src="/hub/evolution/app.js"></script>
+    <script defer src="/hub/evolution/office-data.js"></script>
+    <script defer src="/hub/evolution/office.js"></script>
   </head>
   <body>
     <header>
@@ -38,6 +43,7 @@
             <div class="sub" id="status"></div>
           </div>
           <div class="actions">
+            <button id="office-open" type="button">办公实训</button>
             <button data-do="refresh" id="refresh">刷新</button
             ><button data-do="create" class="primary">＋ 新建优化</button>
           </div>
@@ -46,6 +52,8 @@
         <main id="content"></main>
       </div>
     </div>
+    <dialog id="trace-modal" aria-label="处理运行轨迹"></dialog>
+    <dialog id="office" aria-label="办公实训"></dialog>
     <dialog id="details" aria-label="任务详情"></dialog>
     <dialog id="modal" aria-label="操作"></dialog>
     <div role="status" id="toast" hidden></div>

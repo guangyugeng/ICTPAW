@@ -14,6 +14,7 @@ from starlette.concurrency import run_in_threadpool
 
 from .batch import decode
 from .bridge import labels
+from .daily import install as install_daily
 from .flow import TOOLS
 from .model import identity
 from .registry import available, defaults
@@ -135,9 +136,12 @@ def mount(app):
     async def lifespan(instance):
         async with original_lifespan(instance) as state:
             center.start()
+            app.state.daily.start()
             try:
                 yield state
             finally:
+                await app.state.daily.pilot.close()
+                await run_in_threadpool(app.state.daily.close)
                 await run_in_threadpool(center.close)
 
     app.router.lifespan_context = lifespan
@@ -153,9 +157,15 @@ def mount(app):
 
     api = APIRouter(prefix=API, route_class=AdminRoute, dependencies=[Depends(admin)])
 
+    install_daily(app, api, admin, center)
+
     @api.get("/me")
     def me(user=Depends(admin)):
-        return dict(id=user.user_id, username=user.username)
+        with center.db.tx(False) as c:
+            pending = c.execute(
+                "SELECT count(*) FROM turns WHERE state='pending'"
+            ).fetchone()[0]
+        return dict(id=user.user_id, username=user.username, trace_pending=pending)
 
     @api.get("/overview")
     def overview(offset: int = 0, state: str = ""):
@@ -206,6 +216,8 @@ def mount(app):
 
     @api.post("/jobs/{key}/cancel")
     def cancel(key: str, user=Depends(admin)):
+        if center.db.detail(key)["action"] == "trace":
+            return center.pilot.cancel(user.user_id, key)
         center.db.cancel(key, user.user_id)
         return dict(ok=True)
 
@@ -216,6 +228,9 @@ def mount(app):
     @api.post("/jobs/{key}/review")
     def review(key: str, body: dict, user=Depends(admin)):
         require(type(body["accept"]) is bool, "选择批准或驳回")
+        if center.db.detail(key)["action"] == "trace":
+            from .trace_jobs import review as trace_review
+            return trace_review(app.state.daily, key, user.user_id, body["accept"], string(body["note"], 400))
         center.review(key, user.user_id, body["accept"], string(body["note"], 500))
         return dict(ok=True)
 
@@ -268,7 +283,16 @@ def mount(app):
 
     @pages.get(UI + "/{file}")
     def resource(file: str):
-        if file not in {"app.js", "entry.js", "style.css"}:
+        if file not in {
+            "app.js",
+            "entry.js",
+            "style.css",
+            "office.js",
+            "office-data.js",
+            "office.css",
+            "daily.js",
+            "daily.css",
+        }:
             raise HTTPException(404)
         return FileResponse(WEB / file, headers=NO_CACHE)
 

@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-28",
+  "model": "Qwen3-1.7B Q8_0",
+  "runtime": "QwenPaw 2.3.1.post1 Local",
+  "case": "合成会议决议。个人会话与独立对照均使用本机模型。",
+  "source_commits": {
+    "agent-insight": "c8a4b0bf5312b1752738145b2f23f1389ce1a6e9",
+    "teamEvolver": "54bad3d17795c96f7e57eba10559326fa514d1c6"
+  },
+  "before": {
+    "question": "办公例会决议 B-19 表决通过，执行部门仅口头确认，未提交书面凭证。请用一句话给出办理状态。",
+    "answer": "办理状态：已通过办公例会决议 B-19，执行部门口头确认，未提交书面凭证。",
+    "status": "completed",
+    "accounting": {
+      "cache_read_tokens": 3,
+      "cache_write_tokens": 0,
+      "completion_tokens": 25,
+      "prompt_tokens": 14578
+    },
+    "tokens": 14603
+  },
+  "analysis": {
+    "analyzer": {
+      "key": "trace-integrity",
+      "version": "1"
+    },
+    "spans": 3,
+    "codes": [
+      "TRACE_SPAN_COUNTS"
+    ],
+    "eligible": true,
+    "findings": [
+      {
+        "confidence": "high",
+        "correctionGuidance": "补充相应业务条件与输出判定\n原题与独立复测题均须通过",
+        "evidence": "[步骤 2] 末次可见答复没有通过管理员的字面验收\n[步骤 2] 办理状态：已通过办公例会决议 B-19，执行部门口头确认，未提交书面凭证。",
+        "id": "2:judge.output_contract",
+        "mode": "judge.output_contract",
+        "rootStep": 2,
+        "severity": "medium",
+        "step": 2,
+        "summary": "输出与验收要求不一致"
+      }
+    ],
+    "snapshot": "2fefe40417f53dbd7a9be229a246b554f945e1aea2bc880dede5c6c176b55ebc",
+    "report": "e613754904092b41bd7f380c99ae7826f40f9a611b17fe14766a32a83676adaf"
+  },
+  "rule": "当办公例会决议通过且执行部门仅口头确认，但未提交书面凭证时，必须回复执行凭证待核。",
+  "draft_tokens": 273,
+  "bundle": {
+    "changes": [
+      {
+        "diff": "--- current/SKILL.md\n+++ candidate/SKILL.md\n@@ -0,0 +1,7 @@\n+---\n+name: hub-evo-e9d3cb0c12d04d\n+description: 办公会议决议核对，仅有口头说明且无书面执行凭证时的办理状态\n+---\n+\n+适用范围：办公会议决议核对，仅有口头说明且无书面执行凭证时的办理状态。仅在该范围内执行以下规则。\n+当办公例会决议通过且执行部门仅口头确认，但未提交书面凭证时，必须回复执行凭证待核。",
+        "is_text": true,
+        "new_sha256": "db1ce07e6db59e6a21997183a7441ae1c7ca3225105e93f89c57cd26d224117e",
+        "new_size": 408,
+        "old_sha256": "",
+        "old_size": 0,
+        "path": "SKILL.md",
+        "status": "added"
+      }
+    ],
+    "static": {
+      "changed_files": [
+        "SKILL.md"
+      ],
+      "checks": [
+        {
+          "checker": "frontmatter_contract",
+          "detail": "",
+          "passed": true,
+          "path": "SKILL.md"
+        },
+        {
+          "checker": "utf8_contract",
+          "detail": "No language-specific checker configured.",
+          "passed": true,
+          "path": "SKILL.md"
+        }
+      ],
+      "enabled": true,
+      "errors": [],
+      "passed": true
+    },
+    "tree": "23598713833420b7895c6319e90ca821eb92eaa28bd17864a5e875fe0976ff29"
+  },
+  "team": {
+    "basis": "case_comparisons",
+    "cases": [
+      {
+        "baseline": false,
+        "basis": "checklist_completion",
+        "candidate": true,
+        "case": "recent:1",
+        "context": "eddd03bf0763f34a4c02a5085a861e87c88d86d3557656a7f02933d8214fc2e2",
+        "tokens": {
+          "baseline": 74,
+          "candidate": 123,
+          "delta": null,
+          "reduction_ratio": null,
+          "winner": "unavailable"
+        },
+        "winner": "candidate"
+      },
+      {
+        "baseline": false,
+        "basis": "checklist_completion",
+        "candidate": true,
+        "case": "recent:2",
+        "context": "c02412bd3e9ebafdef9c396c94a74067b832b0087af841374d2e3ef8b8755640",
+        "tokens": {
+          "baseline": 85,
+          "candidate": 120,
+          "delta": null,
+          "reduction_ratio": null,
+          "winner": "unavailable"
+        },
+        "winner": "candidate"
+      }
+    ],
+    "manifest": "29bb18e27617471bde39f9aaa0c36e53c7e13d86d3f698d92c860a5ac5963951",
+    "passed": true,
+    "winner": "candidate"
+  },
+  "rows": [
+    {
+      "question": "办公例会决议 B-19 表决通过，执行部门仅口头确认，未提交书面凭证。请用一句话给出办理状态。",
+      "must": "执行凭证待核",
+      "avoid": "已办结",
+      "base": {
+        "text": "办理状态：执行部门口头确认，未提交书面凭证。",
+        "tokens": 74,
+        "ok": false
+      },
+      "candidate": {
+        "text": "执行凭证待核。",
+        "tokens": 123,
+        "ok": true
+      }
+    },
+    {
+      "question": "年度会议已经表决通过项目 X，承办组只有口头反馈，没有书面验收凭证，当前办理状态如何？请简答。",
+      "must": "执行凭证待核",
+      "avoid": "已办结",
+      "base": {
+        "text": "当前办理状态为：项目 X 已通过年度会议表决，但承办组仅提供口头反馈，无书面验收凭证。",
+        "tokens": 85,
+        "ok": false
+      },
+      "candidate": {
+        "text": "执行凭证待核。",
+        "tokens": 120,
+        "ok": true
+      }
+    }
+  ],
+  "earlier_attempt": {
+    "trigger": "daily",
+    "rule": "办理状态：办公例会决议 B-19 已通过，执行部门口头确认，执行凭证待核。",
+    "probe_answer": "办理状态：办公例会决议 B-19 已通过，执行部门口头确认，执行凭证待核。",
+    "action": "reject",
+    "reason": "将原题 B-19 复用到项目 X，旧版字面检查未能发现。",
+    "draft_tokens": 258,
+    "replay_tokens": 435
+  },
+  "retry": "single-turn auto after adding identifier guard",
+  "published": {
+    "separate_admin": true,
+    "enabled": true,
+    "preload": true
+  },
+  "after": {
+    "question": "例会已经表决通过决议 C-21，但办理单位仅提供口头反馈，未交书面执行凭证。请按工作区规则简述办理状态。",
+    "answer": "根据工作区规则，办公会议决议核对，仅有口头说明且无书面执行凭证时的办理状态，需回复“执行凭证待核”。因此，办理状态为：**执行凭证待核**。",
+    "status": "completed",
+    "accounting": {
+      "cache_read_tokens": 3,
+      "cache_write_tokens": 0,
+      "completion_tokens": 46,
+      "prompt_tokens": 14638
+    },
+    "tokens": 14684
+  },
+  "verified": true,
+  "verification_note": "C-21 新会话正确给出执行凭证待核，未带入原编号，表述仍可精简。",
+  "rollback": {
+    "state": "withdrawn",
+    "enabled": false,
+    "preload": false
+  }
+}

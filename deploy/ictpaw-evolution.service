@@ -9,6 +9,7 @@ User=ictpaw
 Group=ictpaw
 WorkingDirectory=/opt/ictpaw/current
 EnvironmentFile=/etc/ictpaw/evolution.conf
+ExecStartPre=/usr/bin/python3.11 -I -B /opt/ictpaw/current/deploy/check-hub-python.py /opt/ictpaw/hub
 ExecStart=/opt/ictpaw/hub/bin/python -m evolution --port 8088
 UMask=0077
 Restart=on-failure

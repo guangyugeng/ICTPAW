@@ -56,3 +56,7 @@ offline-wheels/
 *.sqlite-shm
 .uv-cache/
 .pnpm-store/
+
+# Private, opt-in browser test output
+/ictpaw-live-run*/
+/evolution/tests/.runs/

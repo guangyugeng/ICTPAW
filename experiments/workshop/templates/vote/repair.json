@@ -1,0 +1,69 @@
+{
+  "name": "lab-vote-repair",
+  "title": "决议跟踪 · 边界条件复测",
+  "kind": "prompt",
+  "base": {
+    "steps": [
+      "model"
+    ],
+    "prompt": "未表决选 W。已通过且执行凭证已核验才选 C，已通过但无凭证或未核验选 P。 只答一个大写字母。"
+  },
+  "candidates": [
+    {
+      "steps": [
+        "model"
+      ],
+      "prompt": "仅输出 W/P/C 的一个字母。匹配“表决=未表决”直接答 W。其余先看凭证，执行凭证=无或未核验都答 P。只有明确的“执行凭证=已核验”才答 C。示例：表决=通过，执行凭证=未核验 → P。"
+    }
+  ],
+  "training": [
+    {
+      "input": "演练1，表决=未表决，执行凭证=无",
+      "expected": "W"
+    },
+    {
+      "input": "演练2，表决=通过，执行凭证=无",
+      "expected": "P"
+    },
+    {
+      "input": "演练3，表决=通过，执行凭证=已核验",
+      "expected": "C"
+    },
+    {
+      "input": "演练4，表决=通过，执行凭证=未核验",
+      "expected": "P"
+    },
+    {
+      "input": "演练5，表决=未表决，执行凭证=无",
+      "expected": "W"
+    },
+    {
+      "input": "演练7，表决=通过，执行凭证=未核验",
+      "expected": "P"
+    }
+  ],
+  "holdout": [
+    {
+      "input": "模拟-1，表决=通过，执行凭证=未核验",
+      "expected": "P"
+    },
+    {
+      "input": "模拟-2，表决=未表决，执行凭证=无",
+      "expected": "W"
+    },
+    {
+      "input": "模拟-3，表决=通过，执行凭证=已核验",
+      "expected": "C"
+    },
+    {
+      "input": "模拟-4，表决=通过，执行凭证=无",
+      "expected": "P"
+    }
+  ],
+  "proposal": "rules",
+  "rounds": 1,
+  "budget": 16000,
+  "min_score": 1,
+  "rule": "exact",
+  "etch_required": false
+}

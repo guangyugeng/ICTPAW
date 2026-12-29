@@ -1,5 +1,9 @@
 # openEuler 内网部署
 
+首次启动、隔离解释器修复和可选的本机模型守护服务请按[启动与恢复](LOCAL_RECOVERY.md)核对。
+
+**本次升级**请保留源码中的 `evolution/upstream`，使用已有 a1 注册的 Node 24.24.0 与 Hub 环境的 PyYAML 6.0.5。全新安装会运行 `python -B -m evolution.partners` 检查两套上游模块，升级旧实例也请在切换前运行。自定义 Node 可通过 `ICTPAW_NODE` 指定只读绝对路径。无需在线拉取额外服务。见[计划与操作](../evolution/AUTOMATION.md)。
+
 使用容器部署时请按 [Docker 全组件离线部署手册](docker/README.md) 制作、转运和验收 Hub 与个人 Runtime 镜像。下文适用于宿主机直接安装，两套方式共用组件锁和制品准备流程。同一数据目录只运行一个 Hub。
 
 目标平台为 openEuler 24.03 LTS SP3、Linux 6.6、x86_64、RPM/dnf。基础环境使用 Python 3.11.6，默认组合不依赖 Python 3.12。ARSI 使用预构建的 Node 运行目录。浏览器运行在客户端。源码仓库不包含 wheel、Node 依赖、系统包、模型、虚拟机、密钥或业务数据库。

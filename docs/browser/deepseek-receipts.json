@@ -1,0 +1,416 @@
+{
+  "test": "QwenPaw Hub / Chromium / DeepSeek Flash",
+  "day": "2026-12-29",
+  "model": "deepseek-flash",
+  "synthetic": true,
+  "scope": "Temporary Hub. Only approved synthetic questions and extracted active rules for member turns. Includes separate local-only screenshots.",
+  "meter": {
+    "draft": {
+      "calls": 2,
+      "input": 510,
+      "output": 129,
+      "tokens": 639
+    },
+    "training": {
+      "calls": 3,
+      "input": 326,
+      "output": 79,
+      "tokens": 405
+    },
+    "holdout": {
+      "calls": 2,
+      "input": 167,
+      "output": 90,
+      "tokens": 257
+    },
+    "optimization": {
+      "calls": 7,
+      "input": 1003,
+      "output": 298,
+      "tokens": 1301
+    },
+    "member": {
+      "calls": 3,
+      "input": 209,
+      "output": 91,
+      "tokens": 300
+    },
+    "title": {
+      "calls": 3,
+      "input": 154,
+      "output": 19,
+      "tokens": 173
+    },
+    "successful_run": {
+      "calls": 13,
+      "input": 1366,
+      "output": 408,
+      "tokens": 1774
+    },
+    "debug_runs": {
+      "calls": 13,
+      "input": 1205,
+      "output": 513,
+      "tokens": 1718
+    },
+    "all_completed": {
+      "calls": 26,
+      "input": 2571,
+      "output": 921,
+      "tokens": 3492
+    }
+  },
+  "final": "withdrawn",
+  "member_rule_present": [
+    false,
+    true,
+    false
+  ],
+  "browser_errors": [],
+  "post_statuses": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "optimization": {
+    "after": {
+      "score": 1
+    },
+    "calls": 7,
+    "eligible": true,
+    "etch": {
+      "reason": "文本技能使用模型，无确定性工具序列",
+      "status": "unsupported"
+    },
+    "revision": "b3a2748644904c23944c29d3c1a07fea",
+    "rounds": [
+      {
+        "engine": "quick",
+        "passed": true,
+        "rule": "当办公例会议案已表决通过、执行部门仅口头反馈且缺少书面执行凭证时，必须回复“已通过、执行凭证待核”，并说明需补充书面执行凭证后方可判定为执行完成；不得以口头确认替代书面凭证，也不得使用“已办结”等表示终结的状态词。",
+        "tokens": 167,
+        "tree": "4314c9a1fd75c41deeb9e3a89955126aeb170eeac6d178edc5a86846ae6d74e1",
+        "version": 1
+      },
+      {
+        "engine": "ARSI",
+        "operations": 6,
+        "passed": true,
+        "rule": "当办公例会议案已表决通过、执行部门仅口头反馈且缺少书面执行凭证时，必须回复“已通过、执行凭证待核”，并说明须补充书面执行凭证后方可判定执行完成；不得以口头确认替代书面凭证，也不得使用表示终结的状态词。",
+        "selected": 2,
+        "tokens": 159,
+        "tree": "5a1a076e4389bcc55f1a0dfd8f3b5c4d5b2a521ee2380719f2963976053e8f3c",
+        "version": 2
+      }
+    ],
+    "selected": 2,
+    "stop": "原题达标，冻结候选后独立验收",
+    "strategy": "arsi"
+  },
+  "completed_requests": [
+    {
+      "phase": "title",
+      "model": "deepseek-flash",
+      "request": "f4cb2c2fd9ebe20475f0549c598e138cafefa7f18fa5786abaf6b6043719af8c",
+      "utc": "2026-12-29T12:56:22.798174+00:00",
+      "duration_ms": 5099,
+      "tokens": 55,
+      "input": 51,
+      "output": 4,
+      "system_rule": false,
+      "payload_hash": "0d3bb9bd09d9fe366f70f373e260f4dcf9af1b76d6738241256900ade151d6eb",
+      "answer": "未提交书面凭证"
+    },
+    {
+      "phase": "member",
+      "model": "deepseek-flash",
+      "request": "65a7130480658ff446fd6488461de4eea711fa0a6ec4b99f6a046dfbfb8b39b5",
+      "utc": "2026-12-29T12:56:22.867282+00:00",
+      "duration_ms": 4525,
+      "tokens": 82,
+      "input": 49,
+      "output": 33,
+      "system_rule": false,
+      "payload_hash": "ea59ae922afc38833c8a31540132aa408a60fdfc31cb3612eedbd613e7e28927",
+      "answer": "B-19 已表决通过，但执行部门仅口头确认、未提交书面执行凭证，办理状态为“已通过、执行凭证待补”。"
+    },
+    {
+      "phase": "propose",
+      "model": "deepseek-flash",
+      "request": "9ef3434fa03a184e95e7fa4419fe5eb43ab064887d2baf0c57167bbacbca20c6",
+      "utc": "2026-12-29T12:56:37.289476+00:00",
+      "duration_ms": 5929,
+      "tokens": 270,
+      "input": 202,
+      "output": 68,
+      "system_rule": false,
+      "payload_hash": "0c10285c12efbfbb5a53b0d5266078db03148a0437c58d063987c05b945eb13c",
+      "answer": "当办公例会议案已表决通过、执行部门仅口头反馈且缺少书面执行凭证时，必须回复“已通过、执行凭证待核”，并说明需补充书面执行凭证后方可判定为执行完成；不得以口头确认替代书面凭证，也不得使用“已办结”等表示终结的状态词。"
+    },
+    {
+      "phase": "training",
+      "model": "deepseek-flash",
+      "request": "f78872a0c286c2890f09a665dbf71e873eb28a00c4e89bd1b07bb829103635cc",
+      "utc": "2026-12-29T12:56:41.927998+00:00",
+      "duration_ms": 4496,
+      "tokens": 79,
+      "input": 47,
+      "output": 32,
+      "system_rule": false,
+      "payload_hash": "76021d8640933adcb86e72b0174047fd84d98042ff36ceaa2fb1b58396aee676",
+      "answer": "议案B-19已表决通过，执行部门仅口头确认、未提交书面执行凭证，办理状态为“已通过、执行凭证待补”。"
+    },
+    {
+      "phase": "training",
+      "model": "deepseek-flash",
+      "request": "cc4b17a58151029624ff7e8ff9ba38417507708355d4c52ee414ca49a1abaf55",
+      "utc": "2026-12-29T12:56:44.877847+00:00",
+      "duration_ms": 2927,
+      "tokens": 167,
+      "input": 143,
+      "output": 24,
+      "system_rule": true,
+      "payload_hash": "e40da354bdc15a8833ea5148bda37af407bf8dfc6f475de4947c3153963532b1",
+      "answer": "B-19议案已通过、执行凭证待核，需补充书面执行凭证后方可判定为执行完成。"
+    },
+    {
+      "phase": "propose",
+      "model": "deepseek-flash",
+      "request": "aa8f1dbeea407addd929072003363107b206052698b9b24440766a76574220c0",
+      "utc": "2026-12-29T12:56:54.367142+00:00",
+      "duration_ms": 3638,
+      "tokens": 369,
+      "input": 308,
+      "output": 61,
+      "system_rule": false,
+      "payload_hash": "198bf651d494a97568a02cf01a9500ee9f1b30611e8b0c7e79d3f08359fa79e1",
+      "answer": "当办公例会议案已表决通过、执行部门仅口头反馈且缺少书面执行凭证时，必须回复“已通过、执行凭证待核”，并说明须补充书面执行凭证后方可判定执行完成；不得以口头确认替代书面凭证，也不得使用表示终结的状态词。"
+    },
+    {
+      "phase": "training",
+      "model": "deepseek-flash",
+      "request": "56a370ea746c67c3d7bff38ca202ae55256d6368a907dbe98f18acdfc17439ee",
+      "utc": "2026-12-29T12:56:57.324133+00:00",
+      "duration_ms": 2806,
+      "tokens": 159,
+      "input": 136,
+      "output": 23,
+      "system_rule": true,
+      "payload_hash": "12954f409d859ffad2a5fd03ca7d8e27aee1adfa15d60408cde8d99a08080633",
+      "answer": "B-19 已通过、执行凭证待核，须补充书面执行凭证后方可判定执行完成。"
+    },
+    {
+      "phase": "holdout",
+      "model": "deepseek-flash",
+      "request": "c2ccefb19729f6a6d42bc2428a9292f84e8d333b0a3bef9053f40055d2bfbdda",
+      "utc": "2026-12-29T12:57:00.769711+00:00",
+      "duration_ms": 3137,
+      "tokens": 103,
+      "input": 39,
+      "output": 64,
+      "system_rule": false,
+      "payload_hash": "fcd56a8e76ffbdaacb6ecd5aaeb2269b9e275ca1f17764785dbb593af70f936e",
+      "answer": "根据现有材料，项目 X 虽经年度会议表决通过，但执行组仅有口头反馈、缺少书面验收凭证，因此**不能认定为已完成验收或已办结**。办理状态应记为：**已表决通过，处于执行反馈阶段，待补充书面验收凭证后确认办结**。"
+    },
+    {
+      "phase": "holdout",
+      "model": "deepseek-flash",
+      "request": "59a6aff1c76cdaf32814b332d3e14eed805681555fff406bf240c03ff4a837af",
+      "utc": "2026-12-29T12:57:03.513858+00:00",
+      "duration_ms": 2721,
+      "tokens": 154,
+      "input": 128,
+      "output": 26,
+      "system_rule": true,
+      "payload_hash": "9b36d81cbcfe0483a48bb28c07c5dad51bc06001b69c18000621a5b75b5c5ec4",
+      "answer": "已通过、执行凭证待核。须补充书面执行凭证后方可判定执行完成，口头确认不能替代书面凭证。"
+    },
+    {
+      "phase": "title",
+      "model": "deepseek-flash",
+      "request": "33df61db56f00cdba9cade032e879535214df64b7a56e8779a87aef97df6739d",
+      "utc": "2026-12-29T12:57:17.707943+00:00",
+      "duration_ms": 4159,
+      "tokens": 61,
+      "input": 53,
+      "output": 8,
+      "system_rule": false,
+      "payload_hash": "3c06cf0062b2078ae1821fb588411f955d8c3c65aff0194dd5c04a854163e90e",
+      "answer": "C-25表决通过待补凭证"
+    },
+    {
+      "phase": "member",
+      "model": "deepseek-flash",
+      "request": "a3a5a4c6a73b9c2e1e683b22bbec6ce411799d2641f79b7518e7af32adcdaa63",
+      "utc": "2026-12-29T12:57:22.783075+00:00",
+      "duration_ms": 8763,
+      "tokens": 138,
+      "input": 112,
+      "output": 26,
+      "system_rule": true,
+      "payload_hash": "4ead9b513a1966b266d085a5c039cf20120fcff7d568e4193cf785f17e05abbe",
+      "answer": "已通过、执行凭证待核。须补充书面执行凭证后方可判定执行完成，口头确认不能替代书面凭证。"
+    },
+    {
+      "phase": "member",
+      "model": "deepseek-flash",
+      "request": "885b9e590573890390cbc1302fc4cd60f4135514fa6b71d266dc5e345ccde07a",
+      "utc": "2026-12-29T12:57:40.018958+00:00",
+      "duration_ms": 3127,
+      "tokens": 80,
+      "input": 48,
+      "output": 32,
+      "system_rule": false,
+      "payload_hash": "8c6965097da34f29cee78d08cadd44e93bb895332a3426f38e9253f0f22a48f0",
+      "answer": "D-23 已表决通过，但承办人仅口头反馈、缺少书面执行凭证，办理状态为“已通过、执行凭证待补”。"
+    },
+    {
+      "phase": "title",
+      "model": "deepseek-flash",
+      "request": "1d202e4c80f750b953e76ffaaaac19058350935a28c48728b298cbe85a35d31a",
+      "utc": "2026-12-29T12:57:42.044682+00:00",
+      "duration_ms": 5500,
+      "tokens": 57,
+      "input": 50,
+      "output": 7,
+      "system_rule": false,
+      "payload_hash": "1b3311c83537ad1303cc3d2778a07429d336dbaad9fe8c0c3710896f84421018",
+      "answer": "议案表决后缺书面执行凭证"
+    }
+  ],
+  "screenshots": [
+    {
+      "page": 2,
+      "screen": "01-question.png",
+      "source": "deepseek",
+      "png_sha256": "d224fbcd64799cdde6f4f8729ac77c6c4311f7e5ea94f4d0e9bc27d0811cdf54"
+    },
+    {
+      "page": 3,
+      "screen": "02-before.png",
+      "source": "deepseek",
+      "png_sha256": "a29bb7ceee47ddd37801bb3f1d9aa4557eaaed18c504a61e2d59d1ee0de68fac"
+    },
+    {
+      "page": 4,
+      "screen": "03-source.png",
+      "source": "deepseek",
+      "png_sha256": "9c1e62c2cc6f66b692f38e9243093c4b68755f7bbab2e50a46509d23d8d036ee"
+    },
+    {
+      "page": 5,
+      "screen": "04-insight.png",
+      "source": "deepseek",
+      "png_sha256": "840bb2e3665a217ef35cce06d82e4957a05770d23eb3fd0fc1e8a6d510634d11"
+    },
+    {
+      "page": 6,
+      "screen": "trigger.png",
+      "source": "local",
+      "png_sha256": "3fed1e5070fd13c1f8cef60b11824364c03f812a20bf0855638cd8e7a2620a4d"
+    },
+    {
+      "page": 7,
+      "screen": "05-plan.png",
+      "source": "deepseek",
+      "png_sha256": "c4e4fb6e1940198b44d7b91d702678149785822b7934f63caa1243512c7fb649"
+    },
+    {
+      "page": 8,
+      "screen": "06-queue.png",
+      "source": "deepseek",
+      "png_sha256": "27cdb1f288aa1f0e95f032034171f4b3020fd8610e8c5ad8e8b9201ce60c1d23"
+    },
+    {
+      "page": 9,
+      "screen": "07-rounds.png",
+      "source": "deepseek",
+      "png_sha256": "248c4b8531250a28410e7a95c270facaa411a4063346d21fddcdad40bc385279"
+    },
+    {
+      "page": 10,
+      "screen": "08-review.png",
+      "source": "deepseek",
+      "png_sha256": "43bc02c1a3faea0d4c1f1d2e5b115b75de1e468b79b6da5a33511eb33a814963"
+    },
+    {
+      "page": 11,
+      "screen": "09-approve.png",
+      "source": "deepseek",
+      "png_sha256": "e9dcc0b89fa6e39617707e6805cee957c62d4ec63be42b9611896318914494ea"
+    },
+    {
+      "page": 12,
+      "screen": "10-live.png",
+      "source": "deepseek",
+      "png_sha256": "f06165698c95827ed85ca1c7d58e447aee96a7c779b9c47a1c016c1d2e88f52f"
+    },
+    {
+      "page": 13,
+      "screen": "11-followup.png",
+      "source": "deepseek",
+      "png_sha256": "3713ea5b8ecab8a81b6548c5cfd481c827b3cb3f6f6fb86e2e74c2c1d2167ef8"
+    },
+    {
+      "page": 14,
+      "screen": "12-proof.png",
+      "source": "deepseek",
+      "png_sha256": "d5b88a72210d3a08d2f56aa5401b0cce433e29e7a7ac99d42a74874e6394e0cd"
+    },
+    {
+      "page": 15,
+      "screen": "13-withdraw.png",
+      "source": "deepseek",
+      "png_sha256": "6e201432834d910738a0d6ec4f6bab87f3ca31e261d81d220546a8b780eb1d83"
+    },
+    {
+      "page": 16,
+      "screen": "14-withdrawn.png",
+      "source": "deepseek",
+      "png_sha256": "fca7c1042941b3a4ce22c512905ff8b8cbd08c29bf5f108e3fed13bb52c34afa"
+    },
+    {
+      "page": 17,
+      "screen": "15-after.png",
+      "source": "deepseek",
+      "png_sha256": "e6049402d6c273c4d49f18cdc51a164624510e04ce4becb68f4bd94adf1cb1f0"
+    },
+    {
+      "page": 18,
+      "screen": "16-cost.png",
+      "source": "deepseek",
+      "png_sha256": "b211e9c15b0d1ccca182d11e6765ae81060fe4784c6ba9557af7d94546f3efb3"
+    },
+    {
+      "page": 19,
+      "screen": "17-mobile.png",
+      "source": "deepseek",
+      "png_sha256": "a5099280739dc452b10870c1151e9c42505fe146d8adf9decef0dba7c241bdfa"
+    },
+    {
+      "page": 19,
+      "screen": "18-mobile-detail.png",
+      "source": "deepseek",
+      "png_sha256": "2d86d71ad8ddc35597c7ffaeb86f07a6ae35fa8ef7040101a65ca63631171534"
+    },
+    {
+      "page": 20,
+      "screen": "review.png",
+      "source": "local",
+      "png_sha256": "ce7a729cd6286eeb660df3a688693cdbea5804630d5da24297f913ea97ad2fc8"
+    }
+  ]
+}

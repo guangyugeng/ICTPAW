@@ -1,0 +1,69 @@
+{
+  "name": "lab-req-repair",
+  "title": "需求追踪 · 边界条件复测",
+  "kind": "prompt",
+  "base": {
+    "steps": [
+      "model"
+    ],
+    "prompt": "旧章节为无选 N，新旧章节相同选 S，章节不同选 M。 只答一个大写字母。"
+  },
+  "candidates": [
+    {
+      "steps": [
+        "model"
+      ],
+      "prompt": "只输出 N、S、M 之一。先搜索“旧章节=无”。找到就立刻输出 N，禁止比较数字。例：旧章节=无，新章节=9.2 → N。只有两边都有数字时才比较，数字完全相同输出 S，数字不同输出 M。"
+    }
+  ],
+  "training": [
+    {
+      "input": "SWE-013，旧章节=3.1.3，新章节=3.1.3",
+      "expected": "S"
+    },
+    {
+      "input": "SWE-032，旧章节=3.9.3，新章节=3.9.2",
+      "expected": "M"
+    },
+    {
+      "input": "SWE-210，旧章节=无，新章节=3.11.8",
+      "expected": "N"
+    },
+    {
+      "input": "SWE-036，旧章节=3.1.6，新章节=3.1.6",
+      "expected": "S"
+    },
+    {
+      "input": "SWE-159，旧章节=3.11.7，新章节=3.11.5",
+      "expected": "M"
+    },
+    {
+      "input": "SWE-220，旧章节=无，新章节=3.7.5",
+      "expected": "N"
+    }
+  ],
+  "holdout": [
+    {
+      "input": "模拟-1，旧章节=无，新章节=6.1",
+      "expected": "N"
+    },
+    {
+      "input": "模拟-2，旧章节=6.4.1，新章节=6.4",
+      "expected": "M"
+    },
+    {
+      "input": "模拟-3，旧章节=3.1.4，新章节=3.1.4",
+      "expected": "S"
+    },
+    {
+      "input": "模拟-4，旧章节=无，新章节=7.3.2",
+      "expected": "N"
+    }
+  ],
+  "proposal": "rules",
+  "rounds": 1,
+  "budget": 16000,
+  "min_score": 1,
+  "rule": "exact",
+  "etch_required": false
+}

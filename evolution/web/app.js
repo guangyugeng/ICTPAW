@@ -25,8 +25,10 @@ const states = {
   rejected: '已驳回',
   blocked: '未通过',
   completed: '已完成',
+  skipped: '转人工', live: '已发布', withdrawn: '已撤回', attention: '发布待恢复',
+  publishing: '发布中', reverting: '撤回中',
 }
-const kinds = { prompt: 'Prompt', sop: 'SOP', skill: 'Skill', components: '组件验证' }
+const kinds = { trace: '轨迹技能', prompt: 'Prompt', sop: 'SOP', skill: 'Skill', components: '组件验证' }
 const rules = { exact: '严格匹配', fold: '忽略大小写', space: '忽略空白', contains: '包含参考文本' }
 const sources = {
   baseline: '基线',
@@ -56,6 +58,7 @@ const tools = {
   model: '内网模型',
 }
 const tabs = {
+  daily: '每日轨迹',
   jobs: '优化任务',
   review: '审批队列',
   assets: '生效版本',
@@ -81,7 +84,7 @@ const table = (headers, rows) =>
   '</tr></thead><tbody>' +
   rows.join('') +
   '</tbody></table></div>'
-const route = () => (Object.hasOwn(tabs, location.hash.slice(1)) ? location.hash.slice(1) : 'jobs')
+const route = () => (Object.hasOwn(tabs, location.hash.slice(1)) ? location.hash.slice(1) : 'daily')
 const empty = (title, sub, op, label) =>
   '<div class="empty"><h2>' +
   esc(title) +
@@ -143,6 +146,8 @@ function toast(text) {
   toastTimer = setTimeout(() => (box.hidden = true), 4200)
 }
 function deny(text) {
+  $('#trace-modal').close()
+  $('#office').close()
   m.close()
   detail.close()
   me = snapshot = current = config = null
@@ -187,10 +192,11 @@ async function refresh(full = false) {
   const id = ++epoch
   const page = route()
   const filter = page === 'review' ? 'review' : page === 'jobs' ? tabFilter : ''
-  const [data, versions, usage] = await Promise.all([
+  const [data, versions, usage, inbox] = await Promise.all([
     api('/overview?offset=' + offset + '&state=' + encodeURIComponent(filter)),
     full || !config ? api('/components') : config,
     page === 'costs' ? api('/costs') : null,
+    page === 'daily' ? window.traceDesk.load() : null,
   ])
   if (id !== epoch || !me) return
   snapshot = data
@@ -202,7 +208,7 @@ async function refresh(full = false) {
     '"></i>' +
     (config.worker ? '后台已连接' : '后台未运行') +
     '</span><span>' +
-    esc(config.model?.name || '规则模式 · 未配置模型') +
+    esc(page === 'daily' ? 'Hub 可用内网模型 ' + inbox.models.length + ' 个' : '轨迹使用 Hub 授权模型 · 受管资产 ' + (config.model?.name || '规则模式')) +
     '</span><span>UTC+8</span>'
   $('#tabs').innerHTML = Object.entries(tabs)
     .map(
@@ -218,6 +224,7 @@ async function refresh(full = false) {
     )
     .join('')
   const views = {
+    daily: () => window.traceDesk.view(inbox),
     jobs: jobsView,
     review: jobsView,
     assets: assetsView,
@@ -236,7 +243,7 @@ function jobsView() {
   const title = review ? '等待另一位管理员复核' : '任务记录'
   const count = review ? n('review') : tabFilter ? n(tabFilter) : all
   const stats = metrics([
-    ['累计任务', fmt(all), n('approved') + ' 项已批准'],
+    ['累计任务', fmt(all), (n('approved') + n('live')) + ' 项已批准或发布'],
     ['运行与排队', fmt(n('running') + n('queued')), n('running') + ' 项运行中'],
     ['等待审批', fmt(n('review')), n('blocked') + ' 项未通过验收'],
     ['实耗 Token', fmt(totals.tokens), '含评测、提案和试运行'],
@@ -246,7 +253,7 @@ function jobsView() {
       '<tr><td class="title">' +
       button('open', j.title, j.id, 'link') +
       '<small>' +
-      esc(j.name) +
+      esc(j.action === 'trace' ? '原智能体 · ' + j.target : j.name) +
       ' · ' +
       j.id.slice(0, 8) +
       '</small></td><td>' +
@@ -726,6 +733,7 @@ async function show(key, update = false) {
   const t = await api(pathJob(key))
   if (stamp !== inspecting || !me || (update && (!detail.open || current?.id !== key))) return
   if (update && current.state === t.state && current.events.length === t.events.length) return
+  if (t.action === 'trace') return window.traceDesk.openTask(t)
   current = t
   const active = pending(t.state)
   const mayReview = t.state === 'review' && t.author !== me.id
@@ -1188,10 +1196,16 @@ async function start() {
   $('#access').hidden = true
   $('#workspace').hidden = false
   let polling = false
+  let lastDaily = Date.now()
   setInterval(async () => {
     if (!me || busy || m.open || document.hidden || polling) return
     polling = true
     try {
+      if (route() === 'daily' && Date.now() - lastDaily >= (window.traceDesk.running() ? 3000 : 60000) &&
+          !document.querySelector('dialog[open],body.tr-wait,#content select:focus,#content input:focus')) {
+        lastDaily = Date.now()
+        await refresh()
+      }
       if (detail.open && current && pending(current.state)) await show(current.id, true)
       if (['jobs', 'review'].includes(route()) && document.activeElement?.id !== 'filter')
         await refresh()

@@ -87,7 +87,7 @@ def log(conn, key, event, data):
     )
 
 
-def queue(conn, action, user, owner, spec, pins, model, request_key, parent=None):
+def queue(conn, action, user, owner, spec, pins, model, request_key, parent=None, *, job_id=None):
     fingerprint = digest([action, user, spec, parent])
     existing = conn.execute(
         "SELECT id,fingerprint FROM jobs WHERE request_key=?", (request_key,)
@@ -105,7 +105,7 @@ def queue(conn, action, user, owner, spec, pins, model, request_key, parent=None
         "SELECT count(*) FROM jobs WHERE state IN ('queued','running','cancelling')"
     ).fetchone()[0]
     check(count < 100, "后台队列已满")
-    key = uuid4().hex
+    key = job_id or uuid4().hex
     conn.execute(
         """INSERT INTO jobs
       (id,request_key,fingerprint,action,title,name,kind,author,owner,state,created,updated,spec,pins,model,generation,parent)
@@ -209,7 +209,9 @@ class Store:
 
     def cancel(self, key, user):
         with self.tx() as conn:
-            current = job(conn, key)["state"]
+            task = job(conn, key)
+            check(task["action"] != "trace", "轨迹任务请从统一调度入口取消")
+            current = task["state"]
             check(current in ("queued", "running"), "该状态不能取消")
             state = "cancelled" if current == "queued" else "cancelling"
             conn.execute(
@@ -220,6 +222,7 @@ class Store:
     def review(self, key, user, accept, note):
         with self.tx() as conn:
             current = job(conn, key)
+            check(current["action"] != "trace", "轨迹任务只能向来源工作区发布")
             check(current["state"] == "review", "任务不在待审状态")
             check(current["author"] != user, "必须由另一位管理员审批")
             if accept:
@@ -267,7 +270,8 @@ class Store:
 
             jobs = rows(
                 """SELECT id,title,action,name,kind,author,owner,state,created,updated,tokens,progress,
-                        json_extract(result,'$.after.score') score,json_extract(result,'$.saved') saved
+                        json_extract(result,'$.after.score') score,json_extract(result,'$.saved') saved,
+                        json_extract(spec,'$.target') target
                         FROM jobs WHERE (?='' OR state=?) ORDER BY created DESC,rowid DESC LIMIT 50 OFFSET ?""",
                 state,
                 state,
