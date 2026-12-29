@@ -1,5 +1,7 @@
 # openEuler 内网部署
 
+**PDF 文档中心**须另行部署 [MinerU 离线解析服务](mineru/README.md)。不要将解析依赖装进 Hub 或现有组件的 Python 环境。
+
 首次启动、隔离解释器修复和可选的本机模型守护服务请按[启动与恢复](LOCAL_RECOVERY.md)核对。
 
 **本次升级**请保留源码中的 `evolution/upstream`，使用已有 a1 注册的 Node 24.24.0 与 Hub 环境的 PyYAML 6.0.5。全新安装会运行 `python -B -m evolution.partners` 检查两套上游模块，升级旧实例也请在切换前运行。自定义 Node 可通过 `ICTPAW_NODE` 指定只读绝对路径。无需在线拉取额外服务。见[计划与操作](../evolution/AUTOMATION.md)。

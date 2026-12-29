@@ -1,0 +1,39 @@
+services:
+  mineru:
+    image: ${MINERU_IMAGE:-ictpaw-mineru:4.5.6-cpu}
+    pull_policy: never
+    user: "10001:10001"
+    network_mode: none
+    init: true
+    read_only: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    mem_limit: ${MINERU_MEMORY:-12g}
+    cpus: ${MINERU_CPUS:-4}
+    shm_size: 1g
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=3g,mode=1777
+    environment:
+      OMP_NUM_THREADS: "3"
+      OPENBLAS_NUM_THREADS: "1"
+      MINERU_INTRA_OP_NUM_THREADS: "2"
+    volumes:
+      - type: bind
+        source: ${MINERU_EXCHANGE:-/var/lib/ictpaw/hub/evolution/pdf/exchange}
+        target: /exchange
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${MINERU_MODELS:-/srv/ictpaw-mineru/models}
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat('/exchange/heartbeat').st_mtime<35"]
+      interval: 20s
+      timeout: 6s
+      retries: 3
+      start_period: 60s

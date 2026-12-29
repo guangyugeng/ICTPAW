@@ -1,5 +1,7 @@
 # ICTPAW · QwenPaw Hub
 
+[PDF 文档中心与 MinerU 离线部署](deploy/mineru/README.md) · 个人 PDF 默认排入夜间多模态任务，通过结构校验后写入 ReMe，可从脱敏原文创建自进化评测。升级前请同时部署独立解析服务。
+
 [统一优化操作手册与实测截图](docs/browser/README.md) · [管理员配置](evolution/AUTOMATION.md) · [本机模型恢复](deploy/LOCAL_RECOVERY.md)
 
 成员对话结束后，已授权的个人智能体可按同步或定时计划生成优化任务。管理员在「优化任务」核对每轮证据，另一名管理员在「审批队列」复核，通过后回到原智能体的新会话验证效果。原有可回放资产与轨迹技能共用调度、用量统计和审批入口。

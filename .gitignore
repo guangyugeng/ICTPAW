@@ -60,3 +60,15 @@ offline-wheels/
 # Private, opt-in browser test output
 /ictpaw-live-run*/
 /evolution/tests/.runs/
+
+# Private PDF originals, MinerU outputs, model weights and deployment media
+*.pdf
+*.pth
+*.pt
+*.bin
+*.onnx.data
+.mineru/
+mineru-media/
+mineru-release/
+**/pdf/exchange/
+**/pdf/*/source.pdf

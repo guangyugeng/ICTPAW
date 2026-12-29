@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDF 文档中心 · QwenPaw Hub</title>
+    <link rel="stylesheet" href="/hub/evolution/style.css" />
+    <link rel="stylesheet" href="/hub/evolution/documents.css" />
+    <script defer src="/hub/evolution/documents.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <a href="/" class="brand"><span class="mark">Q</span>QwenPaw Hub</a
+        ><span class="role">知识库</span><span class="spacer"></span
+        ><a id="center" hidden href="/hub/evolution#jobs">自进化中心 ↗</a
+        ><a class="return" href="/">返回 Hub</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="titlebar">
+        <div>
+          <h1>PDF 文档中心</h1>
+          <p class="sub">夜间多模态解析 · 保留图表与原页证据 · 写入个人 ReMe 知识库</p>
+        </div>
+        <div class="actions">
+          <button id="refresh">刷新</button><button class="primary" id="add">＋ 上传 PDF</button>
+        </div>
+      </div>
+      <p id="alert" role="status">正在连接 Hub…</p>
+      <section id="dashboard" hidden>
+        <div class="night">
+          <div>
+            <strong id="range"></strong>
+            <div id="engine"></div>
+          </div>
+          <button id="manage" hidden>调度设置</button>
+        </div>
+        <section class="counters" id="totals"></section>
+        <section class="shelf">
+          <div class="toolbar">
+            <h2>我的文档</h2>
+            <span class="spacer"></span><small id="count"></small>
+          </div>
+          <div id="list"></div>
+          <div class="pages">
+            <button id="prev">上一页</button><button id="next">下一页</button>
+          </div>
+        </section>
+        <p class="sub tip">
+          同一工作区、同一智能体的相同文件复用已有任务。已写入表示 Markdown 已读回核对，检索索引由
+          ReMe 异步更新。
+        </p>
+      </section>
+    </main>
+    <dialog id="upload">
+      <form>
+        <div class="bar"><h2>添加到个人知识库</h2></div>
+        <div class="body">
+          <label>接收智能体<select id="agent" required></select></label>
+          <label
+            >选择 PDF 文件<input
+              type="file"
+              id="files"
+              accept=".pdf,application/pdf"
+              required
+              multiple
+          /></label>
+          <p class="sub">
+            单份上限 64 MiB、1,200 页。原件保存在 Hub，通过结构检查后才会写入所选智能体的知识库。
+          </p>
+        </div>
+        <footer>
+          <button type="button" data-close>取消</button
+          ><button class="primary">提交夜间任务</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="policy">
+      <form>
+        <div class="bar"><h2>全站夜间调度</h2></div>
+        <div class="body">
+          <label class="inline"><input id="enabled" type="checkbox" />启用新任务派发</label>
+          <div class="times">
+            <label>开始时间<input id="start" type="time" required /></label
+            ><label>结束时间<input id="end" type="time" required /></label>
+          </div>
+          <label
+            >每晚最多启动次数（含重试）<input id="limit" type="number" required min="1" max="500"
+          /></label>
+          <p class="sub">
+            北京时间，允许跨午夜，窗口最长 12
+            小时。一次处理一份，模型网关有在线请求时暂停派发。暂停不打断正在解析的文档。
+          </p>
+          <p id="global"></p>
+        </div>
+        <footer>
+          <button type="button" data-close>取消</button><button class="primary">保存设置</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="preview">
+      <div class="bar">
+        <h2 id="docname"></h2>
+        <button data-close>关闭</button>
+      </div>
+      <div class="body">
+        <div class="actions">
+          <button id="back">上一页</button><span id="position"></span
+          ><button id="forward">下一页</button>
+        </div>
+        <p class="sub" id="info"></p>
+        <pre id="text"></pre>
+        <div id="illustrations"></div>
+        <div id="training" hidden>
+          <details>
+            <summary>提交自进化中心 · 优化证据问答</summary>
+            <p>
+              从上方复制两段证据，分别填写问题及核实过的答案。受管任务用内网模型和独立题复测，审批后仅发布问答策略，原始文档保持不变。
+            </p>
+            <form id="experiment">
+              <div id="pairs"></div>
+              <label class="inline"
+                ><input
+                  type="checkbox"
+                  required
+                  id="consent"
+                />我已核实并脱敏，允许管理员查看两组样本</label
+              >
+              <button class="primary">提交优化任务</button>
+            </form>
+          </details>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

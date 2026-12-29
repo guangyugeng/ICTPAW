@@ -15,6 +15,7 @@ from starlette.concurrency import run_in_threadpool
 from .batch import decode
 from .bridge import labels
 from .daily import install as install_daily
+from .documents.api import install as install_documents
 from .flow import TOOLS
 from .model import identity
 from .registry import available, defaults
@@ -137,9 +138,11 @@ def mount(app):
         async with original_lifespan(instance) as state:
             center.start()
             app.state.daily.start()
+            app.state.documents.start()
             try:
                 yield state
             finally:
+                await run_in_threadpool(app.state.documents.close)
                 await app.state.daily.pilot.close()
                 await run_in_threadpool(app.state.daily.close)
                 await run_in_threadpool(center.close)
@@ -158,6 +161,7 @@ def mount(app):
     api = APIRouter(prefix=API, route_class=AdminRoute, dependencies=[Depends(admin)])
 
     install_daily(app, api, admin, center)
+    documents = install_documents(app, api, admin, center)
 
     @api.get("/me")
     def me(user=Depends(admin)):
@@ -292,8 +296,13 @@ def mount(app):
             "office.css",
             "daily.js",
             "daily.css",
+            "documents.html", "documents.js", "documents.css",
         }:
             raise HTTPException(404)
+        if file == "documents.html":
+            headers = dict(SHELL)
+            headers["Content-Security-Policy"] += "; img-src 'self' blob:"
+            return FileResponse(WEB / file, headers=headers)
         return FileResponse(WEB / file, headers=NO_CACHE)
 
     # Register before Hub's personal-runtime proxy. Wrap only its HTML fallback.
@@ -307,6 +316,7 @@ def mount(app):
         )
     routes.remove(fallback)
     front = len(routes)
+    app.include_router(documents)
     app.include_router(api)
     app.include_router(pages, include_in_schema=False)
     routes[:] = routes[front:] + routes[:front]

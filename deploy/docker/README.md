@@ -1,5 +1,7 @@
 # QwenPaw Hub 全组件 Docker 离线部署手册
 
+**PDF 文档中心另需[离线解析服务](../mineru/README.md)**。Hub 与 Runtime 镜像不包含 MinerU 及其模型。请在切流前单独准备并验收该容器，否则上传的 PDF 会等待解析。
+
 **每日轨迹功能**随本分支源码和发行校验清单进入 Hub 镜像，重用现有 Node 和 PyYAML。构建中的离线安装脚本会做组件自检。更新源码后需重建镜像。现场上线前请另在测试成员的实际 Runtime 验收回环注册、历史读取、技能发布和撤回，详见[管理员操作](../../evolution/AUTOMATION.md)。
 
 适用于 ICTPAW 的单机部署。宿主机基线为 openEuler 24.03 LTS SP3、Linux 6.6、x86_64、RPM/dnf，容器使用 Linux Docker Engine 和 Compose v2。运行区可完全断开公网。使用模型时，另需可达的内网推理服务。本文给出了部署模板和现场验收方法，已有的[宿主机测试记录](../../evolution/VERIFICATION.md)不能代替本次 Docker 验收。

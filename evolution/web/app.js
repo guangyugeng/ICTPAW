@@ -1195,6 +1195,8 @@ async function start() {
   await refresh(true)
   $('#access').hidden = true
   $('#workspace').hidden = false
+  const linked = new URLSearchParams(location.search).get('job')
+  if (linked && /^[a-f0-9]{32}$/.test(linked) && route() === 'jobs') await show(linked).catch(e => issue(e.message))
   let polling = false
   let lastDaily = Date.now()
   setInterval(async () => {
