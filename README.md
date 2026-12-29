@@ -1,8 +1,8 @@
 # ICTPAW · QwenPaw Hub
 
-**从成员登录开始**　[浏览器实测手册及截图](docs/browser/README.md) · [本机模型恢复](deploy/LOCAL_RECOVERY.md) · [管理员操作](evolution/AUTOMATION.md)。在原智能体完成办公例会测试，跟随两位管理员核对限额复测、审批、复验、撤回和每日计划。
+[统一优化操作手册与实测截图](docs/browser/README.md) · [管理员配置](evolution/AUTOMATION.md) · [本机模型恢复](deploy/LOCAL_RECOVERY.md)
 
-**首次上手请看[自动优化与发布实操](evolution/AUTOMATION.md)**。本分支把 Agent Insight 的轨迹诊断和 TeamEvolver 的技能检查、对照评测接进了原 Hub。先用临时工作区跑一次，再为已获授权的智能体配置每日计划。[实测与限制](evolution/AUTOMATION_TESTS.md)
+成员对话结束后，已授权的个人智能体可按同步或定时计划生成优化任务。管理员在「优化任务」核对每轮证据，另一名管理员在「审批队列」复核，通过后回到原智能体的新会话验证效果。原有可回放资产与轨迹技能共用调度、用量统计和审批入口。
 
 ## 智能体自进化中心
 

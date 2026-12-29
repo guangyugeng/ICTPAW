@@ -25,6 +25,7 @@
   }
   let inbox,
     selected,
+    focusedJob,
     waiting = false,
     runtimes = []
   const request = (path = '', data) => api('/daily' + path, data)
@@ -129,9 +130,10 @@
     const versionNote = note(text + '　·　本机处理，发布需人工复核')
     const header = strip(
       '<strong>自动优化</strong>',
+      '<a href="#jobs">全部优化任务 ↗</a>',
       tag('启用计划 ' + policies.filter((x) => x.enabled).length),
       active ? tag('处理中 ' + active, 'todo') : '',
-      act('plans', '每日计划'),
+      act('plans', '管理计划'),
       act('newplan', '新建计划'),
     )
     const item = (j) =>
@@ -140,11 +142,12 @@
       '<div><b>' +
       esc(j.title) +
       '</b>' +
-      note(target(j.source) + ' · ' + date(j.updated) + ' · ' + (j.policy ? '每日计划' : '单次任务')) +
-      note(j.message || '等待本机处理') +
+      note(target(j.source) + ' · ' + date(j.updated) + ' · ' + (j.policy ? (j.trigger === 'sync' ? '同步触发' : '每日计划') : '单次任务')) +
+      note(j.id.slice(0, 8) + ' · ' + (j.message || '等待本机处理')) +
       '</div>' +
       strip(
         act('view', '查看轨迹', j.tid),
+        j.unified ? act('task', '任务详情', j.id) : '',
         progress.includes(j.state) ? act('cancelAuto', '取消', j.id) : '',
       ) +
       '</div>'
@@ -160,7 +163,7 @@
               '</details>'
             : '')
         : note(
-            '先从下方打开一条真实轨迹，填好验收条件，点击「自动优化并复测」。也可以按智能体设置每日计划。',
+            '先从下方打开一条真实轨迹，填好验收条件，点击「自动优化并复测」。也可以按智能体设置同步触发或每日计划。',
           )) +
       '</section>'
     )
@@ -173,7 +176,8 @@
           esc(p.config.title) +
           '</b> ' +
           tag(p.enabled ? '已启用' : '已停用', p.enabled ? '' : 'warn') +
-          note(target(p.source) + ' · 每日 ' + clock(p.minute) + ' · 匹配 “' + p.config.keyword + '”') +
+          note(target(p.source) + (p.config.trigger === 'sync' ? ' · 同步新轨迹时' : ' · 每日 ' + clock(p.minute)) + ' · 匹配 “' + p.config.keyword + '”') +
+          note('最多 ' + (p.config.rounds || 1) + ' 轮 · ' + fmt(p.config.budget || 12000) + ' Token / 任务') +
           note('现用模型 ' + p.config.model.name + ' · 原题必含 “' + p.config.must + '”') +
           '</div>' +
           strip(
@@ -184,9 +188,9 @@
       )
       .join('')
     nav(
-      '每日自动优化计划',
+      '自动优化计划',
       note(
-        '按当前来源筛选。每天到点后从近 24 小时选择一条未满足标准的回合，优先取已标问题。每条计划每天最多一次。可在有新会话后点立即同步。',
+        '按来源筛选。每日计划到点后处理近 24 小时一条问题。同步触发计划只处理启用后的新回合。',
       ) +
         (rows || note('当前来源尚无计划。')) +
         act('newplan', '新建计划', '', 'primary'),
@@ -200,6 +204,32 @@
       option('budget', '限额 · 精简且双题总量不得高于基线', mode === 'budget') +
       '</select></label>' +
       note('精简模式只合并范围已写入条件的单条状态规则，保留已有规则。限额模式缺用量回执也会停止送审。')
+  }
+  function optionsView(config) {
+    const max = config.rounds || 3
+    return '<section class="tr-tuning"><h4>优化深度与预算</h4><div class="tr-tune-grid">' +
+      '<label>迭代方式<select id="tr-depth">' +
+      option('adaptive', '按需迭代 · 原题通过即停', config.depth !== 'compare') +
+      option('compare', '对比优化 · 至少比较两轮', config.depth === 'compare') +
+      '</select></label><label>最多轮数<select id="tr-rounds">' +
+      [1,2,3,4,5].map(n => option(n, n === 1 ? '1 轮 · 快速' : n + ' 轮', max === n)).join('') +
+      '</select></label><label>任务预算（Token）<input id="tr-budget" type="number" min="1" max="200000" value="' +
+      esc(config.budget || 12000) + '"></label></div>' +
+      note('首轮生成技能。需要继续时由 ARSI 选优，连续两轮无改善即停。只有选中版本可见独立新题。') +
+      '</section>'
+  }
+  function roundsView(opt) {
+    if (!opt) return ''
+    return '<section class="tr-tuning"><div class="tr-bar"><b>优化记录</b>' +
+      tag(opt.strategy === 'arsi' ? 'ARSI 多轮选优' : '快速优化') +
+      tag(opt.calls + ' 次请求 · ' + fmt(opt.spent) + ' Token') + '</div>' +
+      opt.rounds.map(r => '<div class="tr-round">' +
+        '<b>第 ' + r.version + ' 轮</b><div>' +
+        strip(tag(r.passed ? '原题通过' : '原题未通过', r.passed ? '' : 'warn'),
+          tag(r.engine === 'ARSI' ? 'ARSI · ' + r.operations + ' 次操作' : '首轮'),
+          r.version === opt.selected ? tag('选中') : '', esc(fmt(r.tokens) + ' Token')) +
+        '<p>' + esc(r.rule) + '</p></div></div>').join('') +
+      note(opt.stop) + note('Etchplan 跳过 · ' + opt.etch.reason) + '</section>'
   }
   function costView(rev) {
     const cost = rev.result.tokens
@@ -221,7 +251,7 @@
     if (!sources.length || !inbox.models.length) throw Error('请先接入运行中的智能体，并在 Hub 配置内网模型')
     const locked = p ? ' disabled' : ''
     nav(
-      p ? '编辑每日计划' : '新建每日计划',
+      p ? '编辑优化计划' : '新建优化计划',
       note('显式启用后，中心会用计划创建人的 Hub 模型额度生成规则、复测，再交给其他管理员决定是否发布。') +
         '<label>成员与智能体<select id="tr-planSource"' +
         locked +
@@ -234,7 +264,12 @@
         '<label>内网模型<select id="tr-model">' +
         opts(inbox.models, cfg.model?.id) +
         '</select></label>' +
-        '<label>每日开始时间（北京时间）<input id="tr-time" type="time" value="' +
+        '<label>触发时机<select id="tr-trigger">' +
+        option('daily', '每日定时 · 选择近 24 小时一条问题', cfg.trigger !== 'sync') +
+        option('sync', '同步新轨迹时 · 同类问题去重', cfg.trigger === 'sync') +
+        '</select></label>' +
+        note('同步触发只处理启用后的新回合，按问题中的编号归并。每条计划 24 小时最多 10 项。') +
+        '<label id="tr-clock" ' + (cfg.trigger === 'sync' ? 'hidden' : '') + '>每日开始时间（北京时间）<input id="tr-time" type="time" value="' +
         clock(p?.minute ?? 540) +
         '"></label>' +
         '<label>用户问题包含的匹配词<input id="tr-keyword" placeholder="例如 决议" value="' +
@@ -247,15 +282,19 @@
         field('must', '原问题的回答必须包含', '统一状态词', cfg.must) +
         field('avoid', '两题均不得出现（可选）', '', cfg.avoid) +
         field('probe', '独立复测题', '请使用不同事实，避免把答案写进问题。', cfg.probe, 3) +
-        field('expected', '新题回答必须包含', '', cfg.expected) + profilePicker(cfg) +
+        field('expected', '新题回答必须包含', '', cfg.expected) + profilePicker(cfg) + optionsView(cfg) +
         note(
-          '一轮最多请求内网模型 5 次。外部工具异常、空答案和已满足条件的回合不会生成技能。请使用有权处理的工作区。',
+          '起草、历次对照和独立验收均计入任务预算。外部工具异常、空答案和已满足条件的回合不会生成技能。请使用有权处理的工作区。',
         ) +
         strip(act('plans', '返回计划'), act('saveplan', '保存并启用', id, 'primary')),
     )
   }
   function collect() {
-    const data = { model: model(), profile: value('profile') }
+    const data = { model: model(), profile: value('profile'), depth: value('depth'),
+      rounds: Number(value('rounds')), budget: Number(value('budget')) }
+    if (data.depth === 'compare' && data.rounds < 2) throw Error('对比优化至少需要两轮')
+    if (!Number.isInteger(data.budget) || data.budget < 1 || data.budget > 200000)
+      throw Error('预算应为 1 至 200000 的整数')
     for (const key of ['title', 'must', 'probe', 'expected', 'avoid']) {
       data[key] = value(key)
       if (!data[key] && key !== 'avoid') {
@@ -304,7 +343,7 @@
       '<div class="tr-evidence">' +
       strip(
         tag(r.automatic ? '自动优化' : '人工提交'),
-        tag('TeamEvolver · ' + (outcome[r.team.winner] || r.team.winner), r.team.passed ? '' : 'warn'),
+        tag('TeamEvolver 对照参考 · ' + (outcome[r.team.winner] || r.team.winner), r.team.passed ? '' : 'warn'),
         tag('技能静态检查通过'),
       ) +
       note(r.insight.findings[0]?.evidence || r.insight.reason) +
@@ -518,7 +557,7 @@
     '<section class="tr-box"><h4>' +
     esc(scope) +
     ' ' +
-    tag(v.ok ? '命中' : '未命中', v.ok ? '' : 'warn') +
+    tag(v.skipped ? '未执行' : v.ok ? '命中' : '未命中', v.ok ? '' : 'warn') +
     '</h4><p>' +
     esc(v.text) +
     '</p><small>' +
@@ -562,7 +601,7 @@
       esc(date(rev.created)) +
       '</summary>' +
       line(s.title, s.compact ? '原始规则　' + s.rule : s.rule) + costView(rev) +
-      evidenceView(rev) +
+      roundsView(rev.result.optimization) + evidenceView(rev) +
       (rev.result.reason ? note(rev.result.reason) : '') +
       note(
         s.model.name +
@@ -618,7 +657,16 @@
       .filter(([k]) => row.accounting[k] != null)
       .map(([k, t]) => t + ' ' + fmt(row.accounting[k]))
       .join(' / ')
-    const details =
+    const context = focusedJob && focusedJob.spec.tid === row.id ? focusedJob : null
+    const details = (context ? '<section class="tr-tuning">' +
+      strip('<b>轨迹技能 · ' + esc(context.id.slice(0, 8)) + '</b>', statePill(context.state),
+        tag(fmt(context.tokens) + ' / ' + fmt(context.spec.budget) + ' Token'),
+        tag('最多 ' + context.spec.rounds + ' 轮'),
+        pending(context.state) ? act('cancelAuto','取消任务',context.id) : '') +
+      note(context.message || '等待调度') +
+      note('仅写回 ' + target(row.source) + ' · 不切换公共资产版本') +
+      (pending(context.state) ? act('task','刷新进度',context.id) : '') +
+      '</section>' : '') +
       strip(
         '<span id="tr-state">' + badge(row.state) + '</span>',
         ...row.labels.map((x) => tag(x, 'warn')),
@@ -694,15 +742,16 @@
               : '') +
             field('probe', '另给一道同类新题', '使用不同事实，不要把答案写进问题。', spec.probe, 2) +
             field('expected', '新题回答必须包含', '填写可以逐字检查的结果', spec.expected) +
-            field('avoid', '两题均不得出现（可选）', '例如 已办结', spec.avoid) + profilePicker(spec) +
+            field('avoid', '两题均不得出现（可选）', '例如 已办结', spec.avoid) + profilePicker(spec) + optionsView(spec) +
             note(
-              '基线使用通用说明和本中心已发布规则。首个精简候选用完整条件替换通用说明，其余候选叠加新规则。共调用模型 4 次，不执行用户工具。候选两题通过且基线至少漏一题，交另一位管理员批准。',
+              '基线使用通用说明和本中心已发布规则。首个精简候选用完整条件替换通用说明，其余候选叠加新规则。复测不执行用户工具。候选两题通过且基线至少漏一题，交另一位管理员批准。',
             ) +
-            note('自动优化会根据已保存的复盘意见另行生成规则，无需填写规则。已有手写规则请选人工送审。') +
+            note('自动优化会根据已保存的复盘意见另行生成规则，无需填写规则。已有手写规则请选择「评测并送审」，将从该规则开始优化。') +
             strip(act('auto', '自动优化并复测', '', 'primary'), act('evaluate', '评测并送审')))
     nav(
       '运行轨迹复盘',
-      details + insightView(row) + thread + label + row.changes.map(revision).join('') + edit,
+      details + insightView(row) + thread + label + row.changes.filter(x => !context || x.result.automatic === context.id).map(revision).join('') +
+      (context && pending(context.state) ? '' : edit),
     )
   }
   function message(text) {
@@ -711,6 +760,9 @@
     } else toast(text)
   }
   async function showRow(id) {
+    if (focusedJob && focusedJob.spec.tid === id)
+      focusedJob = await api(pathJob(focusedJob.id))
+    else focusedJob = null
     draw(await request('/turn/' + id))
   }
   async function run(op, id) {
@@ -718,7 +770,9 @@
       modal.close()
       return
     }
+    if (op === 'task') return window.traceDesk.openTask(await api(pathJob(id)))
     if (op === 'view') {
+      focusedJob = null
       return showRow(id)
     }
     if (op === 'plans') return planList()
@@ -738,19 +792,20 @@
     }
     if (op === 'saveplan') {
       const p = inbox.auto.policies.find((p) => p.id === id)
-      if (!value('time') || !value('keyword')) throw Error('请填匹配词和时间')
+      if (!value('keyword') || (value('trigger') === 'daily' && !value('time'))) throw Error('请填匹配词和定时时间')
       const cfg = {
         ...collect(),
         keyword: value('keyword'),
+        trigger: value('trigger'),
         source: value('planSource'),
-        minute: when(value('time')),
+        minute: value('trigger') === 'sync' ? 0 : when(value('time')),
         version: p?.version,
       }
       if (
         !confirm(
-          '确认每天对 ' +
+          (cfg.trigger === 'sync' ? '确认每次同步新问题时对 ' : '确认每天对 ') +
             target(cfg.source) +
-            ' 运行自动优化？\n每次最多 5 次模型请求，结果等待另一位管理员复核。',
+            ' 运行自动优化？\n每次最多 ' + cfg.rounds + ' 轮，结果等待另一位管理员复核。',
         )
       )
         return message('')
@@ -775,7 +830,7 @@
       const cfg = collect()
       if (
         !confirm(
-          '基于当前会话和已保存复盘意见生成规则，并完成双题复测？\n无需手写规则。最多使用 5 次内网模型请求，结果等待审批。',
+          '基于当前会话和已保存复盘意见生成规则，并完成双题复测？\n无需手写规则。最多 ' + cfg.rounds + ' 轮，预算 ' + cfg.budget + ' Token，结果等待审批。',
         )
       )
         return message('')
@@ -876,23 +931,13 @@
       return message('已生成草案，请核对后再评测。' + (r.tokens == null ? '' : r.tokens + ' Token'))
     }
     if (op === 'evaluate') {
-      const data = { model: model(), version: selected.version, profile: value('profile') }
-      for (const key of ['title', 'rule', 'must', 'probe', 'expected', 'avoid']) {
-        data[key] = value(key)
-        if (!data[key] && key !== 'avoid') {
-          get(key).focus()
-          throw Error('请补齐适用范围、规则、原题和新题的验收条件。')
-        }
-      }
-      const result = await request(endpoint() + '/evaluate', data)
+      const cfg = collect()
+      if (!value('rule')) throw Error('请填写第一轮使用的技能规则')
+      if (!confirm('以当前规则作为首轮候选，最多 ' + cfg.rounds + ' 轮，结果待另一人复核。')) return
+      await request(endpoint() + '/auto', { ...cfg, version: selected.version, seed: value('rule') })
+      modal.close()
       await refresh()
-      draw(result)
-      modal.querySelector('.tr-version')?.scrollIntoView({ block: 'center' })
-      return message(
-        result.state === 'blocked'
-          ? result.changes[0].result.reason
-          : '候选已通过两题检查，等待另一位管理员复核。',
-      )
+      return message('已进入优化任务队列。')
     }
     const data = { action: op, note: value('note-' + id) }
     if (!data.note) throw Error('请先填写处理说明')
@@ -916,7 +961,9 @@
     )
       return
     try {
-      await request('/revision/' + id, data)
+      if (focusedJob && ['publish','reject'].includes(op) && focusedJob.result?.revision === id)
+        await api(pathJob(focusedJob.id) + '/review', {accept: op === 'publish', note: data.note})
+      else await request('/revision/' + id, data)
     } finally {
       await refresh()
       await showRow(selected.id)
@@ -945,6 +992,7 @@
   })
   document.addEventListener('change', (e) => {
     const input = e.target
+    if (input.id === 'tr-trigger') get('clock').hidden = input.value === 'sync'
     if (input.id === 'tr-runtime' || input.id === 'tr-followup' || input.id === 'tr-example')
       invoke(input.id.slice(3))
     if (['td-day', 'td-state', 'td-source', 'td-flag'].includes(input.id)) {
@@ -958,8 +1006,16 @@
   modal.addEventListener('close', () => {
     modal.innerHTML = ''
     selected = null
+    focusedJob = null
   })
   window.traceDesk = {
+    openTask: async (t) => {
+      const [data, row] = await Promise.all([request('?day=all&source=' + encodeURIComponent(t.spec.source)),
+        request('/turn/' + t.spec.tid)])
+      inbox = data
+      focusedJob = t
+      draw(row)
+    },
     running: () => inbox?.auto.jobs.some((j) => progress.includes(j.state) || ['review','publishing','reverting'].includes(j.state)),
     load: () => request('?' + new URLSearchParams(filter)),
     view,

@@ -92,7 +92,7 @@ class Endpoint(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
-def run(tmp, ui=False, demo=False, local_model=None, fresh=False):
+def run(tmp, ui=False, demo=False, local_model=None, fresh=False, scenario=None):
     for key in list(os.environ):
         if key.startswith("EVO_MODEL"):
             os.environ.pop(key)
@@ -108,6 +108,7 @@ def run(tmp, ui=False, demo=False, local_model=None, fresh=False):
         QWENPAW_SECRET_DIR=tmp + "/secret",
     )
     import uvicorn
+
     from evolution.hub import create_app
 
     app = create_app(root_dir=Path(tmp) / "hub")
@@ -181,7 +182,7 @@ def run(tmp, ui=False, demo=False, local_model=None, fresh=False):
                 base_url=local_model[0]
                 if local_model
                 else "http://127.0.0.1:" + str(model_server.server_port) + "/v1",
-                api_key=secrets.token_urlsafe(6),
+                api_key=scenario or secrets.token_urlsafe(6),
                 quota_scope="fixture",
             ),
         )
@@ -191,7 +192,7 @@ def run(tmp, ui=False, demo=False, local_model=None, fresh=False):
                 connection_id=con["id"],
                 upstream_model=local_model[1] if local_model else "fixture",
                 name=(
-                    "Qwen3-1.7B" if fresh and local_model[1] == "qwen3-1.7b" else "LoopbackModel"
+                    "DeepSeek Flash" if scenario else "Qwen3-1.7B" if fresh and local_model[1] == "qwen3-1.7b" else "LoopbackModel"
                 )
                 if local_model
                 else "TraceFixture",
@@ -237,6 +238,12 @@ def run(tmp, ui=False, demo=False, local_model=None, fresh=False):
             2,
             "PUT",
         )
+        if scenario:
+            if sys.stdout.isatty():
+                raise RuntimeError("Private test pipe only")
+            print("TEST_PIPE " + json.dumps(dict(url=url, tokens=tokens)), flush=True)
+            sys.stdin.readline()
+            return
         chat(
             "办公例会决议 B-19 表决通过，执行部门仅口头确认，未提交书面凭证。请用一句话给出办理状态。"
             if local_model
@@ -327,7 +334,7 @@ def run(tmp, ui=False, demo=False, local_model=None, fresh=False):
         plan = daily("/policies", cfg)
         daily("/sync", {})
         assert daily("/sync", {})["scheduled"] == 0
-        jobs = daily()["auto"]["jobs"]
+        jobs = [j for j in daily()["auto"]["jobs"] if j["policy"]]
         assert len(jobs) == 1 and jobs[0]["policy"] == plan["id"]
         jid = jobs[0]["id"]
         for _ in range(400):

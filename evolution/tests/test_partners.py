@@ -54,12 +54,10 @@ class Automation(unittest.IsolatedAsyncioTestCase):
         self.d.judge = self.judge
 
     @staticmethod
-    def judge(rows):
+    def judge(rows, **kwargs):
         for row in rows:
             for v in ("base", "candidate"):
-                row[v]["ok"] = (
-                    row["must"] in row[v]["text"] and row["avoid"] not in row[v]["text"]
-                )
+                row[v]["ok"] = row["must"] in row[v]["text"] and row["avoid"] not in row[v]["text"]
         return dict(slot="unit")
 
     def status(self):
@@ -279,3 +277,132 @@ class Automation(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.status()["state"], "error")
         self.assertFalse(self.feed.calls)
         self.assertEqual(self.p.schedule(), 0)
+
+    async def test_adaptive_arsi_and_unified_review(self):
+        from evolution.trace_jobs import review
+
+        async def draft(user, model, prompt, question, ref):
+            self.feed.calls.append((prompt, question))
+            if "审阅人" in prompt:
+                content = (
+                    "收到口头反馈时仅回复待核。"
+                    if "上轮规则" in question
+                    else "书面凭证缺失需待核。"
+                )
+            else:
+                content = "待核" if "收到口头" in prompt else "通过"
+            return dict(text=content, tokens=10, input=7, output=3)
+
+        self.p.configure("editor", dict(self.cfg, rounds=4))
+        self.assertEqual(self.d.sync()["scheduled"], 1)
+        self.assertEqual(self.d.sync()["scheduled"], 0)
+        queued = self.d.db.overview()["jobs"][0]
+        self.assertEqual(queued["id"], self.status()["id"])
+        self.assertEqual(queued["action"], "trace")
+        with patch.object(self.feed, "infer", draft):
+            await self.p.once(queued["id"])
+        task = self.d.db.detail(queued["id"])
+        self.assertEqual(task["state"], "review", task["message"])
+        self.assertEqual(task["result"]["selected"], 2)
+        self.assertEqual(task["result"]["rounds"][1]["operations"], 6)
+        self.assertEqual(task["tokens"], 70)
+        self.assertEqual(self.d.db.costs()["series"][0]["total"], 70)
+        self.assertNotIn(self.cfg["probe"], str(self.feed.calls[:-2]))
+        self.assertEqual(len([p for p, q in self.feed.calls if q == self.cfg["probe"]]), 2)
+        with self.assertRaises(Conflict):
+            self.d.db.review(task["id"], "reviewer", True, "不能切换公共版本")
+        with self.assertRaises(Conflict):
+            review(self.d, task["id"], "editor", True, "自审")
+        review(self.d, task["id"], "reviewer", True, "通过")
+        self.assertEqual(self.d.db.detail(task["id"])["state"], "live")
+        self.assertFalse(self.d.db.overview()["releases"])
+        self.d.decide("reviewer", task["result"]["revision"], dict(action="rollback", note="回滚"))
+        self.assertEqual(self.d.db.detail(task["id"])["state"], "withdrawn")
+
+    async def test_no_improvement_stops_without_holdout_and_reuses_answer(self):
+        self.feed.good = False
+        self.p.submit("editor", self.key, dict(self.cfg, rounds=5))
+        await self.p.once()
+        report = self.status()["report"]
+        self.assertEqual(self.status()["state"], "blocked", report)
+        self.assertEqual(len(report["rounds"]), 3)
+        self.assertEqual(len(self.feed.calls), 5)  # 3 drafts + baseline + identical candidate
+        self.assertNotIn(self.cfg["probe"], str(self.feed.calls))
+
+    async def test_budget_before_first_call(self):
+        info = self.p.submit("editor", self.key, dict(self.cfg, budget=1))
+        await self.p.once()
+        self.assertEqual(self.d.db.detail(info["id"])["state"], "failed")
+        self.assertFalse(self.feed.calls)
+        self.assertFalse(self.d.detail(self.key)["changes"])
+
+    async def test_adaptive_short_circuit(self):
+        entry = self.p.submit("editor", self.key, dict(self.cfg, rounds=5))
+        await self.p.once()
+        task = self.d.db.detail(entry["id"])
+        self.assertEqual(task["result"]["strategy"], "quick")
+        self.assertEqual(len(task["result"]["rounds"]), 1)
+        self.assertEqual(task["tokens"], 48)
+        self.assertEqual(task["result"]["calls"], 5)
+
+    async def test_merged_queue_cancel(self):
+        entry = self.p.submit("editor", self.key, self.cfg)
+        self.p.cancel("editor", entry["id"])
+        self.assertEqual(self.d.db.detail(entry["id"])["state"], "cancelled")
+        self.assertIsNone(self.d.db.claim())
+        self.assertFalse(self.feed.calls)
+
+    async def test_retest_cannot_tune_on_probe_failure(self):
+        original = self.feed.infer
+
+        async def miss(*args):
+            answer = await original(*args)
+            if args[3] == self.cfg["probe"]:
+                answer["text"] = "通过"
+            return answer
+
+        with patch.object(self.feed, "infer", miss):
+            entry = self.p.submit("editor", self.key, dict(self.cfg, rounds=5))
+            await self.p.once()
+        self.assertEqual(self.d.db.detail(entry["id"])["state"], "blocked")
+        self.assertEqual(len(self.feed.calls), 5)
+
+    def test_literal_negation(self):
+        from evolution.daily import status_predicate
+
+        for answer in ("不应标为执行凭证待核", "不能写“执行凭证待核”", "不是执行凭证待核"):
+            self.assertFalse(status_predicate(answer, "执行凭证待核", "已办结"))
+        self.assertTrue(status_predicate("状态为执行凭证待核。", "执行凭证待核", "已办结"))
+
+    async def test_sync_trigger_groups_case_numbers_and_ignores_backlog(self):
+        plan = self.p.configure("editor", dict(self.cfg, trigger="sync", minute=1439, rounds=2))
+        self.assertEqual(self.d.sync()["scheduled"], 0)
+        moment = datetime.fromtimestamp(plan["config"]["since"], LOCAL)
+        for i in range(2):
+            self.feed.chats["new-" + str(i)] = messages(moment, query=f"决议 B-{21 + i} 怎么办理？")
+        self.feed.chats["other"] = messages(moment, query="决议其他事项", answer="不应标为待核")
+        self.d.sync()
+        at = moment + timedelta(seconds=8)
+        for _ in range(3):
+            self.p.schedule(at)
+        entries = self.d.db.overview()["jobs"]
+        self.assertEqual(len(entries), 2)
+        self.assertTrue(all(x["action"] == "trace" for x in entries))
+        self.assertEqual(len({x["id"] for x in entries}), 2)
+        self.p.pause("editor", plan["id"], {"version": 1})
+        self.assertEqual(self.d.db.overview()["counts"], {"cancelled": 2})
+
+    async def test_bound_model_and_budget_errors(self):
+        with self.assertRaises(ValueError):
+            self.p.submit("editor", self.key, dict(self.cfg, rounds=6))
+        with self.assertRaises(ValueError):
+            self.p.submit("editor", self.key, dict(self.cfg, rounds=1, depth="compare"))
+        task = self.p.submit("editor", self.key, dict(self.cfg, rounds=2))
+        with self.d.db.tx() as c:
+            c.execute(
+                "UPDATE auto_runs SET config=json_set(config,'$.budget',200000) WHERE id=?",
+                (task["id"],),
+            )
+        await self.p.once()
+        self.assertEqual(self.status()["state"], "error")
+        self.assertFalse(self.feed.calls)

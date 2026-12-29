@@ -108,7 +108,7 @@ async function diagnose({ turn: r, contract: c }) {
   const codes = output.findings.map((f) => f.code)
   const event = tools.find((t) => fault(t.status))
   const infra = broken || event || codes.includes('TRACE_RECORDED_FAILURES')
-  const missing = c && (!r.answer.includes(c.must) || (c.avoid && r.answer.includes(c.avoid)))
+  const missing = c && !c.satisfied
   let reason = infra
     ? '运行或工具异常，请先修复执行环境'
     : !r.answer || !r.question

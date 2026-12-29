@@ -13,7 +13,7 @@
 | POST | `/jobs` | `request_id` 和 `task`，样例见下文 |
 | GET | `/jobs/{id}` | 状态、参数、版本摘要、模型标识、生成记录、评测、回放、用量和判定 |
 | POST | `/jobs/{id}/cancel` | 空对象，排队立即取消，运行中在安全边界停止 |
-| POST | `/jobs/{id}/retry` | 新 `request_id`。失败、取消、中断、未通过和被驳回均可重试，创建独立任务并保留原配置 |
+| POST | `/jobs/{id}/retry` | 新 `request_id`。受管资产失败、取消、中断、未通过和被驳回均可重试，创建独立任务并保留原配置 |
 | POST | `/jobs/{id}/review` | `{"accept":true,"note":"核对留出样本和组件版本"}`。其他管理员批准或驳回 |
 | POST | `/jobs/{id}/schedule` | `{"hour":2,"minute":30,"enabled":true}`。每个来源一个每日计划，关闭传 false |
 | GET | `/jobs/{id}/export` | 已批准的优化版本导出 ZIP。含资产声明、可选 Skill 和 Etchplan 草案，不包含训练集、模型原始密钥或用户工作区 |
@@ -36,19 +36,28 @@
 | GET | `/daily/turn/{id}` | 摘要、模型与工具事件、评语、同会话时间线、同源其他会话问题预览、历史版本、insight 诊断或错误、最近 10 次自动处理记录。记录查阅审计 |
 | POST | `/daily/turn/{id}/label` | `version, state, note`。状态为 `useful, problem, ignored, pending`。标记问题必须写明原因 |
 | POST | `/daily/turn/{id}/suggest` | `model, note`。调用 Hub 内网模型一次，返回可编辑的 `text` 和用量，不自动提交 |
-| POST | `/daily/turn/{id}/evaluate` | `version, model, title, rule, must, probe, expected, avoid`。后四项为原题必含、新问题、新题必含、共同禁用词。返回更新后的回合和四次实测对照。`review` 可复核，`blocked` 可修改后再测 |
+| POST | `/daily/turn/{id}/evaluate` | `version, model, title, rule, must, probe, expected, avoid`。后四项为原题必含、新问题、新题必含、共同禁用词。兼容入口按单轮手写规则排队，等待至多约五分钟，超时请按提示查任务。原题未通过时跳过新题。`review` 可复核，`blocked` 可修改后再测 |
 | POST | `/daily/revision/{rev}` | `action, note`。操作为 `publish, reject, rollback, recover, verify`。发布和驳回必须由其他管理员执行。复验另传 `followup` 回合 ID 与 `ok` 布尔值 |
 | POST | `/daily/turn/{id}/auto` | 传当前回合 `version` 和下方验收配置。返回 HTTP 202，`id` 和 `state=queued` |
 | GET | `/daily/auto/{id}` | 返回任务、发起账号、计划版本、验收配置和报告。报告可能含 `insight, rule, draft_tokens, tree, revision, message` |
 | POST | `/daily/auto/{id}/cancel` | 空对象，仅在进行中接受，已发出请求不保证停止计费 |
-| POST | `/daily/policies` | 验收配置加 `source, keyword, minute`，时间为北京时间当天第 0 至 1439 分钟。相同来源与关键词更新需原作者传当前计划 `version`。保存即启用 |
+| POST | `/daily/policies` | 验收配置加 `source, keyword, trigger`。触发方式默认 `daily`，此时加 `minute`，时间为北京时间当天第 0 至 1439 分钟。相同来源与关键词更新需原作者传当前计划 `version`。保存即启用 |
 | POST | `/daily/policies/{id}/pause` | 传计划 `version`。停用并取消该计划进行中任务 |
 
 验收配置为 `model, title, must, probe, expected, avoid`。从 `GET /daily` 的 `models` 原样取一项作为 model 对象。其余为适用范围、原题必含词、复测题、新题必含词、两题共同禁用词，最后一项可空。单次任务版本取自回合详情。重复或陈旧请求可能返回 409。计划和任务不共用版本号。每日同步只对已启用计划排队，默认无计划。
 
 `GET /daily` 的 `auto` 包含 `versions`、`policies` 和最近 50 个任务 `jobs`。自动任务依次处于 `queued`、`diagnosing`、`drafting`、`retesting`。最终为 `review`、`blocked`、`skipped`、`error` 或 `cancelled`。任务结束后通过 `report.revision` 定位独立版本，审批和撤回状态以该版本为准。已拒绝或被撤回的版本保留评测证据。完整操作见[管理员自动化手册](AUTOMATION.md)。
 
-每日发布对应个人工作区中的原生技能。`/assets` 接口管理另一条独立的实验资产链。审核记录中的 `trace.*` 标识日常接入、标注、版本和复验操作。所有 `/daily` 请求必须经过同一 Hub 管理员权限检查。
+新建轨迹任务的 `id` 与 `GET /jobs/{id}` 相同，`action=trace`。可用 `POST /jobs/{id}/cancel` 或 `POST /jobs/{id}/review`，复核体为 `{"accept":true,"note":"已核对工作区与独立验收结果"}`。任务证据的 `result` 包含 `rounds, selected, strategy, stop, calls, etch, revision`。复验与撤回沿用版本接口。需重试时从原始回合按最新版本重新提交。轨迹任务只写原工作区的原生技能，`/assets` 管理公共受管资产。
+
+| 可选配置 | 约束 |
+| --- | --- |
+| `trigger` | 计划填 `sync` 时不要求 minute，仅处理启用后同步的新问题。同计划 24 小时内去重，最多 10 条。 |
+| `rounds` 和 `depth` | 1 至 5 轮。旧 API 默认 1，界面新建默认 3。默认 `adaptive`，选择 `compare` 要求上限至少 2。 |
+| `budget` 和 `profile` | 任务预算 1 至 200000，默认 12000 Token。策略可选 `standard`、`concise`、`budget`。最后一种另要求候选双题总用量不高于基线。 |
+| `seed` | 在单次 `/auto` 提交时可指定人工首轮规则，包含原题必含词。留空由模型起草。 |
+
+审核记录中的 `trace.*` 标识日常接入、标注、版本和复验操作。所有 `/daily` 请求必须经过同一 Hub 管理员权限检查。
 
 
 ## 任务示例

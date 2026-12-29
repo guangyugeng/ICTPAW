@@ -1,5 +1,6 @@
 """Review native QwenPaw turns, test instructions and publish a reversible workspace skill."""
 
+import asyncio
 import json
 import logging
 import re
@@ -11,7 +12,7 @@ from fastapi import Depends
 from starlette.concurrency import run_in_threadpool
 
 from . import partners
-from .autopilot import Pilot, cross_case, install_routes, run_row, profile
+from .autopilot import Pilot, cross_case, install_routes, profile, run_row
 from .bridge import Pool
 from .native import LOCAL, Runtime, clean, segment, stamp, turns, uid
 from .qdata.scores import tracer_score_from_feedback
@@ -143,7 +144,10 @@ def instruction(spec):
 
 
 def status_predicate(value, required, forbid):
-    return required in value and not (forbid and forbid in value)
+    negated = re.search(r"(?:不应|不能|不宜|不得|无需|并非|不是|不可|禁止|不必|并不)"
+                        r"(?:再|将其|将|标记|标注|标|记|判定|判|写|回答|回复|视|设|称|为|作|成|是|的|状态|办理|[\s：:「“\"*]){0,12}"
+                        + re.escape(required), value)
+    return required in value and not negated and not (forbid and forbid in value)
 
 
 class Daily:
@@ -178,7 +182,7 @@ class Daily:
                 with self.db.tx() as conn:
                     # Retain review evidence for revisions. Expire unreferenced raw summaries only.
                     conn.execute(
-                        "DELETE FROM turns WHERE at<? AND id NOT IN (SELECT tid FROM improvements) AND id NOT IN (SELECT followup FROM improvements WHERE followup IS NOT NULL) AND id NOT IN (SELECT followup FROM trace_verifications)",
+                        "DELETE FROM turns WHERE at<? AND id NOT IN (SELECT tid FROM auto_runs WHERE state IN ('queued','diagnosing','drafting','retesting')) AND id NOT IN (SELECT tid FROM improvements) AND id NOT IN (SELECT followup FROM improvements WHERE followup IS NOT NULL) AND id NOT IN (SELECT followup FROM trace_verifications)",
                         (now() - 30 * 86400,),
                     )
             except Conflict:
@@ -495,23 +499,24 @@ class Daily:
             audit(c, user, "trace.suggest", key, str(out["tokens"]))
         return out
 
-    def judge(self, rows):
-        active = self.center.current()
-        ref = active["judge"] if active else pin(defaults()["judge"])
-        with Pool() as pool:
-            for r in rows:
-                for version in ("base", "candidate"):
-                    answer = r[version]["text"]
-                    score = pool.call(
-                        {"judge": ref},
-                        "judge",
-                        actual=answer,
-                        reference=r["must"],
-                        rule="contains",
-                    )["score"]
-                    r[version]["ok"] = bool(
-                        score == 1 and status_predicate(answer, r["must"], r["avoid"])
-                    )
+    def judge(self, rows, *, pool=None, ref=None):
+        if pool is None:
+            active = self.center.current()
+            with Pool() as worker:
+                return self.judge(rows, pool=worker,
+                                  ref=active["judge"] if active else pin(defaults()["judge"]))
+        for row in rows:
+            for version in ("base", "candidate"):
+                item = row[version]
+                if "ok" in item:
+                    continue  # task-local, already graded baseline
+                text = item["text"]
+                score = pool.call({"judge": ref}, "judge", actual=text,
+                                  reference=row["must"], rule="contains")["score"]
+                check(score in (0, 1), "OpenJudge 未返回有效分数")
+                item["matched"] = bool(score)
+                item["forbidden"] = bool(row["avoid"] and row["avoid"] in text)
+                item["ok"] = score == 1 and status_predicate(text, row["must"], row["avoid"])
         return ref
 
     async def evaluate(self, user, key, b, job=None):
@@ -569,37 +574,36 @@ class Daily:
             if job
             else await run_in_threadpool(partners.insight, row, spec)
         )
-        package = await run_in_threadpool(partners.bundle, name, spec, instruction(spec))
-        spec["document"] = package.pop("content")
-        if job:
-            job["report"]["tree"] = package["tree"]
-            self.pilot.stage(job, "retesting", "技能静态检查通过，正在执行四次模型对照")
         base = "你是办公助手。根据用户材料给出准确简洁的回答。" + "".join(
             "\n" + instruction(json.loads(x[1])) for x in live
         )
-        # A self-contained conditional replaces only the generic fallback prompt.
-        # Never drop previously deployed rules, change a question or share its response.
-        candidate = (
-            instruction(spec) if spec["compact"] and not live else base + "\n" + instruction(spec)
-        )
-        rows = []
-        for question, must in (
-            (row["question"], spec["must"]),
-            (spec["probe"], spec["expected"]),
-        ):
-            line = dict(question=question, must=must, avoid=spec["avoid"])
-            for version, prompt in (
-                ("base", base),
-                ("candidate", candidate),
+        if job:
+            from .trace_search import TraceSearch
+
+            spec, package, rows, judge = await TraceSearch(self, job, name, row, spec, base).run()
+        else:
+            package = await run_in_threadpool(partners.bundle, name, spec, instruction(spec))
+            spec["document"] = package.pop("content")
+            # A self-contained conditional replaces only the generic fallback prompt.
+            # Never drop previously deployed rules, change a question or share its response.
+            candidate = (
+                instruction(spec) if spec["compact"] and not live else base + "\n" + instruction(spec)
+            )
+            rows = []
+            for question, must in (
+                (row["question"], spec["must"]),
+                (spec["probe"], spec["expected"]),
             ):
-                if job:
-                    with self.db.tx(False) as c:
-                        self.pilot.guard(c, job)
-                line[version] = await self.native.infer(
-                    user, spec["model"], prompt, question, ident
-                )
-            rows.append(line)
-        judge = await run_in_threadpool(self.judge, rows)
+                line = dict(question=question, must=must, avoid=spec["avoid"])
+                for version, prompt in (
+                    ("base", base),
+                    ("candidate", candidate),
+                ):
+                    line[version] = await self.native.infer(
+                        user, spec["model"], prompt, question, ident
+                    )
+                rows.append(line)
+            judge = await run_in_threadpool(self.judge, rows)
         leaked = cross_case(rows, spec)
         passed = all(r["candidate"]["ok"] for r in rows)
         reason = "候选回复未满足所有条件" if not passed else ""
@@ -613,7 +617,7 @@ class Daily:
         elif not insight["eligible"]:
             reason = insight["reason"]
             passed = False
-        elif passed and not comparison["passed"]:
+        elif not job and passed and not comparison["passed"]:
             reason = "TeamEvolver 未确认候选优于基线，请核对两道题的质量和用量"
             passed = False
         cost = token_cost(rows, job["report"].get("draft_tokens") if job else None)
@@ -635,6 +639,17 @@ class Daily:
             versions=partners.versions(),
             automatic=job["id"] if job else None,
         )
+        if job:
+            report = job["report"]
+            report["score"] = sum(r["candidate"]["ok"] for r in rows) / 2
+            if reason and not rows[-1]["candidate"].get("skipped"):
+                report["stop"] = reason
+            result["optimization"] = {
+                k: report[k] for k in ("strategy", "rounds", "selected", "calls", "spent", "stop", "etch")
+            }
+            result["pins"] = job["pins"]
+            result["source"] = row["source"]
+            result["tid"] = key
         result["binding"] = uid(name, spec, result)
         state = "review" if passed else "blocked"
         with self.db.tx() as c:
@@ -698,6 +713,22 @@ class Daily:
                 if pre["spec"].get("profile") == "budget":
                     delta = token_cost(result["rows"])["delta"]
                     check(delta is not None and delta <= 0, "超过复测预算或缺少用量回执")
+                if "optimization" in result:
+                    from .store import job as load_job
+                    from .trace_jobs import snapshot
+                    with self.db.tx(False) as c:
+                        linked = load_job(c, result["automatic"])
+                        check(linked["action"] == "trace" and linked["state"] == "review"
+                              and linked["result"]["revision"] == key
+                              and result["tid"] == pre["tid"] == linked["spec"]["tid"]
+                              and result["source"] == pre["source"] == linked["spec"]["source"]
+                              and result["pins"] == linked["pins"] == snapshot(c)
+                              and linked["tokens"] == result["optimization"]["spent"]
+                              and linked["tokens"] <= linked["spec"]["budget"],
+                              "任务、组件、用量或原工作区已变化，请重新评测")
+                    check(all(r["candidate"]["ok"] for r in result["rows"])
+                          and not all(r["base"]["ok"] for r in result["rows"]),
+                          "新版本未通过独立验收")
                 partners.verify("agent-insight")
                 check(
                     not cross_case(result["rows"], pre["spec"]),
@@ -711,7 +742,7 @@ class Daily:
                 )
                 check(
                     result["insight"]["eligible"]
-                    and result["team"]["passed"]
+                    and ("optimization" in result or result["team"]["passed"])
                     and partners.compare(result["rows"], pre["spec"], result["judge"])
                     == result["team"],
                     "对照证据未通过复核",
@@ -787,6 +818,8 @@ class Daily:
                         rev["spec"]["model"] in self.native.models(user),
                         "模型或目录版本已改变，请驳回并复测",
                     )
+                    check(self.native.context(s["runtime"], s["agent"])["id"] == s["id"],
+                          "原智能体身份变化，禁止发布")
                     active = [
                         r[0]
                         for r in c.execute(
@@ -928,7 +961,19 @@ def install(app, api, admin, center):
 
     @api.post("/daily/turn/{key}/evaluate")
     async def evaluate(key: str, body: dict, user=Depends(admin)):
-        return await daily.evaluate(user.user_id, key, body)
+        # Compatibility for callers expecting the synchronous response. The
+        # work still goes through the same durable queue and budget as the UI.
+        seed = checked_text(body, "rule", 1200)
+        queued = await run_in_threadpool(daily.pilot.submit, user.user_id, key,
+                                         dict(body, seed=seed, rounds=1, depth="adaptive"))
+        for _ in range(1200):
+            with daily.db.tx(False) as c:
+                task = one(c, "SELECT state,message FROM jobs WHERE id=?", queued["id"])
+            if task["state"] not in ("queued", "running"):
+                check(task["state"] in ("review", "blocked"), task["message"] or "任务未完成")
+                return daily.detail(key)
+            await asyncio.sleep(0.25)
+        raise Conflict("任务仍在队列中，请查看优化任务 " + queued["id"])
 
     @api.post("/daily/revision/{key}")
     def decide(key: str, body: dict, user=Depends(admin)):

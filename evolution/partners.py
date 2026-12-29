@@ -3,10 +3,10 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 from .registry import defaults
 from .slots import ROOT, encode
@@ -71,7 +71,11 @@ def insight(turn, contract=None):
         k: turn[k]
         for k in ("id", "question", "answer", "status", "error", "tools", "start", "end")
     }
-    policy = {k: contract[k] for k in ("must", "avoid")} if contract else None
+    policy = None
+    if contract:
+        from .daily import status_predicate
+        policy = {k: contract[k] for k in ("must", "avoid")}
+        policy["satisfied"] = bool(status_predicate(turn["answer"], policy["must"], policy["avoid"]))
     return invoke(
         "agent-insight",
         [node(), "--no-warnings", str(HERE / "insight.mjs")],

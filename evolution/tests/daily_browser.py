@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -70,6 +71,11 @@ def browser(config, server):
             act(a, "newplan")
             act(a, "preset")
             expect(a.locator("#tr-keyword")).to_have_value("议案")
+            a.locator("#tr-trigger").select_option("sync")
+            expect(a.locator("#tr-clock")).to_be_hidden()
+            shot(a, "trigger")
+            a.locator("#tr-trigger").select_option("daily")
+            expect(a.locator("#tr-clock")).to_be_visible()
             handle(a, "keyword", "书面验收")
             handle(a, "time", "23:59")
             shot(a, "plan")

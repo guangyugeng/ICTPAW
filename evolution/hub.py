@@ -13,8 +13,8 @@ from fastapi.routing import APIRoute
 from starlette.concurrency import run_in_threadpool
 
 from .batch import decode
-from .daily import install as install_daily
 from .bridge import labels
+from .daily import install as install_daily
 from .flow import TOOLS
 from .model import identity
 from .registry import available, defaults
@@ -137,7 +137,6 @@ def mount(app):
         async with original_lifespan(instance) as state:
             center.start()
             app.state.daily.start()
-            app.state.daily.pilot.start()
             try:
                 yield state
             finally:
@@ -217,6 +216,8 @@ def mount(app):
 
     @api.post("/jobs/{key}/cancel")
     def cancel(key: str, user=Depends(admin)):
+        if center.db.detail(key)["action"] == "trace":
+            return center.pilot.cancel(user.user_id, key)
         center.db.cancel(key, user.user_id)
         return dict(ok=True)
 
@@ -227,6 +228,9 @@ def mount(app):
     @api.post("/jobs/{key}/review")
     def review(key: str, body: dict, user=Depends(admin)):
         require(type(body["accept"]) is bool, "选择批准或驳回")
+        if center.db.detail(key)["action"] == "trace":
+            from .trace_jobs import review as trace_review
+            return trace_review(app.state.daily, key, user.user_id, body["accept"], string(body["note"], 400))
         center.review(key, user.user_id, body["accept"], string(body["note"], 500))
         return dict(ok=True)
 

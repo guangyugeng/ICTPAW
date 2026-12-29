@@ -37,7 +37,57 @@ class Guide(HTMLParser):
             self.current = None
 
 
+class Unified(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.frames = []
+        self.page = None
+        self.pages = set()
+        self.links = set()
+
+    def handle_starttag(self, tag, attrs):
+        args = dict(attrs)
+        if tag == "section":
+            self.page = int(args["id"][1:])
+            self.pages.add(self.page)
+        if tag == "a" and args.get("href", "").startswith("#p"):
+            self.links.add(int(args["href"][2:]))
+        if tag == "img" and args.get("src"):
+            prefix, data = args["src"].split(",", 1)
+            buf = base64.b64decode(data, validate=True)
+            if prefix != "data:image/png;base64" or not buf.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError("Bad screenshot")
+            self.frames.append((self.page, hashlib.sha256(buf).hexdigest()))
+
+
+def verify_unified():
+    report = json.loads((HERE / "deepseek-receipts.json").read_text(encoding="utf-8"))
+    view = Unified()
+    view.feed((HERE / "QwenPaw-Hub-Unified-Guide.html").read_text(encoding="utf-8"))
+    view.close()
+    frames = [(s["page"], s["png_sha256"]) for s in report["screenshots"]]
+    if view.frames != frames or len(frames) != 20 or view.links - view.pages:
+        raise ValueError("Broken unified guide or changed screenshot")
+    if not (HERE / "QwenPaw-Hub-Unified-Guide.pdf").read_bytes().startswith(b"%PDF-"):
+        raise ValueError("Missing PDF")
+    rows = report["completed_requests"]
+    if len({r["request"] for r in rows}) != len(rows):
+        raise ValueError("Repeated provider receipt")
+    for phase, selected in (
+        ("successful_run", rows),
+        ("optimization", [r for r in rows if r["phase"] in ("propose", "training", "holdout")]),
+    ):
+        sums = {k: sum(r[k] for r in selected) for k in ("input", "output", "tokens")}
+        if dict(calls=len(selected), **sums) != report["meter"][phase]:
+            raise ValueError("Check token totals for " + phase)
+    control = [r["system_rule"] for r in rows if r["phase"] == "member"]
+    if control != [False, True, False] or report["final"] != "withdrawn" or report["browser_errors"]:
+        raise ValueError("Control check failed")
+    print("Verified unified guide,", len(frames), "screenshots and", len(rows), "receipts")
+
+
 def main():
+    verify_unified()
     report = json.loads((HERE / "browser-receipts.json").read_text(encoding="utf-8"))
     guide = Guide()
     body = original("html").decode("utf-8")

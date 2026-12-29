@@ -16,8 +16,8 @@ def build(data):
     from team_skills.candidates.static_checks import validate_candidate_bundle
     from team_skills.library.bundle import (
         attach_bundle_payload,
-        candidate_skill_bundle,
         bundle_tree_sha256,
+        candidate_skill_bundle,
         diff_skill_bundles,
     )
     from team_skills.library.render import build_skill_md
@@ -41,13 +41,13 @@ def build(data):
 
 
 def compare(data):
+    from team_replay.comparison import compare_replay_pair, summarize_comparisons
+    from team_replay.metrics import compare_efficiency
     from team_replay.policy import (
-        normalize_checklist_report,
         normalize_case_checklist,
+        normalize_checklist_report,
         select_replay_cases,
     )
-    from team_replay.metrics import compare_efficiency
-    from team_replay.comparison import compare_replay_pair, summarize_comparisons
 
     outputs = []
     reports = []
@@ -67,13 +67,19 @@ def compare(data):
             items = [
                 dict(
                     id="required",
-                    satisfied=bool(answer["ok"]) and r["must"] in text,
+                    satisfied=bool(answer["ok"]),
                     evidence=text,
                 )
             ]
             if r["avoid"]:
                 items.append(
-                    dict(id="forbidden", satisfied=r["avoid"] not in text, evidence=text)
+                    dict(
+                        id="forbidden",
+                        satisfied=not answer["forbidden"]
+                        if "forbidden" in answer
+                        else r["avoid"] not in text,
+                        evidence=text,
+                    )
                 )
             info = dict(judge="OpenJudge+ICTPAW", items=items)
             rep = normalize_checklist_report(

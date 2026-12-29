@@ -358,6 +358,8 @@ class Runtime:
             return dict(
                 text=value,
                 tokens=(data.get("usage") or {}).get("total_tokens"),
+                input=(data.get("usage") or {}).get("prompt_tokens"),
+                output=(data.get("usage") or {}).get("completion_tokens"),
                 request=response.headers.get("X-Request-ID"),
             )
         except (HTTPException, TypeError, ValueError, KeyError, IndexError):

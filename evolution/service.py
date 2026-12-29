@@ -1,5 +1,6 @@
 """A single local dispatcher per Hub. Queues outlive processes and do not block HTTP."""
 
+import asyncio
 import fcntl
 import json
 import logging
@@ -52,6 +53,8 @@ class Center:
             raise RuntimeError("该 Hub 已有自进化后台进程，请使用单 worker") from None
         self.stop.clear()
         self.db.recover()
+        if hasattr(self, "pilot"):
+            self.pilot.start()
         self.thread = threading.Thread(
             target=self.loop, name="hub-evolution", daemon=True
         )
@@ -150,6 +153,7 @@ class Center:
     def retry(self, user, username, key, source):
         with self.db.tx() as conn:
             task = job(conn, source)
+            check(task["action"] != "trace", "请从原始轨迹重新提交，避免误用历史规则")
             check(
                 task["state"]
                 in ("failed", "interrupted", "cancelled", "blocked", "rejected"),
@@ -256,6 +260,12 @@ class Center:
         if not task:
             return False
         key = task["id"]
+        if task["action"] == "trace":
+            # Same durable FIFO and process lock as managed tasks. The native
+            # async gateway belongs to the Hub event loop, not this dispatcher.
+            future = asyncio.run_coroutine_threadsafe(self.pilot.once(key), self.pilot.loop)
+            future.result()
+            return True
         pins = task["pins"]
         spec = task["spec"]
 
