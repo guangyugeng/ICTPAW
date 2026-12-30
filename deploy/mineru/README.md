@@ -1,6 +1,6 @@
 # QwenPaw Hub PDF 文档中心与 MinerU 离线部署
 
-**独立部署入口**　[官方 Hub 与扩展分离、夜间调度、版本切换和迁移](../platform/README.md)。新部署保持官方 Hub 和 Runtime 原样，用户从 `/hub/platform` 进入。 独立模式下使用 `MINERU_EXCHANGE=/var/lib/ictpaw-platform/documents/pdf/exchange`，以下旧版路径只用于原安装。
+**独立部署入口**　[官方 Hub 与扩展分离、夜间调度、版本切换和迁移](../platform/README.md)。新部署保持官方 Hub 和 Runtime 原样，用户从 `/hub/platform` 进入。 独立模式的夜间派发默认关闭，新 PDF 会保持排队，启用开关由「平台扩展」统一管理。独立模式下使用 `MINERU_EXCHANGE=/var/lib/ictpaw-platform/documents/pdf/exchange`，以下旧版路径只用于原安装。
 
 适用于 openEuler 24.03、Linux 6.6、x86_64。先按 [Hub 容器手册](../docker/README.md)或[主机安装手册](../README.md)升级当前源码。原有 Hub、Runtime 和五个自进化组件沿用各自版本。新服务独立运行 Python 3.12、MinerU 4.5.6 和本地视觉模型，Hub 沿用 3.11。两侧仅共享一个任务交换目录。
 

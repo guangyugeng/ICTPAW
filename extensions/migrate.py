@@ -79,7 +79,8 @@ def split(hub, dest):
                     pool.executescript(POOL)
                     p = dict(c.execute("SELECT * FROM pdf_policy").fetchone())
                     p.pop("id")
-                    p["enabled"] = bool(p["enabled"])
+                    # A legacy document-only switch must not opt in other services.
+                    p["enabled"] = False
                     pool.execute(
                         "INSERT INTO config VALUES (1,?)",
                         (json.dumps(validate(DEFAULTS | p)),),

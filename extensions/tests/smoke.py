@@ -149,13 +149,22 @@ def run(root):
             assert "demo" in client.get("/api/hub/sop", headers=member).text
             assert "demo" in client.get("/api/hub/sop").text
             assert "demo" not in client.get("/api/hub/sop", headers=another).text
+            paused = client.get("/api/platform/scheduler").json()
+            assert not paused["policy"]["enabled"] and not paused["window"]
+            assert not client.get("/api/hub/documents").json()["policy"]["enabled"]
+            assert (
+                client.post(
+                    "/api/hub/evolution/documents/policy",
+                    json=dict(enabled=True, start=1320, end=360, max_docs=7),
+                ).status_code
+                == 409
+            )
             client.post(
                 "/api/platform/scheduler", json={"max_docs": 7}
             ).raise_for_status()
             command("scheduler", "restart")
-            assert (
-                client.get("/api/platform/scheduler").json()["policy"]["max_docs"] == 7
-            )
+            settings = client.get("/api/platform/scheduler").json()["policy"]
+            assert settings["max_docs"] == 7 and not settings["enabled"]
             command("tokens", "upgrade", version="trial")
             assert modules()["tokens"]["version"] == "trial"
             command("tokens", "rollback")

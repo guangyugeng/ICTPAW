@@ -11,7 +11,7 @@ from evolution.service import Center
 from evolution.store import Conflict, check, head, job
 
 from .adapter import Remote
-from .base import ROOT, Identity, admin, emit, periodic
+from .base import ROOT, Identity, admin, call, emit, periodic
 from .scheduler import Lease
 
 
@@ -27,6 +27,18 @@ class Evaluator(Center):
 
         super().__init__(folder, authorized)
 
+    @staticmethod
+    def scheduling_enabled():
+        try:
+            return call("scheduler", "state", timeout=2)["policy"]["enabled"] is True
+        except (Conflict, HTTPException, KeyError):
+            return False
+
+    def tick(self, ts):
+        # Do not fill the shared evaluation queue while automation is paused.
+        if self.scheduling_enabled():
+            super().tick(ts)
+
     def run_one(self):
         # Only scheduled work and policy-triggered replays consume the shared
         # night pool. Manual admin actions remain accessible when it is stopped.
@@ -34,11 +46,15 @@ class Evaluator(Center):
             candidates = c.execute("""SELECT id,author,spec,
                 (request_key LIKE 'schedule/%' OR (action='trace' AND json_extract(spec,'$.policy') IS NOT NULL)) auto
                 FROM jobs WHERE state='queued' ORDER BY auto,created,rowid LIMIT 100""").fetchall()
+        automatic = None
         for row in candidates:
             try:
-                if not self.verify_admin(row["author"]):
-                    return super().run_one(row["id"])
-                if not row["auto"]:
+                if row["auto"]:
+                    if automatic is None:
+                        automatic = self.scheduling_enabled()
+                    if not automatic:
+                        return False  # Manual jobs sort first.
+                if not self.verify_admin(row["author"]) or not row["auto"]:
                     return super().run_one(row["id"])
                 with Lease(
                     "evolution", row["id"], json.loads(row["spec"]).get("budget", 0)
@@ -65,7 +81,9 @@ def register(app):
     auth = Identity()
     center = Evaluator(ROOT / "evolution", auth.allowed)
     api = APIRouter(prefix=API, route_class=AdminRoute, dependencies=[Depends(admin)])
-    install(app, api, admin, center, native=Remote())
+    install(
+        app, api, admin, center, native=Remote(), can_schedule=center.scheduling_enabled
+    )
     pages = routes_for_center(app, api, admin, center)
     app.include_router(api)
     app.include_router(pages)

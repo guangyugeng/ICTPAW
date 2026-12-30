@@ -45,6 +45,7 @@
           </div>
           <button id="edit" class="right">调整策略</button>
         </div>
+        <p id="paused" hidden>统一派发已暂停。新 PDF 保留在队列中，自动评测、SOP 扫描和定时索引检查均已暂停。在途任务可继续完成。</p>
         <div class="stats" id="limits"></div>
         <h3>近期执行</h3>
         <div id="runs"></div>
@@ -66,9 +67,9 @@
       <form id="settings">
         <h2>共享夜间策略</h2>
         <p>按北京时间派发新任务。时间可跨午夜，最长 12 小时。暂停后保留在途任务。</p>
-        <label class="check"><input type="checkbox" name="enabled" />启用派发</label>
+        <label class="check"><input type="checkbox" name="enabled" />启用全平台夜间派发</label>
         <div id="fields"></div>
-        <p>上线交互请求优先。评测开始时预留预算，完成后按已报告的用量结算。</p>
+        <p>仅保存时间和配额不会开启派发。启用后，在线交互请求优先，评测按实际用量结算。</p>
         <p class="error" role="status"></p>
         <div class="row">
           <button type="button" data-close>取消</button

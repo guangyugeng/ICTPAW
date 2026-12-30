@@ -101,7 +101,13 @@ function choose(item, op) {
 function card(item) {
   const c = node('article', ''),
     title = node('div', '', 'row')
-  title.append(node('h2', item.title), node('span', labels[item.state], 'right flag ' + item.state))
+  const badge = node('span', labels[item.state], 'right flag ' + item.state)
+  if (item.name === 'scheduler' && item.state === 'running') {
+    badge.id = 'dispatch'
+    badge.textContent = '读取策略中'
+    badge.className = 'right flag stopped'
+  }
+  title.append(node('h2', item.title), badge)
   c.append(title, node('p', item.description))
   const ops = node('div', '', 'ops')
   if (current.admin) {
@@ -133,6 +139,9 @@ function card(item) {
 }
 function schedule(value) {
   model = value.policy
+  $('dispatch').textContent = model.enabled ? '派发已启用' : '派发已暂停'
+  $('dispatch').className = 'right flag ' + (model.enabled ? 'running' : 'stopped')
+  $('paused').hidden = model.enabled
   $('status').textContent =
     '北京时间 ' +
     clock(model.start) +
@@ -140,7 +149,7 @@ function schedule(value) {
     clock(model.end) +
     ' · ' +
     (!model.enabled
-      ? '已暂停'
+      ? '派发已暂停'
       : value.busy
         ? '正在为在线任务让出算力'
         : value.window
@@ -238,15 +247,19 @@ async function refresh() {
     ]
     await Promise.all(
       sections.map(async ([id, section, render]) => {
-        $(section).hidden = !live.some((x) => x.name === id)
-        if ($(section).hidden) return
+        if (!live.some((x) => x.name === id)) {
+          $(section).hidden = true
+          return
+        }
         try {
           const value = await api(id)
           render(value)
+          $(section).hidden = false
           if (Array.isArray(value) && !value.length)
             $(section).lastElementChild.textContent = '暂无记录'
         } catch (e) {
           $(section).hidden = true
+          if (id === 'scheduler') $('dispatch').textContent = '策略不可用'
           $('notice').textContent = '部分数据未更新 · ' + e.message
         }
       }),
@@ -300,7 +313,8 @@ function submit(formId, fn) {
   }
 }
 submit('settings', (form) => {
-  const body = { enabled: form.enabled.checked }
+  const body = {}
+  if (form.enabled.checked !== model.enabled) body.enabled = form.enabled.checked
   for (const k of Object.keys(fields))
     body[k] =
       form[k].type === 'time'

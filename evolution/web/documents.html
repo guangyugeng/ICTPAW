@@ -69,10 +69,11 @@
           <p class="sub">
             单份上限 64 MiB、1,200 页。原件保存在 Hub，通过结构检查后才会写入所选智能体的知识库。
           </p>
+          <p id="dispatchPaused" hidden>自动派发已暂停。新文件将保留在队列中，恢复派发后才会开始解析。</p>
         </div>
         <footer>
           <button type="button" data-close>取消</button
-          ><button class="primary">提交夜间任务</button>
+          ><button class="primary">加入解析队列</button>
         </footer>
       </form>
     </dialog>

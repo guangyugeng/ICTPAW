@@ -13,6 +13,7 @@ from unittest.mock import patch
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
+from evolution.daily import Daily
 from evolution.documents.library import Library
 from evolution.service import Center
 from evolution.store import Conflict, queue
@@ -46,8 +47,85 @@ class Contracts(unittest.TestCase):
             item.start()
             self.addCleanup(item.stop)
 
+    def test_dispatch_starts_paused_and_requires_explicit_opt_in(self):
+        pool = scheduler.Pool()
+        with patch.object(scheduler, "now", return_value=at(0)):
+            with pool.db.tx(False) as c:
+                self.assertFalse(pool.state(c, at(0))["window"])
+            for module in scheduler.KINDS:
+                self.assertIsNone(pool.grant(module, "blocked")["id"])
+            self.assertFalse(pool.update("admin", {"max_docs": 8})["enabled"])
+            with self.assertRaises(Conflict):
+                pool.update("admin", {"enabled": True}, from_documents=True)
+            pool = scheduler.Pool()
+            with pool.db.tx(False) as c:
+                self.assertEqual(
+                    c.execute("SELECT count(*) FROM leases").fetchone()[0], 0
+                )
+                self.assertFalse(pool.settings(c)["enabled"])
+            pool.update("admin", {"enabled": True})
+            lease = pool.grant("documents", "running")
+            self.assertTrue(lease["id"])
+            pool.update("admin", {"enabled": False})
+            self.assertIsNone(pool.grant("documents", "running")["id"])
+            self.assertTrue(pool.settle("documents", "running", "done")["updated"])
+
+    def test_upgrade_pauses_once_and_keeps_old_limits(self):
+        old = base.DB("scheduler", scheduler.SCHEMA)
+        policy = scheduler.DEFAULTS | dict(
+            enabled=True, max_docs=7, start=1290, parallel=3
+        )
+        with old.tx() as c:
+            c.execute("INSERT INTO config VALUES (1,?)", (json.dumps(policy),))
+        pool = scheduler.Pool()
+        with pool.db.tx(False) as c:
+            self.assertEqual(pool.settings(c), policy | dict(enabled=False))
+            self.assertEqual(c.execute("SELECT count(*) FROM changes").fetchone()[0], 1)
+        pool.update("admin", {"enabled": True})
+        reopened = scheduler.Pool()
+        with reopened.db.tx(False) as c:
+            self.assertEqual(reopened.settings(c), policy)
+
+    def test_pause_does_not_collect_new_scheduled_jobs(self):
+        evaluator = Evaluator(self.root / "evaluation", lambda _: True)
+        self.addCleanup(evaluator.close)
+        daily = Daily(evaluator, Boundary(), can_schedule=evaluator.scheduling_enabled)
+        with (
+            patch(
+                "extensions.evolution.call", return_value={"policy": {"enabled": False}}
+            ),
+            patch.object(Center, "tick") as tick,
+            patch.object(daily.pilot, "schedule") as schedule,
+        ):
+            evaluator.tick(at(0))
+            self.assertEqual(daily.sync()["scheduled"], 0)
+            tick.assert_not_called()
+            schedule.assert_not_called()
+
+    def test_document_waits_during_disabled_window(self):
+        from extensions.documents import Ports
+
+        pool = scheduler.Pool()
+        ports = Ports()
+        lib = Library(ports, Boundary(), control=ports)
+        self.addCleanup(lib.close)
+        lib.live = lambda _: True
+        key = lib.enqueue("admin", "default", "sample.pdf", pdf())["id"]
+        with pool.db.tx(False) as c:
+            paused = pool.state(c, at(1))
+        with (
+            patch("extensions.documents.call", return_value=paused),
+            patch.object(ports, "admit") as admit,
+        ):
+            lib.tick(at(1))
+            row = lib.snapshot("admin", True, 0)["items"][0]
+            admit.assert_not_called()
+        self.assertEqual((row["id"], row["state"], row["attempt"]), (key, "queued", 0))
+        self.assertFalse(list(lib.exchange.glob("*/request.json")))
+
     def test_midnight_and_foreground(self):
         pool = scheduler.Pool()
+        pool.update("admin", {"enabled": True})
         with patch.object(scheduler, "now", return_value=at(12)):
             self.assertFalse(pool.grant("documents", "one")["id"])
         with patch.object(scheduler, "now", return_value=at(0)):
@@ -68,7 +146,7 @@ class Contracts(unittest.TestCase):
 
     def test_reservations_and_expiry(self):
         pool = scheduler.Pool()
-        pool.update("admin", dict(token_budget=120, parallel=2))
+        pool.update("admin", dict(enabled=True, token_budget=120, parallel=2))
         with patch.object(scheduler, "now", return_value=at(1)):
             self.assertTrue(pool.grant("evolution", "first", 100)["id"])
             self.assertFalse(pool.grant("evolution", "second", 50)["id"])
@@ -89,7 +167,7 @@ class Contracts(unittest.TestCase):
 
     def test_race_and_persistence(self):
         pool = scheduler.Pool()
-        pool.update("admin", {"parallel": 3})
+        pool.update("admin", {"enabled": True, "parallel": 3})
         with (
             patch.object(scheduler, "now", return_value=at(1)),
             ThreadPoolExecutor(max_workers=8) as executor,
@@ -168,6 +246,7 @@ class Contracts(unittest.TestCase):
 
     def test_retry_after_expiry_no_stale_settlement(self):
         pool = scheduler.Pool()
+        pool.update("admin", {"enabled": True})
         with patch.object(scheduler, "now", return_value=at(2)):
             first = pool.grant("sop", "retry")
         with patch.object(scheduler, "now", return_value=at(2, 3)):
@@ -216,8 +295,12 @@ class Contracts(unittest.TestCase):
             lease.assert_not_called()
             with evaluator.db.tx() as c:
                 c.execute("UPDATE jobs SET state='completed' WHERE id=?", (manual,))
+            with patch.object(evaluator, "scheduling_enabled", return_value=False):
+                self.assertFalse(evaluator.run_one())
+                lease.assert_not_called()
             lease.return_value.__enter__.return_value = False
-            self.assertFalse(evaluator.run_one())
+            with patch.object(evaluator, "scheduling_enabled", return_value=True):
+                self.assertFalse(evaluator.run_one())
             lease.assert_called_once_with("evolution", scheduled, 250)
             self.assertEqual(evaluator.db.detail(scheduled)["state"], "queued")
             run.assert_called_once()
@@ -294,7 +377,7 @@ class Contracts(unittest.TestCase):
                 ).fetchone()
             )
         with closing(sqlite3.connect(dest / "scheduler/scheduler.db")) as db:
-            self.assertTrue(
+            self.assertFalse(
                 json.loads(db.execute("SELECT body FROM config").fetchone()[0])[
                     "enabled"
                 ]

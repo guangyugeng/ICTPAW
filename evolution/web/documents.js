@@ -179,7 +179,8 @@
       actions.append(button('取消', act('cancel')))
     if (['cancelled', 'failed', 'review', 'waiting'].includes(doc.state))
       actions.append(button(doc.report ? '重试写入' : '重新排队', act('retry')))
-    item.append(body, node('span', names[doc.state] || doc.state, 'tag ' + doc.state), actions)
+    const state = doc.state === 'queued' && !data.policy.enabled ? '派发已暂停' : names[doc.state]
+    item.append(body, node('span', state || doc.state, 'tag ' + doc.state), actions)
     return item
   }
   async function refresh() {
@@ -191,6 +192,8 @@
     $('dashboard').hidden = false
     $('center').hidden = $('manage').hidden = !data.admin
     const p = data.policy
+    $('dispatchPaused').hidden = p.enabled
+    $('manage').textContent = 'parallel' in p ? '平台调度设置 ↗' : '调度设置'
     $('range').textContent =
       (p.enabled ? (data.window ? '夜间运行时段' : '等待夜间窗口') : '已暂停派发') +
       '　' +
@@ -238,12 +241,15 @@
   $('refresh').onclick = run(refresh)
   $('manage').onclick = () => {
     const p = data.policy
+    if ('parallel' in p) {
+      location.assign('/hub/platform#schedule')
+      return
+    }
     $('enabled').checked = p.enabled
     $('start').value = time(p.start)
     $('end').value = time(p.end)
     $('limit').value = p.max_docs
     $('global').textContent =
-      ('parallel' in p ? '开关和时间影响全平台，启动次数仅限制 PDF。' : '') +
       '全站待解析 ' +
       (data.summary.queued || 0) +
       ' 份，已入库 ' +

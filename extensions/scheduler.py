@@ -15,7 +15,7 @@ from .base import DB, RUN, admin, call, now
 
 ZONE = timezone(timedelta(hours=8))
 DEFAULTS = dict(
-    enabled=True,
+    enabled=False,
     start=1320,
     end=360,
     parallel=1,
@@ -78,19 +78,36 @@ class Pool:
             c.execute(
                 "INSERT OR IGNORE INTO config VALUES(1,?)", (json.dumps(DEFAULTS),)
             )
+            # The first release opted every site in. Pause it once, keeping
+            # the existing limits and any in-flight leases. Later choices persist.
+            if c.execute("PRAGMA user_version").fetchone()[0] == 0:
+                policy = self.settings(c)
+                if policy["enabled"]:
+                    self._save(
+                        c, "system:pause-on-upgrade", policy | {"enabled": False}
+                    )
+                c.execute("PRAGMA user_version=1")
 
     def settings(self, c):
         return json.loads(c.execute("SELECT body FROM config WHERE id=1").fetchone()[0])
 
-    def update(self, who, patch):
+    def _save(self, c, who, policy):
+        body = json.dumps(validate(policy))
+        c.execute("UPDATE config SET body=? WHERE id=1", (body,))
+        c.execute(
+            "INSERT INTO changes(at,actor,body) VALUES(?,?,?)", (now(), who, body)
+        )
+        return policy
+
+    def update(self, who, patch, *, from_documents=False):
         with self.db.tx() as c:
-            p = validate(self.settings(c) | patch)
-            body = json.dumps(p)
-            c.execute("UPDATE config SET body=? WHERE id=1", (body,))
-            c.execute(
-                "INSERT INTO changes(at,actor,body) VALUES(?,?,?)", (now(), who, body)
-            )
-            return p
+            current = self.settings(c)
+            if from_documents:
+                check(
+                    patch["enabled"] is current["enabled"],
+                    "请在平台扩展中调整统一派发开关",
+                )
+            return self._save(c, who, current | patch)
 
     def state(self, c, ts):
         p = self.settings(c)
@@ -120,6 +137,10 @@ class Pool:
         number(reserve, 0, 100000000)
         ts = now()
         with self.db.tx() as c:
+            # Do not hand out a previous grant again while dispatch is paused.
+            # Running workers use settle() for heartbeat and completion.
+            if not self.settings(c)["enabled"]:
+                return dict(id=None)
             c.execute(
                 "UPDATE leases SET finished=?,outcome='expired' WHERE finished IS NULL AND expires<=?",
                 (ts, ts),
@@ -215,7 +236,7 @@ def register(app):
     @app.post("/internal/v1/pdf-policy")
     def update_pdf(b: dict):
         check(set(b["patch"]) == {"enabled", "start", "end", "max_docs"}, "策略不完整")
-        return pool.update(b["actor"], b["patch"])
+        return pool.update(b["actor"], b["patch"], from_documents=True)
 
     @app.post("/internal/v1/grant")
     def grant(b: dict):
