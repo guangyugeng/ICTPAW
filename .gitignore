@@ -81,3 +81,9 @@ mineru-release/
 /platform-release/
 /releases.json
 /platform.env
+
+# Local OpenSandbox runtime, media, configuration and image bundles
+opensandbox-media/
+python-sop-media/
+opensandbox.toml
+.sandbox.toml

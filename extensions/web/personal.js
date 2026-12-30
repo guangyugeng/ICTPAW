@@ -155,9 +155,23 @@ async function load(n) {
   if (!$('agent').value) throw Error('请先打开个人工作区')
   scan = await api('/flows?agent=' + encodeURIComponent($('agent').value) + '&offset=' + n)
   offset = n
+  let python = ''
+  if (scan.items.some((v) => v.eligible)) {
+    try {
+      const found = await api('/scan', { agent: $('agent').value, offset: n }, 'sop/python')
+      python = ' · 新增 Python SOP 草稿 ' + found.created + ' 份'
+    } catch {
+      python = ' · Python SOP 扫描暂不可用'
+    }
+  }
   render()
   return (
-    '第 ' + (offset / 12 + 1) + ' 页，跳过 ' + scan.skipped + ' 条未完成、计量不全或无法读取的记录'
+    '第 ' +
+    (offset / 12 + 1) +
+    ' 页，跳过 ' +
+    scan.skipped +
+    ' 条未完成、计量不全或无法读取的记录' +
+    python
   )
 }
 const topic = (value) =>

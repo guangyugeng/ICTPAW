@@ -18,6 +18,7 @@ from .adapter import public, verify
 from .base import HUB, RUN, channel, endpoint, service_headers
 from .catalog import HERE, route
 from .supervisor import Supervisor
+from .python_chat import route_chat
 
 HOP = {
     "connection",
@@ -128,6 +129,9 @@ async def forward(request, manager):
         return FileResponse(HERE.parent / "evolution/web/style.css", headers=SECURITY)
     if module and not await run_in_threadpool(manager.healthy, module):
         raise HTTPException(503, "模块已停止或尚未就绪")
+    response, after = await route_chat(request, manager) if not module else (None, None)
+    if response is not None:
+        return response
     origin = endpoint(module) if module else HUB
     client = httpx.AsyncClient(
         transport=channel(module, True) if module else None,
@@ -200,6 +204,8 @@ async def forward(request, manager):
         out.append((b"content-length", str(len(html)).encode()))
     else:
         response = StreamingResponse(chunks(), status_code=upstream.status_code)
+    if after and upstream.status_code == 200:
+        response.background = after
     response.raw_headers = out
     return response
 

@@ -4,6 +4,8 @@
 
 [个人高耗流程自进化](deploy/platform/README.md#个人高耗流程自进化)　登录后打开 `/hub/evolution/personal`。选择本人累计至少 10,000 Token 的完整会话，本地生成 Skill、ReMe 记忆和 SOP 私有草稿。成员自行应用，用户或管理员另行发布共享版本。无需启用夜间派发。
 
+[个人 Python SOP 与 OpenSandbox 离线部署](deploy/python/README.md)　进入 `/hub/sop/python`。已完成的万级 Token 对话可自动提取成功执行的 Python 代码，形成个人草稿。用原样例回放并审批，本人开启后，匹配的纯文本对话可直接取回计算结果。仅增加单脚本运行能力。
+
 [PDF 文档中心与 MinerU 离线部署](deploy/mineru/README.md) · 独立部署的统一夜间派发默认关闭。个人 PDF 先加入队列，管理员启用派发后才会按窗口解析。通过结构校验后写入 ReMe，可从脱敏原文创建自进化评测。升级前请同时部署独立解析服务。
 
 [统一优化操作手册与实测截图](docs/browser/README.md) · [管理员配置](evolution/AUTOMATION.md) · [本机模型恢复](deploy/LOCAL_RECOVERY.md)

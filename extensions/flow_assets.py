@@ -18,14 +18,15 @@ LABELS = {"skill": "技能", "memory": "记忆", "sop": "SOP"}
 SUCCESS = {"completed", "succeeded", "success"}
 
 
-def summarize(native, scope, chat):
+def summarize(native, scope, chat, history=None):
     """Reject partial or ambiguous native accounting. Never infer cost from text."""
     check(
         chat.get("status")
         not in ("running", "queued", "pending", "failed", "cancelled"),
         "请选已完成的流程",
     )
-    history = native.history(scope, chat)
+    if history is None:
+        history = native.history(scope, chat)
     rows = sorted(turns(scope["id"], chat, history), key=lambda r: r["seq"] or 0)
     check(
         rows and [r["seq"] for r in rows] == list(range(1, len(rows) + 1)),

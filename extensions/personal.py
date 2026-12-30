@@ -89,20 +89,7 @@ def insert(c, scope, kind, title, body, route, *, flow=None, imported=None):
     return key
 
 
-class Personal:
-    def __init__(self, db, native):
-        self.db = db
-        self.native = native
-        with db.tx(False) as c:
-            c.executescript(SCHEMA)
-        with db.tx() as c:
-            c.execute(
-                "UPDATE personal_flows SET mode='unknown',cost=NULL WHERE mode='running'"
-            )
-            c.execute(
-                "UPDATE personal_assets SET status='uncertain' WHERE status='writing'"
-            )
-
+class Workspaces:
     def workspace(self, user, agent=None):
         rows = self.native.list(user.user_id)
         check(
@@ -128,6 +115,21 @@ class Personal:
         )
         check(isinstance(chats, list), "会话列表不可用")
         return sorted(chats, key=lambda x: x.get("updated_at") or "", reverse=True)
+
+
+class Personal(Workspaces):
+    def __init__(self, db, native):
+        self.db = db
+        self.native = native
+        with db.tx(False) as c:
+            c.executescript(SCHEMA)
+        with db.tx() as c:
+            c.execute(
+                "UPDATE personal_flows SET mode='unknown',cost=NULL WHERE mode='running'"
+            )
+            c.execute(
+                "UPDATE personal_assets SET status='uncertain' WHERE status='writing'"
+            )
 
     def scan(self, user, agent, offset):
         check(0 <= offset <= 100000, "页码无效")

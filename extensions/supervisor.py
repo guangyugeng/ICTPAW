@@ -157,6 +157,8 @@ class Supervisor:
             if k in ("PATH", "LANG", "HOME", "LC_ALL", "TMPDIR", "SSL_CERT_FILE")
             or k.startswith("ICTPAW_")
         }
+        if name != "sop":
+            env = {k: v for k, v in env.items() if not k.startswith("ICTPAW_OSB_")}
         if name == "evolution":
             env.update(
                 {

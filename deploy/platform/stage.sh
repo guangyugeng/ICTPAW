@@ -32,6 +32,6 @@ else
         --link-mode=copy --find-links "$WHEELHOUSE" -r evolution/locks/q2.txt
     uv pip check --python "$HUB_VENV/bin/python" --offline
 fi
-"$HUB_VENV/bin/python" -B -m unittest extensions.tests.test_platform extensions.tests.test_personal
+"$HUB_VENV/bin/python" -B -m unittest extensions.tests.test_platform extensions.tests.test_personal extensions.tests.test_python_sop extensions.tests.test_python_box
 chgrp -R "${PLATFORM_GROUP:-ictpaw-platform}" "$prefix"
 chmod -R g+rX,go-w "$prefix"

@@ -7,6 +7,7 @@ import json
 from starlette.concurrency import run_in_threadpool
 
 from .adapter import Remote
+from . import python_sop
 from .flow_assets import recipe
 from .base import ROOT, Identity, call, emit, member, now, periodic
 from .scheduler import Lease, bounds
@@ -87,6 +88,7 @@ class Workflows(Center):
 
 def register(app):
     center = Workflows(ROOT / "workflows", Identity(), Remote(), None, None, None)
+    python_sop.register(app, center)
     mount(app, None, None, None, None, None, member, center=center)
 
     @app.post("/internal/v1/from-flow")
