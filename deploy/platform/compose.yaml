@@ -1,0 +1,65 @@
+services:
+  hub:
+    image: ${HUB_IMAGE:?Load release.env}
+    pull_policy: never
+    network_mode: host
+    user: "10001:10001"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 120s
+    restart: unless-stopped
+    env_file: /etc/ictpaw/hub.env
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,mode=1777
+    volumes:
+      - type: bind
+        source: /var/lib/ictpaw
+        target: /var/lib/ictpaw
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import http.client; c=http.client.HTTPConnection('127.0.0.1',18088,timeout=4); c.request('GET','/api/hub/me'); raise SystemExit(c.getresponse().status != 401)"]
+      interval: 30s
+      timeout: 8s
+      retries: 5
+      start_period: 90s
+  platform:
+    image: ${PLATFORM_IMAGE:?Load release.env}
+    pull_policy: never
+    network_mode: host
+    user: "10001:10001"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 170s
+    restart: unless-stopped
+    env_file: /etc/ictpaw/platform.env
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,mode=1777
+    volumes:
+      - type: bind
+        source: /var/lib/ictpaw-platform
+        target: /var/lib/ictpaw-platform
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /etc/ictpaw/platform
+        target: /run/ictpaw
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /opt/ictpaw/releases
+        target: /opt/ictpaw/releases
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import http.client; c=http.client.HTTPConnection('127.0.0.1',8088,timeout=4); c.request('GET','/hub/platform'); raise SystemExit(c.getresponse().status != 200)"]
+      interval: 30s
+      timeout: 8s
+      retries: 5
+      start_period: 90s

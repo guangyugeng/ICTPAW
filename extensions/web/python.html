@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python SOP · QwenPaw Hub</title>
+    <link rel="stylesheet" href="/hub/sop/python/python.css" />
+    <script defer src="/hub/sop/python/python.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a href="/hub/platform" class="brand"><b>Q</b> QwenPaw Hub</a><a href="/hub/sop">SOP 中心</a
+        ><a href="/hub/evolution/personal">个人自进化</a><span id="who"></span
+        ><a href="/chat">返回对话 ↗</a>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <small>我的工作区 / SOP</small>
+          <h1>Python 代码运行时</h1>
+          <p>
+            从累计满 10,000 Token 的已完成对话提取成功脚本。确认启用后，同类问题可直接在 OpenSandbox
+            执行。
+          </p>
+        </div>
+        <div class="actions">
+          <select id="agent" aria-label="智能体"></select
+          ><button id="scan">扫描历史</button
+          ><button class="primary" id="create">＋ 新建脚本</button>
+        </div>
+      </section>
+      <section class="stats">
+        <div>私有草稿<strong id="drafts">—</strong></div>
+        <div>自动复用中<strong id="active">—</strong></div>
+        <div>对话命中 · 近百次运行<strong id="hits">—</strong></div>
+        <div>OpenSandbox<strong id="ready">—</strong></div>
+      </section>
+      <div class="bar">
+        <nav>
+          <a href="#mine">我的 SOP</a><a href="#runs">运行记录</a
+          ><a href="#review" id="admin" hidden>审批</a><a href="#shared">共享库</a
+          ><a href="#sent">已发布</a>
+        </nav>
+        <button id="refresh">刷新</button>
+      </div>
+      <p id="notice" role="status"></p>
+      <section class="board">
+        <div id="list"></div>
+        <article id="detail"></article>
+      </section>
+      <details class="guide">
+        <summary>执行约定与当前镜像</summary>
+        <p>
+          通过 params 获取参数，使用 print 输出结果。在 inputs 目录读取本次附件，将文件写入 out
+          目录。允许常用表格、文档、图片和文本附件，最多 8 个，合计 4 MiB。输出文本最多 64 KiB。
+        </p>
+        <p>
+          自动复用只处理纯文本单条问题。匹配句中的双花括号对应样例参数的键，所有固定文字须匹配。未命中或多条命中时使用普通对话。需要文件的脚本请手动运行。
+        </p>
+        <p>
+          沙箱按次创建，回放和运行均使用同一镜像。标记为已配置仅代表本地设置可读，请以回放结果为准。个人记录保存在
+          SOP 中心。
+        </p>
+        <code id="image"></code>
+      </details>
+    </main>
+    <dialog id="modal">
+      <form id="form">
+        <h2 id="heading"></h2>
+        <div id="fields"></div>
+        <p id="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="cancel">取消</button
+          ><button class="primary" id="confirm" type="submit">确认</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

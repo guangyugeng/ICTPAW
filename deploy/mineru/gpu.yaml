@@ -1,0 +1,12 @@
+# Supply an independently qualified CUDA image with the same worker and SDK.
+services:
+  mineru:
+    image: ${MINERU_GPU_IMAGE:?Use a verified offline CUDA worker}
+    gpus: all
+    shm_size: 4g
+    environment:
+      MINERU_MODEL_SMALL_BACKEND: torch
+      MINERU_MODEL_VLM_ENGINE: vllm
+      MINERU_MODEL_VLM_MAX_CONCURRENCY: "1"
+      CUDA_VISIBLE_DEVICES: ${MINERU_GPU:-0}
+      VLLM_NO_USAGE_STATS: "1"

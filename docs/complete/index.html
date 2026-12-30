@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; frame-src blob:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>QwenPaw Hub · 全量帮助手册 · 2026.12.30</title>
+<style>
+*{box-sizing:border-box}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;margin:0;color:#173d38;background:#ebf0ee;font:15px/1.55 system-ui,sans-serif}
+header{display:flex;gap:10px;align-items:center;background:white;padding:10px 20px}
+b{margin-right:auto}
+a{padding:5px 12px;color:#056050;background:#e3f3eb;border-radius:5px;font-weight:600;text-decoration:none}
+#pdf{color:white;background:#096855}
+p{max-width:44em;margin:1em auto;padding:0 1em}
+iframe{border:0;width:100%;flex:1;min-height:0}
+@media(max-width:700px){header{font-size:13px;gap:6px;padding:8px;justify-content:center}b{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <b>QwenPaw Hub　·　全量帮助手册　/　2026.12.30</b>
+  <a id="html" hidden>保存单文件 HTML</a>
+  <a id="pdf" hidden>保存完整 PDF</a>
+</header>
+<p id="status" role="status">正在校验离线分卷。请保留 assets 文件夹及其全部内容，或使用 restore.py 还原原件。</p>
+<iframe title="QwenPaw Hub 全量帮助手册" hidden></iframe>
+<script>const guide = {html: [], pdf: []};</script>
+<script src="assets/html-1.js"></script>
+<script src="assets/html-2.js"></script>
+<script src="assets/html-3.js"></script>
+<script src="assets/html-4.js"></script>
+<script src="assets/pdf-1.js"></script>
+<script src="assets/pdf-2.js"></script>
+<script src="assets/pdf-3.js"></script>
+<script src="assets/pdf-4.js"></script>
+<script src="assets/pdf-5.js"></script>
+<script>
+const originals = {
+  "html": {
+    "name": "QwenPaw-Hub-Complete-Guide-20261230.html",
+    "bytes": 35230301,
+    "parts": 4,
+    "sha256": "1aa27d87ceb08d841ef0c5b765feef1f46b70eef9b61ea234276194d05c0b43b"
+  },
+  "pdf": {
+    "name": "QwenPaw-Hub-Complete-Guide-20261230.pdf",
+    "bytes": 28766816,
+    "parts": 5,
+    "sha256": "0196c70e2ead9993808aa9d5756edcf30dc940aae5bc7c5da9af7c3d80d68a97"
+  }
+};
+function decodePart(part) {
+  const text = atob(part);
+  const bytes = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i);
+  return bytes;
+}
+async function unpack(ext) {
+  const info = originals[ext];
+  const parts = guide[ext];
+  if (parts.length !== info.parts) throw Error('缺少分卷');
+  const blob = ext === 'html'
+    ? new Blob(parts, {type:'text/html;charset=utf-8'})
+    : new Blob(parts.map(decodePart), {type:'application/pdf'});
+  parts.length = 0;
+  if (blob.size !== info.bytes) throw Error('文件长度不符');
+  if (!window.crypto || !crypto.subtle) throw Error('浏览器不支持本地校验，请使用 restore.py');
+  const hash = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+  const digest = Array.from(new Uint8Array(hash), b=>b.toString(16).padStart(2,'0')).join('');
+  if (digest !== info.sha256) throw Error('文件校验失败');
+  const link = document.getElementById(ext);
+  link.href = URL.createObjectURL(blob);
+  link.download = info.name;
+  link.hidden = false;
+  if (ext === 'html') {
+    const reader = document.querySelector('iframe');
+    // Keep relative links on a local document. Blob URLs are for downloads only.
+    const source = await blob.text();
+    const target = reader.contentDocument;
+    target.open();
+    target.write(source);
+    target.close();
+    reader.hidden = false;
+  }
+}
+(async () => {
+  const message = document.getElementById('status');
+  const errors = [];
+  for (const ext of ['html','pdf']) {
+    try { await unpack(ext); }
+    catch (err) { errors.push(ext.toUpperCase()+' '+err.message); }
+  }
+  message.hidden = !errors.length;
+  if (errors.length) message.textContent = errors.join('。')+'。请核对 docs/complete/assets 中的全部文件。';
+})();
+</script>
+</body>
+</html>

@@ -240,7 +240,7 @@ class Runtime:
             if r.runtime_type == "qwenpaw"
         ]
 
-    def call(self, scope, method, action, body=None, params=None, missing=False):
+    def call(self, scope, method, action, body=None, params=None, missing=False, *, files=None):
         rid = scope["runtime"]
         r = self.record(rid)
         if "agent" in scope:
@@ -266,6 +266,7 @@ class Runtime:
                     headers={"X-QwenPaw-Runtime-Token": secret},
                     params=params,
                     json=body,
+                    files=files,
                 ) as response:
                     if missing and response.status_code == 404:
                         return None

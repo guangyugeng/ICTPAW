@@ -151,8 +151,9 @@ def status_predicate(value, required, forbid):
 
 
 class Daily:
-    def __init__(self, center, native):
+    def __init__(self, center, native, *, can_schedule=None):
         self.center = center
+        self.can_schedule = can_schedule
         self.db = center.db
         self.native = native
         self.sync_lock = threading.Lock()
@@ -322,9 +323,10 @@ class Daily:
                         "UPDATE watches SET synced=?,warning=? WHERE id=?",
                         (now(), warning, s["id"]),
                     )
-            return dict(
-                added=count, warnings=issues, scheduled=self.pilot.schedule(source=source)
-            )
+            scheduled = 0
+            if self.can_schedule is None or self.can_schedule():
+                scheduled = self.pilot.schedule(source=source)
+            return dict(added=count, warnings=issues, scheduled=scheduled)
         finally:
             self.sync_lock.release()
 
@@ -908,8 +910,8 @@ class Daily:
             raise
 
 
-def install(app, api, admin, center):
-    daily = Daily(center, Runtime(app))
+def install(app, api, admin, center, native=None, *, can_schedule=None):
+    daily = Daily(center, native or Runtime(app), can_schedule=can_schedule)
     app.state.daily = daily
     install_routes(api, admin, daily.pilot)
 

@@ -1,0 +1,73 @@
+{
+  "adapter": {
+    "title": "Hub 适配器",
+    "description": "核对用户身份与工作区归属，转发授权请求",
+    "routes": ["/api/platform/revoke"],
+    "slot": 1
+  },
+  "scheduler": {
+    "title": "夜间算力调度",
+    "description": "共享并发、启动配额和评测预算",
+    "routes": ["/api/platform/scheduler"],
+    "href": "#schedule",
+    "slot": 2
+  },
+  "events": {
+    "title": "事件总线",
+    "description": "持久记录处理结果，供模块按进度读取",
+    "routes": ["/api/platform/events"],
+    "href": "#events",
+    "slot": 3
+  },
+  "documents": {
+    "title": "PDF 文档中心",
+    "description": "上传、强制视觉解析、结构质检和缓存",
+    "routes": [
+      "/api/hub/documents",
+      "/api/hub/evolution/documents",
+      "/hub/evolution/documents.html",
+      "/hub/evolution/documents.css",
+      "/hub/evolution/documents.js"
+    ],
+    "href": "/hub/evolution/documents.html",
+    "member": true,
+    "slot": 4
+  },
+  "knowledge": {
+    "title": "ReMe 知识库",
+    "description": "知识入库、原图同步与索引核对",
+    "routes": ["/api/platform/knowledge"],
+    "href": "#knowledge",
+    "member": true,
+    "slot": 5
+  },
+  "evolution": {
+    "title": "智能体自进化中心",
+    "description": "个人高耗流程、技能、记忆与 SOP，按需发布复用",
+    "member": true,
+    "routes": ["/api/hub/evolution", "/hub/evolution"],
+    "href": "/hub/evolution/personal",
+    "slot": 6
+  },
+  "sop": {
+    "title": "SOP 工作流",
+    "description": "工作区扫描、流程版本与人工复核",
+    "routes": ["/api/hub/sop", "/hub/sop"],
+    "href": "/hub/sop",
+    "member": true,
+    "slot": 7
+  },
+  "tokens": {
+    "title": "Token 用量",
+    "description": "独立保存用量、文档处理和评测统计",
+    "routes": ["/api/platform/tokens", "/api/hub/evolution/costs"],
+    "href": "#tokens",
+    "slot": 8
+  },
+  "mineru": {
+    "title": "MinerU 视觉解析",
+    "description": "断网模型进程与独立权重目录",
+    "routes": [],
+    "slot": 9
+  }
+}

@@ -1,5 +1,15 @@
 # ICTPAW · QwenPaw Hub
 
+**[全量帮助手册 · 2026.12.30](docs/complete/README.md)**　210 页，支持离线搜索和导出完整 PDF、HTML。下载本分支并解压后，打开 `docs/complete/index.html`。个人自进化从第 11 页开始，Python SOP 从第 20 页开始，内网部署从第 65 页开始。
+
+**独立部署入口**　[官方 Hub 与扩展分离、夜间调度、版本切换和迁移](deploy/platform/README.md)。新部署保持官方 Hub 和 Runtime 原样，用户从 `/hub/platform` 进入。 下文中的 `install.py` 和 `python -m evolution` 仅供旧部署维护和回退。
+
+[个人高耗流程自进化](deploy/platform/README.md#个人高耗流程自进化)　登录后打开 `/hub/evolution/personal`。选择本人累计至少 10,000 Token 的完整会话，本地生成 Skill、ReMe 记忆和 SOP 私有草稿。成员自行应用，用户或管理员另行发布共享版本。无需启用夜间派发。
+
+[个人 Python SOP 与 OpenSandbox 离线部署](deploy/python/README.md)　进入 `/hub/sop/python`。已完成的万级 Token 对话可自动提取成功执行的 Python 代码，形成个人草稿。用原样例回放并审批，本人开启后，匹配的纯文本对话可直接取回计算结果。仅增加单脚本运行能力。
+
+[PDF 文档中心与 MinerU 离线部署](deploy/mineru/README.md) · 独立部署的统一夜间派发默认关闭。个人 PDF 先加入队列，管理员启用派发后才会按窗口解析。通过结构校验后写入 ReMe，可从脱敏原文创建自进化评测。升级前请同时部署独立解析服务。
+
 [统一优化操作手册与实测截图](docs/browser/README.md) · [管理员配置](evolution/AUTOMATION.md) · [本机模型恢复](deploy/LOCAL_RECOVERY.md)
 
 成员对话结束后，已授权的个人智能体可按同步或定时计划生成优化任务。管理员在「优化任务」核对每轮证据，另一名管理员在「审批队列」复核，通过后回到原智能体的新会话验证效果。原有可回放资产与轨迹技能共用调度、用量统计和审批入口。

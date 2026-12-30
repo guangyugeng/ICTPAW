@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>个人自进化 · QwenPaw Hub</title>
+    <link rel="stylesheet" href="/hub/evolution/personal/personal.css" />
+    <script defer src="/hub/evolution/personal/personal.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a href="/hub/platform" class="brand"><b>Q</b> QwenPaw Hub</a> <span>个人自进化</span
+        ><span class="spacer"></span><span id="who"></span>
+        <a id="admin" hidden href="/hub/evolution">管理端 ↗</a><a href="/chat">返回对话 ↗</a>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="label">工作区 · 自进化中心</p>
+          <h1>优化我的高耗流程</h1>
+          <p>同一会话累计满 10,000 Token 才生成草稿。技能、记忆和 SOP 默认仅本人可用。</p>
+        </div>
+        <div class="controls">
+          <label>当前智能体<select id="agent" aria-label="当前智能体"></select></label
+          ><button id="reload">刷新</button>
+        </div>
+      </section>
+      <section class="numbers" aria-label="我的统计">
+        <div>本页达标流程<strong id="eligible">—</strong></div>
+        <div>个人资产<strong id="total">—</strong></div>
+        <div>生成开销 · Token<strong id="spent">—</strong></div>
+        <div>复验净额估算 · Token<strong id="net">—</strong></div>
+      </section>
+      <nav id="tabs" aria-label="功能区">
+        <a href="#scan">高耗流程</a><a href="#mine">我的资产</a
+        ><a href="/hub/sop/python">Python SOP ↗</a><a href="#proof">节省复验</a
+        ><a href="#catalog">共享库</a><a href="#published">发布管理</a>
+      </nav>
+      <p id="notice" role="status"></p>
+      <section id="scan" class="tab">
+        <div class="title">
+          <h2>按会话核算</h2>
+          <button id="scanNow">扫描我的会话</button>
+        </div>
+        <p>
+          仅扫描当前智能体的已完成会话，每页最多 12 条。直接读取运行时用量，原始对话不会进入共享库。
+        </p>
+        <label class="toggle"
+          ><input type="checkbox" id="refine" />
+          选用内网模型精炼一次，发送脱敏摘要并计量。默认使用本地规则，不调用模型。</label
+        >
+        <div id="flows" class="list"></div>
+        <div class="controls">
+          <button id="prev">上一页</button><span id="paging"></span
+          ><button id="next">下一页</button>
+        </div>
+      </section>
+      <section id="mine" class="tab" hidden>
+        <h2>个人技能、记忆与 SOP</h2>
+        <p>
+          先核对草稿再应用。技能按需加载，记忆写入 ReMe。固定 SOP
+          审批后可直接运行，跳过模型对话。其他流程按清单执行。
+        </p>
+        <div class="list" id="assets"></div>
+      </section>
+      <section id="proof" class="tab" hidden>
+        <h2>用同类新会话或本地 SOP 复验</h2>
+        <p>
+          请先在原智能体完成相同业务的新会话，再扫描并选择复验记录。允许低于 10,000
+          Token。也可关联本人直接执行的固定 SOP，限最近 50 条成功记录。每条记录只计一次。
+        </p>
+        <p>
+          质量达标时按原用量减新用量计算。未达标只计本次消耗，再统一扣除该流程的生成开销。可比性与质量由本人确认。直接运行的节省量以原对话为参照，不代表对话本身降幅。
+        </p>
+        <div class="list" id="proofs"></div>
+      </section>
+      <section id="catalog" class="tab" hidden>
+        <h2>共享库</h2>
+        <p>仅显示发布给你或本 Hub 全员的版本。领取后成为独立草稿，确认前不会写入个人工作区。</p>
+        <div class="list" id="shared"></div>
+      </section>
+      <section id="published" class="tab" hidden>
+        <h2>发布管理</h2>
+        <p>从「我的资产」发起发布。撤回后停止新的领取，已领取的独立副本保留。</p>
+        <div id="outgoing" class="list"></div>
+        <div id="manage" hidden>
+          <h2>管理员发布</h2>
+          <p>
+            可审阅本人主动提交的共享稿，或基于固定动作和通用模板编写公开版本。这里不显示他人的私有正文。
+          </p>
+          <div id="managed" class="list"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <form id="form">
+        <h2 id="title"></h2>
+        <div id="fields"></div>
+        <p role="alert" id="error"></p>
+        <div class="controls">
+          <button type="button" id="cancel">取消</button
+          ><button type="submit" id="confirm" class="primary">确认</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

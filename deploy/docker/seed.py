@@ -12,7 +12,7 @@ def main():
     if not db.is_file():
         raise SystemExit("Initialize the first administrator on this volume first")
     image = os.environ["RUNTIME_IMAGE"]
-    if not image.startswith("ictpaw-runtime:") or image.endswith((":latest", ":")):
+    if not image.startswith(("ictpaw-runtime:", "ictpaw-stock-runtime:")) or image.endswith((":latest", ":")):
         raise SystemExit("Expected a versioned ictpaw-runtime image from release.env")
     config = HubConfig.model_validate({
         "version": 1,

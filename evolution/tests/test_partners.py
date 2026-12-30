@@ -63,6 +63,15 @@ class Automation(unittest.IsolatedAsyncioTestCase):
     def status(self):
         return self.d.detail(self.key)["auto"][0]
 
+    async def test_platform_threshold_counts_only_the_selected_chat(self):
+        self.hub.min_auto_tokens = 13000
+        self.p.configure("editor", self.cfg)
+        self.feed.chats["other"] = messages(self.feed.when, query="无关的问题")
+        self.assertEqual(self.d.sync()["scheduled"], 0)
+        self.feed.chats["a"] += messages(self.feed.when, 2, query="确认决议细节")
+        self.assertEqual(self.d.sync()["scheduled"], 1)
+        self.assertFalse(self.feed.calls)
+
     async def test_daily_and_holdout(self):
         self.p.configure("editor", self.cfg)
         self.assertEqual(self.d.sync()["scheduled"], 1)

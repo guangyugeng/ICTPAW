@@ -255,8 +255,8 @@ class Center:
                 except (ValueError, RuntimeError) as exc:
                     audit(conn, "system", "schedule.skip", src["id"], str(exc)[:200])
 
-    def run_one(self):
-        task = self.db.claim()
+    def run_one(self, selected=None):
+        task = self.db.claim(selected) if selected else self.db.claim()
         if not task:
             return False
         key = task["id"]

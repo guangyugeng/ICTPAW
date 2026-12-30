@@ -60,3 +60,30 @@ offline-wheels/
 # Private, opt-in browser test output
 /ictpaw-live-run*/
 /evolution/tests/.runs/
+
+# Private PDF originals, MinerU outputs, model weights and deployment media
+*.pdf
+*.pth
+*.pt
+*.bin
+*.onnx.data
+.mineru/
+mineru-media/
+mineru-release/
+**/pdf/exchange/
+**/pdf/*/source.pdf
+
+# Isolated extension state, private operator config and local release media
+*.sock
+*.db-wal
+*.db-shm
+/platform-data/
+/platform-release/
+/releases.json
+/platform.env
+
+# Local OpenSandbox runtime, media, configuration and image bundles
+opensandbox-media/
+python-sop-media/
+opensandbox.toml
+.sandbox.toml

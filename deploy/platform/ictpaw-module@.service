@@ -1,0 +1,34 @@
+[Unit]
+Description=ICTPAW independent module %i
+After=local-fs.target
+RequiresMountsFor=/opt/ictpaw /var/lib/ictpaw-platform
+
+[Service]
+Type=simple
+User=ictpaw-platform
+Group=ictpaw-platform
+WorkingDirectory=/opt/ictpaw/modules/%i/source
+EnvironmentFile=-/etc/ictpaw/platform/%i.env
+Environment=ICTPAW_RUN=/run/ictpaw-platform ICTPAW_STATE=/var/lib/ictpaw-platform
+Environment=BRIDGE_SLOTS=/opt/ictpaw/modules/%i/slots EVO_SLOTS=q2,s2,j2,e2,a1
+Environment=EVO_START_TIMEOUT=180 EVO_SKILL_TIMEOUT=240
+RuntimeDirectory=ictpaw-platform
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+StateDirectory=ictpaw-platform
+StateDirectoryMode=0700
+ExecStart=/opt/ictpaw/modules/%i/venv/bin/python -B -m extensions.runner %i
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=170
+KillMode=mixed
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ictpaw-platform
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

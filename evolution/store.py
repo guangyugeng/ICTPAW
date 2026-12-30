@@ -181,10 +181,11 @@ class Store:
                 )
                 audit(conn, "system", state, row["id"])
 
-    def claim(self):
+    def claim(self, selected=None):
         with self.tx() as conn:
             row = conn.execute(
-                "SELECT id FROM jobs WHERE state='queued' ORDER BY created,rowid LIMIT 1"
+                "SELECT id FROM jobs WHERE state='queued' AND (? IS NULL OR id=?) ORDER BY created,rowid LIMIT 1",
+                (selected, selected),
             ).fetchone()
             if not row:
                 return None
