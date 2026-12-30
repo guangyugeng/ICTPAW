@@ -53,7 +53,7 @@ done
 # All validation uses disposable data, no access to live runtimes or the Docker socket.
 docker run --rm --pull=never --network none --read-only --tmpfs /tmp:mode=1777 \
     --tmpfs /var/lib/ictpaw-platform:uid=10001,gid=10001,mode=0700 \
-    "$platform" python -B -m unittest extensions.tests.test_platform
+    "$platform" python -B -m unittest extensions.tests.test_platform extensions.tests.test_personal
 docker run --rm --pull=never --network none --read-only --tmpfs /tmp:mode=1777 \
     --tmpfs /var/lib/ictpaw-platform:uid=10001,gid=10001,mode=0700 \
     "$platform" python -B -m extensions.tests.smoke > "$out/acceptance.txt"

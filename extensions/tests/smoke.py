@@ -119,7 +119,19 @@ def run(root):
             )
             assert (
                 len(client.get("/api/platform/modules", headers=member).json()["items"])
-                == 3
+                == 4
+            )
+            assert (
+                client.get("/api/hub/evolution/me", headers=member).status_code == 403
+            )
+            assert (
+                client.get("/api/hub/evolution/personal", headers=member).json()[
+                    "username"
+                ]
+                == "member"
+            )
+            assert (
+                client.get("/hub/evolution/personal", headers=member).status_code == 200
             )
             for endpoint in [
                 "hub/evolution/me",

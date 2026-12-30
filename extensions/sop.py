@@ -7,6 +7,7 @@ import json
 from starlette.concurrency import run_in_threadpool
 
 from .adapter import Remote
+from .flow_assets import recipe
 from .base import ROOT, Identity, call, emit, member, now, periodic
 from .scheduler import Lease, bounds
 from .sopkit.hub import Center, mount
@@ -87,6 +88,68 @@ class Workflows(Center):
 def register(app):
     center = Workflows(ROOT / "workflows", Identity(), Remote(), None, None, None)
     mount(app, None, None, None, None, None, member, center=center)
+
+    @app.post("/internal/v1/from-flow")
+    def from_flow(body: dict):
+        # Delivery to the workflow module imports an owner-bound draft only.
+        user = center.auth.get_user(body["owner"])
+        require(
+            user and user.user_id == body["owner"] and not user.disabled, "身份已变化"
+        )
+        name = "flow-" + body["asset"][:20]
+        batch = recipe(body["route"])
+        require(batch and NAME.fullmatch(name), "无效动作")
+        result = center.db.sync(
+            user,
+            [
+                dict(
+                    agent=body["agent"],
+                    skill=name,
+                    file=name + ".batch.json",
+                    batch=batch,
+                )
+            ],
+            manual=True,
+        )
+        require(not result["errors"], "无法写入 SOP 草稿")
+        source = f"upload/{body['agent']}/{name}/{name}.batch.json"
+        with center.db.tx(False) as c:
+            item = c.execute(
+                "SELECT id, body FROM versions WHERE owner=? AND source=? AND current=1",
+                (user.user_id, source),
+            ).fetchone()
+            require(
+                item and json.loads(item[1])["actions"] == batch["actions"],
+                "SOP 读回失败",
+            )
+            return dict(version=item[0])
+
+    @app.post("/internal/v1/flow-runs")
+    def flow_runs(body: dict):
+        # Never trust a client-reported zero. Only the built-in non-model
+        # actions pinned to the original version qualify as a direct SOP run.
+        name = "flow-" + body["asset"][:20]
+        source = f"upload/{body['agent']}/{name}/{name}.batch.json"
+        batch = recipe(body["route"])
+        with center.db.tx(False) as c:
+            row = c.execute(
+                "SELECT body FROM versions WHERE id=? AND owner=? AND source=?",
+                (body["version"], body["owner"], source),
+            ).fetchone()
+            require(
+                batch and row and json.loads(row[0])["actions"] == batch["actions"],
+                "SOP 来源不匹配",
+            )
+            return [
+                dict(id=v[0], created=v[1])
+                for v in c.execute(
+                    """SELECT id,json_extract(body,'$.created') FROM runs
+                WHERE owner=? AND json_extract(body,'$.version')=?
+                AND json_extract(body,'$.status')='completed'
+                ORDER BY rowid DESC LIMIT 50""",
+                    (body["owner"], body["version"]),
+                )
+            ]
 
     def scheduled():
         state = call("scheduler", "state")

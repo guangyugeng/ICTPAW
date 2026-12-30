@@ -133,6 +133,8 @@ function card(item) {
       }
     }
   }
+  if (item.name === 'evolution' && current.admin && item.state === 'running')
+    ops.append(link('管理端 ↗', '/hub/evolution'))
   if (item.href && item.state === 'running') ops.append(link('打开 ↗', item.href))
   c.append(ops)
   return c

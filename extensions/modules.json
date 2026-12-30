@@ -43,9 +43,10 @@
   },
   "evolution": {
     "title": "智能体自进化中心",
-    "description": "每日轨迹、优化评测、审批与发布",
+    "description": "个人高耗流程、技能、记忆与 SOP，按需发布复用",
+    "member": true,
     "routes": ["/api/hub/evolution", "/hub/evolution"],
-    "href": "/hub/evolution",
+    "href": "/hub/evolution/personal",
     "slot": 6
   },
   "sop": {

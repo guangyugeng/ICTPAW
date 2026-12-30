@@ -10,12 +10,15 @@ from evolution.hub import API, AdminRoute, routes_for_center
 from evolution.service import Center
 from evolution.store import Conflict, check, head, job
 
+from . import personal
 from .adapter import Remote
 from .base import ROOT, Identity, admin, call, emit, periodic
 from .scheduler import Lease
 
 
 class Evaluator(Center):
+    min_auto_tokens = personal.MIN_TOKENS
+
     def __init__(self, folder, verify_admin):
         self.verify_admin = verify_admin
 
@@ -85,6 +88,7 @@ def register(app):
         app, api, admin, center, native=Remote(), can_schedule=center.scheduling_enabled
     )
     pages = routes_for_center(app, api, admin, center)
+    personal.register(app, center, app.state.daily.native)
     app.include_router(api)
     app.include_router(pages)
 
@@ -142,5 +146,19 @@ def register(app):
             )
             with center.db.tx() as c:
                 c.execute("INSERT OR IGNORE INTO delivered VALUES(?)", (row["seq"],))
+
+        with center.db.tx(False) as c:
+            costs = c.execute(
+                "SELECT id,usage FROM personal_flows WHERE usage IS NOT NULL AND sent=0 LIMIT 50"
+            ).fetchall()
+        for row in costs:
+            usage = json.loads(row["usage"])
+            emit(
+                "evolution.usage",
+                "personal-" + row["id"],
+                **{key: usage[key] for key in ("input", "output", "total")},
+            )
+            with center.db.tx() as c:
+                c.execute("UPDATE personal_flows SET sent=1 WHERE id=?", (row["id"],))
 
     periodic(app, events, 5)

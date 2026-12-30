@@ -363,6 +363,15 @@ class Pilot:
                  AND t.at>=? AND t.at<=? AND instr(json_extract(t.payload,'$.question'),?)>0
                  AND json_extract(t.payload,'$.question')!=?
                  AND answer_ok(json_extract(t.payload,'$.answer'),?,?)=0
+                 AND (?=0 OR json_extract(t.payload,'$.chat') IN (
+                     SELECT json_extract(s.payload,'$.chat') FROM turns s
+                     WHERE s.source=? GROUP BY json_extract(s.payload,'$.chat')
+                     HAVING count(*)=count(DISTINCT json_extract(s.payload,'$.seq'))
+                       AND min(json_extract(s.payload,'$.seq'))=1
+                       AND max(json_extract(s.payload,'$.seq'))=count(*)
+                       AND sum(json_extract(s.payload,'$.status') IN ('completed','success','succeeded'))=count(*)
+                       AND sum(json_extract(s.payload,'$.tokens')>0)=count(*)
+                       AND sum(json_extract(s.payload,'$.tokens'))>=?))
                  AND (?=0 OR NOT EXISTS (
                     SELECT 1 FROM auto_runs a JOIN turns u ON a.tid=u.id
                     WHERE a.policy=? AND a.created>=?
@@ -377,6 +386,9 @@ class Pilot:
                         config["probe"],
                         config["must"],
                         config["avoid"],
+                        getattr(self.daily.center, "min_auto_tokens", 0),
+                        plan["source"],
+                        getattr(self.daily.center, "min_auto_tokens", 0),
                         int(immediate),
                         plan["id"],
                         int(at.timestamp()) - 86400,
