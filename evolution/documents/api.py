@@ -123,8 +123,14 @@ class UploadGate:
                             request.headers.get("authorization", ""),
                         )
                         agent = match.group(1) or request.headers.get("x-agent-id", "")
+                        if hasattr(self.library, "upload_for"):
+                            submit = self.library.upload_for(
+                                request.headers.get("authorization", "")
+                            )
+                        else:
+                            submit = self.library.enqueue
                         result = await run_in_threadpool(
-                            self.library.enqueue,
+                            submit,
                             user.user_id,
                             agent,
                             filename,
@@ -213,10 +219,11 @@ def evolve(library, user, key, data):
         "独立验收请使用不同问题",
     )
     base = {"steps": ["model"], "prompt": "依据所给文档摘录回答问题，只输出答案。"}
-    with library.db.tx(False) as c:
-        active = head(c, name)
-        if active["job"]:
-            base = job(c, active["job"])["result"]["asset"]
+    if not library.control:
+        with library.db.tx(False) as c:
+            active = head(c, name)
+            if active["job"]:
+                base = job(c, active["job"])["result"]["asset"]
     task = dict(
         name=name,
         title="PDF 证据问答 · " + key[:8],
@@ -247,11 +254,12 @@ def evolve(library, user, key, data):
     return {"id": result}
 
 
-def install(app, admin_api, admin, center):
-    lib = Library(center, app.state.daily.native)
+def install(app, admin_api, admin, center, *, library=None):
+    lib = library or Library(center, app.state.daily.native)
     app.state.documents = lib
     auth = app.state.auth_service
-    app.add_middleware(UploadGate, library=lib, auth=auth)
+    if library is None:
+        app.add_middleware(UploadGate, library=lib, auth=auth)
     router = APIRouter(prefix=ROOT)
 
     def member(authorization: str = Header(default="")):
@@ -308,7 +316,12 @@ def install(app, admin_api, admin, center):
 
                 check(row["state"] == "ready", "请先等待 ReMe 写入")
                 return JSONResponse(
-                    {"indexed": indexed(lib.native, row)}, headers=headers
+                    {
+                        "indexed": lib.control.indexed(row)
+                        if lib.control
+                        else indexed(lib.native, row)
+                    },
+                    headers=headers,
                 )
             with zipfile.ZipFile(path) as z:
                 if kind in ("page", "image"):

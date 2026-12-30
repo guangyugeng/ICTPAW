@@ -243,6 +243,7 @@
     $('end').value = time(p.end)
     $('limit').value = p.max_docs
     $('global').textContent =
+      ('parallel' in p ? '开关和时间影响全平台，启动次数仅限制 PDF。' : '') +
       '全站待解析 ' +
       (data.summary.queued || 0) +
       ' 份，已入库 ' +

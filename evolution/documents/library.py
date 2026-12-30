@@ -87,7 +87,8 @@ def change(c, key, state, note="", actor="system", **values):
 
 
 class Library:
-    def __init__(self, center, native):
+    def __init__(self, center, native, *, control=None):
+        self.control = control
         self.center, self.native, self.db = center, native, center.db
         self.root = self.db.path.parent / "pdf"
         self.exchange = Path(
@@ -119,6 +120,8 @@ class Library:
             self.stop.wait(4)
 
     def settings(self, actor, data):
+        if self.control:
+            return self.control.settings(actor, data)
         start = number(data["start"], 0, 1439)
         end = number(data["end"], 0, 1439)
         limit = number(data["max_docs"], 1, 500)
@@ -204,7 +207,7 @@ class Library:
     def snapshot(self, owner, admin, offset):
         ts = now()
         with self.db.tx(False) as c:
-            policy = policy_row(c)
+            policy = self.control.policy() if self.control else policy_row(c)
             begin, end = window(ts, policy)
             counts = dict(
                 c.execute(
@@ -212,14 +215,21 @@ class Library:
                     (owner,),
                 )
             )
+            evaluation = (
+                "NULL"
+                if self.control
+                else "(SELECT state FROM jobs WHERE jobs.id=pdf_jobs.optimization)"
+            )
             rows = c.execute(
-                """SELECT id,name,pages,state,updated,hits,note,report,attempt,optimization,published,
+                f"""SELECT id,name,pages,state,updated,hits,note,report,attempt,optimization,published,
                        json_extract(scope,'$.agent') agent,
-                       (SELECT state FROM jobs WHERE jobs.id=pdf_jobs.optimization) evaluation
+                       {evaluation} evaluation
                        FROM pdf_jobs WHERE owner=? ORDER BY created DESC,rowid DESC LIMIT 30 OFFSET ?""",
                 (owner, offset),
             )
             items = [dict(r, report=json.loads(r["report"] or "null")) for r in rows]
+            if self.control and admin:
+                self.control.statuses(items)
             summary = (
                 dict(c.execute("SELECT state,count(*) FROM pdf_jobs GROUP BY state"))
                 if admin
@@ -272,6 +282,8 @@ class Library:
                 raise ValueError("未知操作")
         if command == "cancel" and row["run"]:
             shutil.rmtree(self.exchange / row["run"], ignore_errors=True)
+            if self.control:
+                self.control.settle(row["run"], "cancelled")
         return {"ok": True}
 
     def tick(self, ts):
@@ -280,6 +292,8 @@ class Library:
                 "SELECT * FROM pdf_jobs WHERE state='parsing'"
             ).fetchone()
         if running:
+            if self.control:
+                self.control.settle(running["run"])
             self.collect(dict(running), ts)
         if self.stop.is_set():
             return
@@ -296,13 +310,13 @@ class Library:
         if self.stop.is_set() or not self.live(ts):
             return
         with self.db.tx() as c:
-            policy = policy_row(c)
+            policy = self.control.policy() if self.control else policy_row(c)
             begin, end = window(ts, policy)
             if not policy["enabled"] or not begin <= ts < end:
                 return
             if c.execute("SELECT 1 FROM pdf_jobs WHERE state='parsing'").fetchone():
                 return
-            if (
+            if not self.control and (
                 c.execute(
                     "SELECT count(*) FROM pdf_starts WHERE started>=? AND started<?",
                     (begin, end),
@@ -310,37 +324,45 @@ class Library:
                 >= policy["max_docs"]
             ):
                 return
-            if any(getattr(self.native.gateway.limiter, "active", {}).values()):
+            if not self.control and any(
+                getattr(self.native.gateway.limiter, "active", {}).values()
+            ):
                 return
             row = c.execute(
                 "SELECT * FROM pdf_jobs WHERE state='queued' ORDER BY created,rowid LIMIT 1"
             ).fetchone()
             if not row:
                 return
-            scope = json.loads(row["scope"])
-            try:
-                current = self.native.service.get(scope["runtime"])
-                from ..native import uid
+            if not self.control:
+                scope = json.loads(row["scope"])
+                try:
+                    current = self.native.service.get(scope["runtime"])
+                    from ..native import uid
 
-                check(
-                    current.owner_user_id == row["owner"]
-                    and uid(
-                        current.runtime_id,
-                        current.tenant_id,
-                        current.owner_user_id,
-                        current.created_at,
-                        scope["agent"],
+                    check(
+                        current.owner_user_id == row["owner"]
+                        and uid(
+                            current.runtime_id,
+                            current.tenant_id,
+                            current.owner_user_id,
+                            current.created_at,
+                            scope["agent"],
+                        )
+                        == scope["id"],
+                        "工作区已变更",
                     )
-                    == scope["id"],
-                    "工作区已变更",
-                )
-                owner = self.native.auth.get_user(row["owner"])
-                check(owner and not owner.disabled, "用户已停用")
-            except (ValueError, KeyError, Conflict, AttributeError):
-                change(c, row["id"], "failed", "工作区或用户已失效")
-                return
+                    owner = self.native.auth.get_user(row["owner"])
+                    check(owner and not owner.disabled, "用户已停用")
+                except (ValueError, KeyError, Conflict, AttributeError):
+                    change(c, row["id"], "failed", "工作区或用户已失效")
+                    return
             run = uuid4().hex
             key = row["id"]
+            if self.control:
+                permit = self.control.admit(run)
+                if not permit.get("id"):
+                    return
+                end = permit["until"]
             target = self.exchange / run
             target.mkdir(mode=0o700)
             shutil.copyfile(self.root / key / "source.pdf", target / "source.pdf")
@@ -389,7 +411,7 @@ class Library:
             changes.update(state="failed", note="解析超时，请检查服务后重试")
         elif not (folder / "started").exists():
             with self.db.tx(False) as c:
-                policy = policy_row(c)
+                policy = self.control.policy() if self.control else policy_row(c)
             begin, end = window(ts, policy)
             if (
                 policy["enabled"]
@@ -405,6 +427,10 @@ class Library:
             if lookup(c, key)["run"] == row["run"]:
                 change(c, key, **changes)
         shutil.rmtree(folder, ignore_errors=True)
+        if self.control:
+            self.control.settle(
+                row["run"], "done" if "output_sha" in changes else "failed"
+            )
 
     def publish(self, row, ts):
         from .quality import write_memory
@@ -413,7 +439,11 @@ class Library:
         try:
             path = self.root / key / "result.zip"
             check(sha(path) == row["output_sha"], "结果已变化")
-            dest = write_memory(self.native, row, path, self.stop)
+            dest = (
+                self.control.publish(row, path)
+                if self.control
+                else write_memory(self.native, row, path, self.stop)
+            )
         except Exception as exc:
             LOG.warning("ReMe publish deferred %s: %s", key, type(exc).__name__)
             with self.db.tx() as c:

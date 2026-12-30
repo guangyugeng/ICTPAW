@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>扩展管理 · QwenPaw Hub</title>
+    <link rel="stylesheet" href="/hub/platform/style.css" />
+    <script defer src="/hub/platform/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/"><b>Q</b> QwenPaw Hub</a><span>扩展管理</span
+        ><a class="right" href="/">返回工作区 ↗</a>
+      </div>
+    </header>
+    <main>
+      <div class="row">
+        <div>
+          <h1>平台扩展</h1>
+          <p id="summary">正在读取模块状态…</p>
+        </div>
+        <button id="reload" class="right">刷新状态</button>
+      </div>
+      <p id="notice" role="status"></p>
+      <nav id="nav" aria-label="快速访问"></nav>
+      <section id="modules"></section>
+      <section>
+        <div class="row">
+          <h2>工作区连接</h2>
+          <button class="right" id="probe" hidden>检查 Hub 接口</button
+          ><button id="revoke">断开后台授权</button>
+        </div>
+        <p>
+          扩展服务在内存中保留已使用的 Hub 会话，最长 24
+          小时。每次后台访问都会重新核对身份。断开后，再次使用扩展会重新授权。
+        </p>
+        <p id="contract" role="status"></p>
+      </section>
+      <section id="schedule" hidden>
+        <div class="row">
+          <div>
+            <h2>夜间算力调度</h2>
+            <p id="status"></p>
+          </div>
+          <button id="edit" class="right">调整策略</button>
+        </div>
+        <div class="stats" id="limits"></div>
+        <h3>近期执行</h3>
+        <div id="runs"></div>
+      </section>
+      <section id="knowledge" hidden>
+        <h2>我的 ReMe 知识条目</h2>
+        <div id="entries"></div>
+      </section>
+      <section id="tokens" hidden>
+        <h2>资源用量</h2>
+        <div id="costs"></div>
+      </section>
+      <section id="events" hidden>
+        <h2>最近事件</h2>
+        <div id="journal"></div>
+      </section>
+    </main>
+    <dialog id="policy">
+      <form id="settings">
+        <h2>共享夜间策略</h2>
+        <p>按北京时间派发新任务。时间可跨午夜，最长 12 小时。暂停后保留在途任务。</p>
+        <label class="check"><input type="checkbox" name="enabled" />启用派发</label>
+        <div id="fields"></div>
+        <p>上线交互请求优先。评测开始时预留预算，完成后按已报告的用量结算。</p>
+        <p class="error" role="status"></p>
+        <div class="row">
+          <button type="button" data-close>取消</button
+          ><button class="solid right">保存策略</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="change">
+      <form id="action">
+        <h2 id="choice"></h2>
+        <p id="warning"></p>
+        <label id="versionLabel">已安装的版本<select id="version"></select></label>
+        <p class="error" role="status"></p>
+        <div class="row">
+          <button type="button" data-close>取消</button
+          ><button class="solid right">确认操作</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

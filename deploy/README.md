@@ -1,5 +1,7 @@
 # openEuler 内网部署
 
+**独立部署入口**　[官方 Hub 与扩展分离、夜间调度、版本切换和迁移](platform/README.md)。新部署保持官方 Hub 和 Runtime 原样，用户从 `/hub/platform` 进入。 下文中的 `install.py` 和 `python -m evolution` 仅供旧部署维护和回退。
+
 **PDF 文档中心**须另行部署 [MinerU 离线解析服务](mineru/README.md)。不要将解析依赖装进 Hub 或现有组件的 Python 环境。
 
 首次启动、隔离解释器修复和可选的本机模型守护服务请按[启动与恢复](LOCAL_RECOVERY.md)核对。

@@ -26,10 +26,12 @@ uv pip install --offline --no-python-downloads --python "$py" --no-index --only-
   --link-mode=copy --find-links "$WHEELHOUSE" -r evolution/locks/q2.txt
 uv pip check --offline --python "$py"
 "$PYTHON311" -I -B deploy/check-hub-python.py "$HUB_VENV" --relink "$PYTHON311"
-"$py" -I -B deploy/guard-self-call.py --install
-"$py" -I -B deploy/guard-self-call.py --check
-"$py" -I -B deploy/guard-self-call.py --viewer --install
-"$py" -I -B deploy/guard-self-call.py --viewer --check
+if [[ ${ICTPAW_SDK_ONLY:-0} != 1 ]]; then
+  "$py" -I -B deploy/guard-self-call.py --install
+  "$py" -I -B deploy/guard-self-call.py --check
+  "$py" -I -B deploy/guard-self-call.py --viewer --install
+  "$py" -I -B deploy/guard-self-call.py --viewer --check
+fi
 "$py" -m evolution.slots --python "$PYTHON311" --wheels "$WHEELHOUSE" q2 s2 j2 e2
 "$py" -m evolution.registry a1 --source "$ARSI_HOME" --revision "$ARSI_COMMIT" --node "$NODE_BIN"
 EVO_SLOTS=q2,s2,j2,e2,a1 "$py" -B -m evolution.partners

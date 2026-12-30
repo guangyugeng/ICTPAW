@@ -908,8 +908,8 @@ class Daily:
             raise
 
 
-def install(app, api, admin, center):
-    daily = Daily(center, Runtime(app))
+def install(app, api, admin, center, native=None):
+    daily = Daily(center, native or Runtime(app))
     app.state.daily = daily
     install_routes(api, admin, daily.pilot)
 

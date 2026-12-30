@@ -238,8 +238,17 @@ if __name__ == "__main__":
             print("MinerU parser:", type(exc).__name__, flush=True)
             raise SystemExit(1) from None
         raise SystemExit(0)
+
+    # Drain the active process group even when the service manager sends TERM.
+    def terminate_worker(signum, frame):
+        raise SystemExit(0)
+
+    signal.signal(signal.SIGTERM, terminate_worker)
     with (args.exchange / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        while True:
-            poll(args.exchange)
-            time.sleep(2)
+        try:
+            while True:
+                poll(args.exchange)
+                time.sleep(2)
+        finally:
+            (args.exchange / "heartbeat").unlink(missing_ok=True)

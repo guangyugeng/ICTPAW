@@ -16,13 +16,16 @@ from agentscope.sop import (
 )
 from agentscope.tool import ToolChunk
 
-from ..agents.tools.run_tool_batch import (
+from qwenpaw.agents.tools.run_tool_batch import (
     _resolve_args,
     resolve_step_refs,
     run_tool_batch,
 )
-from ..agents.tools.sop_data import transform
-from ..config.context import current_agent_state, current_toolkit
+if __package__ == "extensions.sopkit":
+    from extensions.sopkit.tools import transform
+else:
+    from ..agents.tools.sop_data import transform
+from qwenpaw.config.context import current_agent_state, current_toolkit
 
 # Replay-safe closed set. No host files, dynamic imports, network or credentials.
 FIELDS = {

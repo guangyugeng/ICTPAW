@@ -72,3 +72,12 @@ mineru-media/
 mineru-release/
 **/pdf/exchange/
 **/pdf/*/source.pdf
+
+# Isolated extension state, private operator config and local release media
+*.sock
+*.db-wal
+*.db-shm
+/platform-data/
+/platform-release/
+/releases.json
+/platform.env

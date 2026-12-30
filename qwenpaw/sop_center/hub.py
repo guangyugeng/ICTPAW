@@ -206,8 +206,8 @@ class Center:
             self.busy.discard(ref)
 
 
-def mount(app, service, auth, vault, url, transport, require_user):
-    center = Center(service.root_dir, auth, service, vault, url, transport)
+def mount(app, service, auth, vault, url, transport, require_user, *, center=None):
+    center = center or Center(service.root_dir, auth, service, vault, url, transport)
     app.state.sop = center
     api = APIRouter(prefix="/api/hub/sop", tags=["Hub SOP"])
 

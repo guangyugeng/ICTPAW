@@ -15,7 +15,6 @@ from starlette.concurrency import run_in_threadpool
 from .batch import decode
 from .bridge import labels
 from .daily import install as install_daily
-from .documents.api import install as install_documents
 from .flow import TOOLS
 from .model import identity
 from .registry import available, defaults
@@ -161,8 +160,67 @@ def mount(app):
     api = APIRouter(prefix=API, route_class=AdminRoute, dependencies=[Depends(admin)])
 
     install_daily(app, api, admin, center)
-    documents = install_documents(app, api, admin, center)
+    from .documents.api import install as install_documents
 
+    documents = install_documents(app, api, admin, center)
+    pages = routes_for_center(app, api, admin, center)
+
+    # Register before Hub's personal-runtime proxy. Wrap only its HTML fallback.
+    routes = app.router.routes
+    fallback = next(
+        (r for r in routes if getattr(r, "name", None) == "hub_console"), None
+    )
+    if not fallback or fallback.path != "/{path:path}":
+        raise RuntimeError(
+            "Unsupported QwenPaw Hub console. Keep the previous Hub release."
+        )
+    routes.remove(fallback)
+    front = len(routes)
+    app.include_router(documents)
+    app.include_router(api)
+    app.include_router(pages, include_in_schema=False)
+    routes[:] = routes[front:] + routes[:front]
+
+    @app.get("/{path:path}", include_in_schema=False)
+    async def evolution_console(path: str):
+        result = await fallback.endpoint(path)
+        if isinstance(result, FileResponse) and Path(result.path).name == "index.html":
+            html = await run_in_threadpool(
+                Path(result.path).read_text, encoding="utf-8"
+            )
+        elif result.media_type == "text/html" and hasattr(result, "body"):
+            html = result.body.decode()
+        else:
+            return result
+        snippet = '<script defer src="/hub/evolution/entry.js"></script>'
+        headers = {
+            k: v
+            for k, v in result.headers.items()
+            if k.lower()
+            not in (
+                "content-length",
+                "etag",
+                "last-modified",
+                "accept-ranges",
+                "content-type",
+            )
+        }
+        return HTMLResponse(
+            html.replace("</body>", snippet + "</body>"),
+            headers=headers,
+            status_code=result.status_code,
+        )
+
+    return app
+
+
+def create_app(**kwargs):
+    from qwenpaw.hub.control_app import create_hub_app
+
+    return mount(create_hub_app(**kwargs))
+
+
+def routes_for_center(app, api, admin, center):
     @api.get("/me")
     def me(user=Depends(admin)):
         with center.db.tx(False) as c:
@@ -305,56 +363,4 @@ def mount(app):
             return FileResponse(WEB / file, headers=headers)
         return FileResponse(WEB / file, headers=NO_CACHE)
 
-    # Register before Hub's personal-runtime proxy. Wrap only its HTML fallback.
-    routes = app.router.routes
-    fallback = next(
-        (r for r in routes if getattr(r, "name", None) == "hub_console"), None
-    )
-    if not fallback or fallback.path != "/{path:path}":
-        raise RuntimeError(
-            "Unsupported QwenPaw Hub console. Keep the previous Hub release."
-        )
-    routes.remove(fallback)
-    front = len(routes)
-    app.include_router(documents)
-    app.include_router(api)
-    app.include_router(pages, include_in_schema=False)
-    routes[:] = routes[front:] + routes[:front]
-
-    @app.get("/{path:path}", include_in_schema=False)
-    async def evolution_console(path: str):
-        result = await fallback.endpoint(path)
-        if isinstance(result, FileResponse) and Path(result.path).name == "index.html":
-            html = await run_in_threadpool(
-                Path(result.path).read_text, encoding="utf-8"
-            )
-        elif result.media_type == "text/html" and hasattr(result, "body"):
-            html = result.body.decode()
-        else:
-            return result
-        snippet = '<script defer src="/hub/evolution/entry.js"></script>'
-        headers = {
-            k: v
-            for k, v in result.headers.items()
-            if k.lower()
-            not in (
-                "content-length",
-                "etag",
-                "last-modified",
-                "accept-ranges",
-                "content-type",
-            )
-        }
-        return HTMLResponse(
-            html.replace("</body>", snippet + "</body>"),
-            headers=headers,
-            status_code=result.status_code,
-        )
-
-    return app
-
-
-def create_app(**kwargs):
-    from qwenpaw.hub.control_app import create_hub_app
-
-    return mount(create_hub_app(**kwargs))
+    return pages

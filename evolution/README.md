@@ -1,5 +1,7 @@
 # QwenPaw Hub 智能体自进化中心
 
+**独立部署入口**　[官方 Hub 与扩展分离、夜间调度、版本切换和迁移](../deploy/platform/README.md)。新部署保持官方 Hub 和 Runtime 原样，用户从 `/hub/platform` 进入。 下文中的 `install.py` 和 `python -m evolution` 仅供旧部署维护和回退。
+
 [PDF 文档中心](../deploy/mineru/README.md)向登录成员提供个人文档预处理及 ReMe 缓存。管理员可将本人核实的两组脱敏证据提交到下方受管优化流程。
 
 [从一条原生会话跑通自动优化](AUTOMATION.md) · [断网验收及本机实测](AUTOMATION_TESTS.md) · [两个上游的源码和许可](upstream/sources.json)
