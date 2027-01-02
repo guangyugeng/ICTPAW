@@ -1,0 +1,4 @@
+[
+  {"id":"maintenance_review","summary":"根据设备故障描述核对检修依据和维修步骤"},
+  {"id":"invoice_review","summary":"检查发票金额、字段一致性与报销凭证"}
+]

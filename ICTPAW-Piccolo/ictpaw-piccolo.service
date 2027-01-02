@@ -1,0 +1,27 @@
+[Unit]
+Description=ICTPAW shared Piccolo decision service
+After=network.target
+
+[Service]
+Type=simple
+User=ictpaw
+WorkingDirectory=/opt/ictpaw-piccolo
+StateDirectory=ictpaw-piccolo
+StateDirectoryMode=0700
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/ictpaw-piccolo/.venv/bin/python /opt/ictpaw-piccolo/serve.py --state /var/lib/ictpaw-piccolo --model Piccolo-4B-Q4_K_M --threads 4 --slow-cpu
+Restart=always
+RestartSec=8
+KillMode=control-group
+TimeoutStopSec=45
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

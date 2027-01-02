@@ -87,3 +87,9 @@ opensandbox-media/
 python-sop-media/
 opensandbox.toml
 .sandbox.toml
+
+# Piccolo offline assets, credentials and local state
+/ICTPAW-Piccolo/assets/
+/ICTPAW-Piccolo/state/
+/ICTPAW-Piccolo/clients/
+/ICTPAW-Piccolo/bindings/

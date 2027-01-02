@@ -4,6 +4,8 @@
 
 **独立部署入口**　[官方 Hub 与扩展分离、夜间调度、版本切换和迁移](deploy/platform/README.md)。新部署保持官方 Hub 和 Runtime 原样，用户从 `/hub/platform` 进入。 下文中的 `install.py` 和 `python -m evolution` 仅供旧部署维护和回退。
 
+**[共享 Piccolo 决策服务](ICTPAW-Piccolo/README.md)**　多个个人 Runtime 共用一份模型。可选安装 [Harness v2 插件](ICTPAW-Piccolo/HARNESS.md)，用于检索去重、失败恢复建议、答复复核和 SOP 匹配。独立部署，不启用分级决策或夜间派发。参见[双用户验证记录](ICTPAW-Piccolo/VERIFICATION-V2.md)。
+
 [个人高耗流程自进化](deploy/platform/README.md#个人高耗流程自进化)　登录后打开 `/hub/evolution/personal`。选择本人累计至少 10,000 Token 的完整会话，本地生成 Skill、ReMe 记忆和 SOP 私有草稿。成员自行应用，用户或管理员另行发布共享版本。无需启用夜间派发。
 
 [个人 Python SOP 与 OpenSandbox 离线部署](deploy/python/README.md)　进入 `/hub/sop/python`。已完成的万级 Token 对话可自动提取成功执行的 Python 代码，形成个人草稿。用原样例回放并审批，本人开启后，匹配的纯文本对话可直接取回计算结果。仅增加单脚本运行能力。
